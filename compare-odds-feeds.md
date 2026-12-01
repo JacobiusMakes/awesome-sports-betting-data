@@ -28,6 +28,8 @@ A 15-minute window sampled once a minute, starting at minute 0 and ending before
 
 ## Copy this into the client brief
 
+[Open the plain-text trial worksheet](feed-trial-worksheet.txt). Save a copy for each observation and record both feeds against the same requirement. A missing source time leaves freshness unknown.
+
 | Field | Fill in before making the decision |
 | --- | --- |
 | Required row | League, scheduled start in UTC, teams, bookmaker, market, period, outcome and line |
@@ -38,4 +40,4 @@ A 15-minute window sampled once a minute, starting at minute 0 and ending before
 
 Keep the fixture and collection time alongside the result. One passing row supports a decision to test the next fixture. Broader coverage and freshness claims need observations across the events and times your client plans to serve.
 
-The directory maintainer also runs ParlayAPI. Its optional [evaluation lab](https://parlay-api.com/tools/evaluation-lab) can help you work through a trial. The table above works on its own with any provider.
+The directory maintainer runs ParlayAPI. Its [evaluation lab](https://parlay-api.com/tools/evaluation-lab) and [two-page purchasing brief (PDF)](https://jacobiusmakes.github.io/parlayapi-notebooks/downloads/sports-data-purchase-review.pdf) are optional examples from one supplier. The worksheet works with any pair of providers.

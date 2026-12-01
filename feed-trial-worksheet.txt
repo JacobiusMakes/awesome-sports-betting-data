@@ -1,0 +1,43 @@
+TWO-FEED TRIAL RECORD
+
+Keep one copy per fixture and observation. Agree on the acceptance criteria before collecting either feed. Keep account identifiers and credentials out of shared copies.
+
+Required observation
+  Competition, home team and away team:
+  Scheduled start (ISO 8601 with UTC offset):
+  Pregame or in-play, with evidence:
+  Bookmaker, market, period, selection and line:
+  Requested price format:
+  Maximum acceptable source age (seconds):
+  Intended use and output (for example, internal CSV):
+
+                        FEED A                     FEED B
+Provider:
+Provider event ID:
+Requested filters:
+HTTP status:
+Match to required event:
+Returned book:
+Market and period:
+Selection and line:
+Price and format:
+Source update time:
+Collection time:
+Observed age (seconds):
+Observed row passes?:
+Reason:
+
+Use the same time basis for both clocks. Calculate age from collection time minus source update time. Mark age unknown if either clock is missing, ambiguous or in the wrong order. Record an empty successful result separately from a failed request.
+
+Cost and rights
+  Planned trial minutes, poll interval and pages per poll:
+  Maximum requests per feed, including retries and discovery:
+  Billing unit and expected charge for each feed:
+  Actual requests and units used:
+  Permitted use for each feed, with dated source:
+  Unconfirmed rights, coverage gaps or missing observations:
+
+Decision
+  Which requirements passed, failed or remain unknown?
+  What is the smallest next sample or document needed?
+  Who owns that check, and what would stop the trial?
