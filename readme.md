@@ -4,6 +4,8 @@
 
 A curated index for people who work with sports betting data: modelers, developers, researchers, and students. The previous index of this space, ianalloway/awesome-sports-betting, was archived in July 2026; this list aims to keep a living, fair, and link-checked index for the category.
 
+[Search the sports betting data directory](https://jacobiusmakes.github.io/awesome-sports-betting-data/) by provider, tool or dataset.
+
 Entries within each section are alphabetical. Vendors, including direct competitors of each other, are listed on equal footing with neutral one-line descriptions. See the Disclosure section for who maintains this list.
 
 Betting involves real financial risk and most bettors lose money. If gambling is causing you or someone you know harm, free and confidential help exists: in the US, call or text 1-800-GAMBLER. More resources are in the Responsible Gambling section below.
