@@ -1,0 +1,14 @@
+"""Stage the public directory and its guides for MkDocs from their canonical Markdown."""
+from pathlib import Path
+from shutil import copyfile
+
+ROOT = Path(__file__).resolve().parents[1]
+DEST = ROOT / ".pages-input"
+DEST.mkdir(exist_ok=True)
+source = (ROOT / "readme.md").read_text()
+title, sep, body = source.partition("\n")
+if not sep or not title.startswith("# Awesome Sports Betting Data "):
+    raise ValueError("The README directory title has changed.")
+(DEST / "index.md").write_text("# Sports Betting Data Directory\n" + body)
+for name in ("compare-odds-feeds.md", "contributing.md", "code-of-conduct.md"):
+    copyfile(ROOT / name, DEST / name)
