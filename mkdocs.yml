@@ -13,6 +13,7 @@ theme:
 nav:
   - Directory: index.md
   - Compare two feeds: compare-odds-feeds.md
+  - Replay historical parlays: historical-parlay-replay.md
   - Contribute a resource: contributing.md
   - Code of conduct: code-of-conduct.md
 plugins:

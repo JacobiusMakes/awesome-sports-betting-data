@@ -62,6 +62,8 @@ Betting involves real financial risk and most bettors lose money. If gambling is
 
 ## Historical Datasets
 
+[Can historical results tell you what a parlay would have paid?](historical-parlay-replay.md) Choose a results archive, a timestamped odds feed or a ticket export, then run six fictional tickets in SQLite.
+
 - [Beat the Bookie](https://www.kaggle.com/datasets/austro/beat-the-bookie-worldwide-football-dataset) - Kaggle dataset of roughly half a million football matches with closing odds from dozens of bookmakers.
 - [Betfair Hub Data Listing](https://betfair-datascientists.github.io/data/dataListing/) - Historical Betfair Exchange pricing data, indexed on the official automation hub.
 - [FiveThirtyEight Data](https://github.com/fivethirtyeight/data) - Archive of the datasets behind FiveThirtyEight's sports forecasts, including Elo ratings.
@@ -108,7 +110,7 @@ Betting involves real financial risk and most bettors lose money. If gambling is
 ### Courses and Conferences
 
 - [Carnegie Mellon Sports Analytics Conference](https://www.stat.cmu.edu/cmsac/) - Academic conference on statistics in sport, with student research competitions.
-- [Historical Match Odds Notebook](https://github.com/JacobiusMakes/parlayapi-notebooks/tree/main/labs/historical-match) - ParlayAPI lesson on matching football fixtures and checking home, draw and away closing prices using a season CSV from Football-Data.co.uk.
+- [Historical Match Odds Notebook](https://github.com/JacobiusMakes/parlayapi-notebooks/tree/main/labs/historical-match) - ParlayAPI lesson on matching football fixtures and checking home, draw and away closing prices using fictional rows or an authorized local season CSV.
 - [MIT Sloan Sports Analytics Conference](https://www.sloansportsconference.com/) - The largest sports analytics conference, with openly published research papers.
 - [Sports Performance Analytics Specialization](https://www.coursera.org/specializations/sports-analytics) - University of Michigan course series on building sports prediction models.
 
