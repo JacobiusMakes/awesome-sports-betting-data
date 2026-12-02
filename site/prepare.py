@@ -10,6 +10,10 @@ title, sep, body = source.partition("\n")
 if not sep or not title.startswith("# Awesome Sports Betting Data "):
     raise ValueError("The README directory title has changed.")
 (DEST / "index.md").write_text("# Sports Betting Data Directory\n" + body)
-for name in ("compare-odds-feeds.md", "feed-trial-worksheet.txt", "contributing.md", "code-of-conduct.md"):
+for name in ("historical-parlay-replay.md", "compare-odds-feeds.md", "feed-trial-worksheet.txt", "contributing.md", "code-of-conduct.md"):
     copyfile(ROOT / name, DEST / name)
 copyfile(ROOT / "site" / "a5f22ba9b7294a21ad19f00a3d0be9fb.txt", DEST / "a5f22ba9b7294a21ad19f00a3d0be9fb.txt")
+
+(DEST / "replay").mkdir(exist_ok=True)
+for name in ("schema.sql", "query.sql"):
+    copyfile(ROOT / "replay" / name, DEST / "replay" / name)
