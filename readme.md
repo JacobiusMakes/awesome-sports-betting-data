@@ -27,7 +27,7 @@ Betting involves real financial risk and most bettors lose money. If gambling is
 
 ## Odds and Line APIs
 
-[Compare two odds feeds](compare-odds-feeds.md) using one fixture, a freshness cutoff and a written acceptance test.
+[Compare two odds feeds](compare-odds-feeds.md) using one fixture, quote age and request duration. [Download the trial worksheet](https://jacobiusmakes.github.io/awesome-sports-betting-data/feed-trial-worksheet.txt) to record both results.
 
 - [Arbifold Odds API](https://arbifold.com/api/) - Australian sports and racing odds API with player props, bookmakers' own same game multi prices, closing prices and results.
 - [Betfair Exchange](https://betfair-datascientists.github.io/) - Official automation hub for the Betfair Exchange API, with tutorials, models, and data access guides.

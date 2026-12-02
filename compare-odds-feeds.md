@@ -22,6 +22,12 @@ Both fictional feeds returned a price for the same event and bookmaker at **18:0
 
 Equal prices alone would hide the mismatch. Keep A's row as a sample. For B, check the documented period filter and repeat the same observation while the market is open. A response with only a collection timestamp leaves source age **unknown**. A correctly matched quote last updated at 17:59:29 would be 31 seconds old and would fail this trial's cutoff.
 
+### Did the older price take longer to fetch?
+
+Suppose you also timed each complete HTTP call on the client. Feed A took 400 milliseconds and Feed B took 900 milliseconds. A returned the older quote even though its request finished faster. Compare source age with the buyer’s age limit, and compare request duration with the time your application can wait. If the only timestamp is receipt, leave source age unknown.
+
+The directory maintainer’s [worked clock example](https://jacobiusmakes.github.io/parlayapi-notebooks/quote-freshness/#can-i-tell-whether-the-api-took-84-seconds) walks through a source update, response and receipt. Its downloadable spreadsheet works offline with fictional quotes.
+
 ## Put a bound on the next trial
 
 A 15-minute window sampled once a minute, starting at minute 0 and ending before minute 15, gives 15 polls. If one poll takes two pages, budget 30 HTTP requests per feed, or 60 across two feeds. Retries and event discovery add requests. Use each provider's documented billing unit to calculate credits or cost. A per-game price needs a game count, even when you already know the request count.
