@@ -46,4 +46,6 @@ A 15-minute window sampled once a minute, starting at minute 0 and ending before
 
 Keep the fixture and collection time alongside the result. One passing row supports a decision to test the next fixture. Broader coverage and freshness claims need observations across the events and times your client plans to serve.
 
+[Download the first-half and full-game comparison graphic (PNG)](https://jacobiusmakes.github.io/awesome-sports-betting-data/cards/compare-odds-feeds.png)
+
 The directory maintainer runs ParlayAPI. Its [evaluation lab](https://parlay-api.com/tools/evaluation-lab) and [two-page purchasing brief (PDF)](https://jacobiusmakes.github.io/parlayapi-notebooks/downloads/sports-data-purchase-review.pdf) are optional examples from one supplier. The worksheet works with any pair of providers.

@@ -17,3 +17,7 @@ copyfile(ROOT / "site" / "a5f22ba9b7294a21ad19f00a3d0be9fb.txt", DEST / "a5f22ba
 (DEST / "replay").mkdir(exist_ok=True)
 for name in ("schema.sql", "query.sql"):
     copyfile(ROOT / "replay" / name, DEST / "replay" / name)
+
+(DEST / "cards").mkdir(exist_ok=True)
+for name in ("historical-parlay-replay.png", "compare-odds-feeds.png"):
+    copyfile(ROOT / "site" / "cards" / name, DEST / "cards" / name)
