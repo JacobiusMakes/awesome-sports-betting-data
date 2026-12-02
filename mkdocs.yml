@@ -8,8 +8,21 @@ docs_dir: .pages-input
 site_dir: .pages-output
 theme:
   name: mkdocs
+  custom_dir: site/overrides
   color_mode: auto
   user_color_mode_toggle: true
+extra:
+  share_cards:
+    historical-parlay-replay.md:
+      title: Both legs won. What did the ticket return?
+      description: Replay six soccer tickets in SQL. See what final scores can settle, which prices were available at the decision, and when the return is unknown.
+      image: cards/historical-parlay-replay.png
+      alt: Two fictional soccer winners with an accepted decimal price of 3.20 and a $10 stake return $32 gross.
+    compare-odds-feeds.md:
+      title: Same price. Different market.
+      description: Compare two odds feeds on a single basketball fixture. Check the period, outcome, line and timestamp before deciding whether the prices match.
+      image: cards/compare-odds-feeds.png
+      alt: Two fictional basketball feeds both offer 1.91. One quotes a first-half total of 82.5 and the other a full-game total of 162.5.
 nav:
   - Directory: index.md
   - Compare two feeds: compare-odds-feeds.md

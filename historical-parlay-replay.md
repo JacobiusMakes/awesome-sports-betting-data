@@ -46,3 +46,5 @@ To run the exercise offline, download [the tables and views](replay/schema.sql) 
 The six cases contain individual price observations. A production replay also needs to account for withdrawals and conflicting updates before treating an earlier quote as still available.
 
 For a historical simulation, decide how to handle missing prices before comparing strategies. Report how many candidate tickets had all required observations. Six teaching cases cannot establish a betting edge.
+
+[Download the illustrated $10 ticket for a lesson or slide (PNG)](https://jacobiusmakes.github.io/awesome-sports-betting-data/cards/historical-parlay-replay.png)
