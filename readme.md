@@ -143,7 +143,7 @@ Betting involves real financial risk and most bettors lose money. If gambling is
 - [odds-api-mcp-server](https://github.com/odds-api-io/odds-api-mcp-server) - MCP server for the Odds-API.io odds feed.
 - [parlay-api-mcp](https://github.com/JacobiusMakes/parlay-api-mcp) - MCP server for ParlayAPI with live odds, props, arbitrage, and EV tools.
 - [parlayapi-agent-tools](https://github.com/JacobiusMakes/parlayapi-agent-tools) - ParlayAPI odds tools packaged for LangChain, LlamaIndex, and raw OpenAI or Anthropic function calling.
-- [parlayapi-betting-agent-starter](https://github.com/JacobiusMakes/parlayapi-betting-agent-starter) - Starter template for a betting agent: live odds in, no-vig fair lines out, one marked extension point for your model, runs keyless in Colab or Codespaces.
+- [parlayapi-betting-agent-starter](https://github.com/JacobiusMakes/parlayapi-betting-agent-starter) - Python starter for comparing no-vig probabilities across books and testing your own model. The first run checks fictional prices offline. [Create a repository from the template](https://github.com/JacobiusMakes/parlayapi-betting-agent-starter/generate) or open the linked Colab notebook. Choose demo mode for one anonymous sample.
 - [PinnFeed MCP](https://pinnfeed.io/docs/mcp) - Hosted MCP server for Pinnacle odds, price changes and closing lines.
 - [PinnRadar MCP](https://pinnradar.com/mcp) - Hosted MCP server for Pinnacle odds, line moves and price drops.
 - [Pinnwire](https://pinnwire.com/) - Pinnacle odds, price drops, and no-vig fair prices over MCP.
