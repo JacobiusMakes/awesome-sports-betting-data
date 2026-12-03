@@ -64,6 +64,8 @@ Betting involves real financial risk and most bettors lose money. If gambling is
 
 [Can historical results tell you what a parlay would have paid?](historical-parlay-replay.md) Choose a results archive, a timestamped odds feed or a ticket export, then run six fictional tickets in SQLite.
 
+[Explore a Serie A matchday](https://jacobiusmakes.github.io/parlayapi-notebooks/serie-a-draws/). Filter full-time draws and missing scores, or download the 380-fixture SQLite file.
+
 - [Beat the Bookie](https://www.kaggle.com/datasets/austro/beat-the-bookie-worldwide-football-dataset) - Kaggle dataset of roughly half a million football matches with closing odds from dozens of bookmakers.
 - [Betfair Hub Data Listing](https://betfair-datascientists.github.io/data/dataListing/) - Historical Betfair Exchange pricing data, indexed on the official automation hub.
 - [FiveThirtyEight Data](https://github.com/fivethirtyeight/data) - Archive of the datasets behind FiveThirtyEight's sports forecasts, including Elo ratings.
@@ -74,6 +76,7 @@ Betting involves real financial risk and most bettors lose money. If gambling is
 - [MoneyPuck](https://moneypuck.com/) - NHL win probabilities with downloadable shot-level data.
 - [nflverse](https://github.com/nflverse/nflverse-data) - Automated data releases of NFL play-by-play, rosters, and more.
 - [Odds Portal](https://www.oddsportal.com/) - Browsable archive of closing odds across many bookmakers and leagues.
+- [OpenFootball](https://github.com/openfootball/football.json) - Public-domain league fixtures and results in JSON, organized by season and competition.
 - [Retrosheet](https://www.retrosheet.org/) - Play-by-play accounts of MLB games reaching back to the 19th century.
 - [SportsDataverse](https://www.sportsdataverse.org/) - Family of open-source sports data packages across R, Python, and Node.
 - [StatsNext NHL advanced stats](https://statsnext.com/nhl/advanced) - Current-season NHL skater rates per 60 minutes and goalie save percentages by game situation.
