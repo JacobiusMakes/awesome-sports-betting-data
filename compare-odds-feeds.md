@@ -36,6 +36,8 @@ A 15-minute window sampled once a minute, starting at minute 0 and ending before
 
 [Open the plain-text trial worksheet](feed-trial-worksheet.txt). Save a copy for each observation and record both feeds against the same requirement. A missing source time leaves freshness unknown.
 
+If you are still choosing providers, use the [sports-data shortlist](download-directory.md#compare-two-resources) to keep a dated sample and a rights question beside each provider’s listing.
+
 | Field | Fill in before making the decision |
 | --- | --- |
 | Required row | League, scheduled start in UTC, teams, bookmaker, market, period, outcome and line |
