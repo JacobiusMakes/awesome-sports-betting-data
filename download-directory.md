@@ -6,6 +6,12 @@ Building a shortlist of odds feeds, searching for historical results or putting 
 
 [Browse prediction-market APIs in Datasette Lite](https://lite.datasette.io/?url=https%3A%2F%2Fjacobiusmakes.github.io%2Fawesome-sports-betting-data%2Fdownloads%2Fcatalog.sqlite#/catalog/resources?category=Prediction+Market+APIs). It opens the SQLite download in your browser with a category filter applied. Clear the filter to see the whole directory. Select a resource’s URL to visit its publisher.
 
+## Compare two resources
+
+[Preview the shortlist in Google Sheets](https://docs.google.com/spreadsheets/d/18mHNyHYu3TMdk00l9Zouou5RVmHyERVYNZKZjRmvAQg/edit?usp=sharing), [make a Google Sheets copy](https://docs.google.com/spreadsheets/d/18mHNyHYu3TMdk00l9Zouou5RVmHyERVYNZKZjRmvAQg/copy) or [download the Excel workbook](https://docs.google.com/spreadsheets/d/18mHNyHYu3TMdk00l9Zouou5RVmHyERVYNZKZjRmvAQg/export?format=xlsx). The workbook contains the 114 listings from December 3, 2026. The downloads above follow later directory edits.
+
+Looking for historical football results? The sheet opens with Football-Data.co.uk and OpenFootball side by side. Follow their publisher links to check a season you need. In your own copy, record the season you found, the reuse terms you checked and your next question in columns F–H of **Catalog**. Choose a different resource in row 5 of **Compare**. Each note stays with its resource when you switch back.
+
 ## Find historical datasets
 
 Save the SQLite file as `catalog.sqlite` and run:

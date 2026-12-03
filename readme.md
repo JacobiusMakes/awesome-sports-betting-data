@@ -6,7 +6,7 @@ A curated index for people who work with sports betting data: modelers, develope
 
 [Search the sports betting data directory](https://jacobiusmakes.github.io/awesome-sports-betting-data/) by provider, tool or dataset.
 
-[Download the directory as CSV, JSON or SQLite](https://jacobiusmakes.github.io/awesome-sports-betting-data/download-directory/) to filter resources by category.
+[Download the directory as CSV, JSON or SQLite](https://jacobiusmakes.github.io/awesome-sports-betting-data/download-directory/) to filter resources by category, or [compare two resources in a spreadsheet](https://jacobiusmakes.github.io/awesome-sports-betting-data/download-directory/#compare-two-resources).
 
 Entries within each section are alphabetical. Vendors, including direct competitors of each other, are listed on equal footing with neutral one-line descriptions. See the Disclosure section for who maintains this list.
 
