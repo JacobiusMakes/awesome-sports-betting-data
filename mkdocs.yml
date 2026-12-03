@@ -25,6 +25,7 @@ extra:
       alt: Two fictional basketball feeds both offer 1.91. One quotes a first-half total of 82.5 and the other a full-game total of 162.5.
 nav:
   - Directory: index.md
+  - Download the directory: download-directory.md
   - Compare two feeds: compare-odds-feeds.md
   - Replay historical parlays: historical-parlay-replay.md
   - Contribute a resource: contributing.md

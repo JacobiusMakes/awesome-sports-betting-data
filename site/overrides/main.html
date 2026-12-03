@@ -1,6 +1,21 @@
 {% extends "base.html" %}
 {% block site_meta %}
   {{ super() }}
+  {% if page and page.file and page.file.src_uri == 'download-directory.md' %}
+    <script type="application/ld+json">{{ {
+      "@context": "https://schema.org", "@type": "Dataset",
+      "name": "Sports Betting Data Directory",
+      "description": "A directory of odds APIs, historical datasets, open-source tools, learning resources and communities. Each record includes its category, name, URL and description.",
+      "url": page.canonical_url,
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "creator": {"@type": "Person", "name": "JacobiusMakes", "url": "https://github.com/JacobiusMakes"},
+      "distribution": [
+        {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": config.site_url ~ "downloads/catalog.csv"},
+        {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": config.site_url ~ "downloads/catalog.json"},
+        {"@type": "DataDownload", "encodingFormat": "application/vnd.sqlite3", "contentUrl": config.site_url ~ "downloads/catalog.sqlite"}
+      ]
+    } | tojson }}</script>
+  {% endif %}
   {% set card = config.extra.share_cards.get(page.file.src_uri) if page and page.file else none %}
   {% if card %}
     <meta name="description" content="{{ card.description | e }}">
