@@ -1,0 +1,23 @@
+# Download the sports-data directory
+
+Building a shortlist of odds feeds, searching for historical results or putting together a reading list? Each download contains one row per entry in the [public directory](index.md), in the same order as the original list.
+
+[Download CSV](downloads/catalog.csv) · [Download JSON](downloads/catalog.json) · [Download SQLite](downloads/catalog.sqlite)
+
+[Browse prediction-market APIs in Datasette Lite](https://lite.datasette.io/?url=https%3A%2F%2Fjacobiusmakes.github.io%2Fawesome-sports-betting-data%2Fdownloads%2Fcatalog.sqlite#/catalog/resources?category=Prediction+Market+APIs). It opens the SQLite download in your browser with a category filter applied. Clear the filter to see the whole directory. Select a resource’s URL to visit its publisher.
+
+## Find historical datasets
+
+Save the SQLite file as `catalog.sqlite` and run:
+
+```sh
+sqlite3 -header -column catalog.sqlite "SELECT name, url FROM resources WHERE category = 'Historical Datasets' ORDER BY name COLLATE NOCASE;"
+```
+
+In a spreadsheet, open the CSV and filter the **category** column to **Historical Datasets**. Each row also includes the resource’s **name**, **url** and editorial **description**. The **subcategory** field distinguishes books, courses and blogs where the directory uses a subheading. An empty subcategory means the entry sits directly under its main heading. The CSV prefixes formula-like text with an apostrophe for spreadsheet display. JSON and SQLite retain the original text.
+
+## Source and reuse
+
+The downloads are rebuilt from the [canonical README](https://github.com/JacobiusMakes/awesome-sports-betting-data/blob/main/readme.md) when the directory is published. The directory’s [CC0 dedication](https://github.com/JacobiusMakes/awesome-sports-betting-data/blob/main/license) covers these resource listings and descriptions. Follow each publisher’s terms for the linked data, software or service.
+
+The maintainer is the founder of ParlayAPI, which is listed alongside competing providers. [Read the disclosure](index.md#disclosure) or [contribute a correction](contributing.md).

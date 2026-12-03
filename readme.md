@@ -6,6 +6,8 @@ A curated index for people who work with sports betting data: modelers, develope
 
 [Search the sports betting data directory](https://jacobiusmakes.github.io/awesome-sports-betting-data/) by provider, tool or dataset.
 
+[Download the directory as CSV, JSON or SQLite](https://jacobiusmakes.github.io/awesome-sports-betting-data/download-directory/) to filter resources by category.
+
 Entries within each section are alphabetical. Vendors, including direct competitors of each other, are listed on equal footing with neutral one-line descriptions. See the Disclosure section for who maintains this list.
 
 Betting involves real financial risk and most bettors lose money. If gambling is causing you or someone you know harm, free and confidential help exists: in the US, call or text 1-800-GAMBLER. More resources are in the Responsible Gambling section below.
