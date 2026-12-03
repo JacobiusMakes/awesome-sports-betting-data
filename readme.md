@@ -127,6 +127,7 @@ Betting involves real financial risk and most bettors lose money. If gambling is
 ## Prediction Market APIs
 
 - [Can I Bet In?](https://canibetin.com/) - Public JSON feed comparing event prices across Kalshi, Polymarket and PredictIt.
+- [Dissonance.fi API](https://dissonance.fi/docs) - REST and WebSocket feed that matches the same event across Kalshi, Polymarket and other prediction markets, sports included, and reports price gaps after fees and depth. Paid, with a free Telegram alert feed.
 - [Kalshi API](https://docs.kalshi.com/) - REST and WebSocket documentation for the regulated US event exchange.
 - [Manifold API](https://docs.manifold.markets/) - API for the play-money prediction market.
 - [Metaculus API](https://www.metaculus.com/api/) - API for the forecasting platform's questions and community predictions.
