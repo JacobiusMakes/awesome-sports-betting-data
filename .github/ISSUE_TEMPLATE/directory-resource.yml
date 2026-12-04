@@ -1,0 +1,38 @@
+name: Suggest a resource or correct a listing
+description: Send the editors a sports-data resource or a correction to an existing entry.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use the resource name as the issue title. This suggestion will be public. The [directory guidelines](https://github.com/JacobiusMakes/awesome-sports-betting-data/blob/main/contributing.md) explain what the editors include.
+  - type: dropdown
+    id: change
+    attributes:
+      label: What would you like to change?
+      options:
+        - Add a resource
+        - Correct an existing listing
+    validations:
+      required: true
+  - type: input
+    id: resource-url
+    attributes:
+      label: Public resource URL
+      description: Link to the publisher, documentation or source repository. Use the canonical link without tracking parameters.
+      placeholder: https://example.org/project
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Suggested entry or correction
+      description: For an addition, say what a reader can do with the resource. For a correction, name the current listing and give the replacement wording or link.
+    validations:
+      required: true
+  - type: input
+    id: relationship
+    attributes:
+      label: Your relationship to the resource
+      placeholder: For example, maintainer, contributor or unaffiliated reader
+    validations:
+      required: true
