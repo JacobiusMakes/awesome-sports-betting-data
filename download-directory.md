@@ -6,6 +6,27 @@ Building a shortlist of odds feeds, searching for historical results or putting 
 
 [Browse prediction-market APIs in Datasette Lite](https://lite.datasette.io/?url=https%3A%2F%2Fjacobiusmakes.github.io%2Fawesome-sports-betting-data%2Fdownloads%2Fcatalog.sqlite#/catalog/resources?category=Prediction+Market+APIs). It opens the SQLite download in your browser with a category filter applied. Clear the filter to see the whole directory. Select a resource’s URL to visit its publisher.
 
+## Verify a directory snapshot
+
+[Download the data package](downloads/sports-data-directory.zip) if you need to reproduce a shortlist later. Keep the ZIP with your project. It pairs the CSV with its column definitions, row count and SHA-256 fingerprint. The [online descriptor](downloads/datapackage.json) follows the current edition.
+
+Extract the ZIP and run the following command from the extracted directory with the [Frictionless CLI](https://framework.frictionlessdata.io/docs/console/validate.html) installed. The validator checks the saved CSV against its descriptor.
+
+```sh
+frictionless validate datapackage.json
+```
+
+To print the historical datasets from that same snapshot, run this in Python.
+
+```python
+import csv
+
+with open("catalog.csv", encoding="utf-8", newline="") as source:
+    for row in csv.DictReader(source):
+        if row["category"] == "Historical Datasets":
+            print(row["name"])
+```
+
 ## Compare two resources
 
 [Preview the shortlist in Google Sheets](https://docs.google.com/spreadsheets/d/18mHNyHYu3TMdk00l9Zouou5RVmHyERVYNZKZjRmvAQg/edit?usp=sharing), [make a Google Sheets copy](https://docs.google.com/spreadsheets/d/18mHNyHYu3TMdk00l9Zouou5RVmHyERVYNZKZjRmvAQg/copy) or [download the Excel workbook](https://docs.google.com/spreadsheets/d/18mHNyHYu3TMdk00l9Zouou5RVmHyERVYNZKZjRmvAQg/export?format=xlsx). The workbook contains the 114 listings from December 3, 2026. The downloads above follow later directory edits.
