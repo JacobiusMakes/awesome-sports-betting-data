@@ -2,6 +2,12 @@
 
 Thanks for helping keep this list useful. A few ground rules keep it fair and clean.
 
+## Submit a suggestion
+
+[Open the resource form](https://github.com/JacobiusMakes/awesome-sports-betting-data/issues/new?template=directory-resource.yml) and use the resource name as the issue title. For an addition, include the public URL and one sentence about what readers can do with it. For a correction, identify the existing entry and the change it needs. Include your relationship to the resource so editors can review submissions on the same terms.
+
+If you prefer a pull request, [edit the directory README on GitHub](https://github.com/JacobiusMakes/awesome-sports-betting-data/edit/main/readme.md). Place the entry in its section, then submit your proposed edit for review. GitHub asks you to sign in for either route.
+
 ## What belongs here
 
 - Resources about sports betting or prediction market **data**: APIs, datasets, open-source tools, modeling education, agent tooling, communities, and responsible gambling resources.
