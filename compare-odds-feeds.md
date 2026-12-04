@@ -28,6 +28,12 @@ Suppose you also timed each complete HTTP call on the client. Feed A took 400 mi
 
 The directory maintainer’s [worked clock example](https://jacobiusmakes.github.io/parlayapi-notebooks/quote-freshness/#can-i-tell-whether-the-api-took-84-seconds) walks through a source update, response and receipt. Its downloadable spreadsheet works offline with fictional quotes.
 
+## Can you compare two bookmakers?
+
+A feed can return a price for each team while supplying prices from only one bookmaker. You can check that both sides are present, but a cross-book comparison still needs a second bookmaker on the same market.
+
+Try the directory maintainer’s [offline basketball example](https://github.com/JacobiusMakes/parlayapi-line-shopper/releases/tag/v1.0.0). Run it as published, then add `--books north`. With both fictional bookmakers, South has the higher Comets price and North has the higher Owls price. With only North, the command reports no comparable odds. Both Comets and Owls still appear in the underlying fixture. Record the number of matched bookmakers separately from the number of outcomes.
+
 ## Put a bound on the next trial
 
 A 15-minute window sampled once a minute, starting at minute 0 and ending before minute 15, gives 15 polls. If one poll takes two pages, budget 30 HTTP requests per feed, or 60 across two feeds. Retries and event discovery add requests. Use each provider's documented billing unit to calculate credits or cost. A per-game price needs a game count, even when you already know the request count.
