@@ -17,6 +17,9 @@
       ]
     } | tojson }}</script>
   {% endif %}
+  {% if page and page.meta.dataset %}
+    <script type="application/ld+json">{{ dict(page.meta.dataset, url=page.canonical_url) | tojson }}</script>
+  {% endif %}
   {% set card = config.extra.share_cards.get(page.file.src_uri) if page and page.file else none %}
   {% if card %}
     <meta name="description" content="{{ card.description | e }}">
