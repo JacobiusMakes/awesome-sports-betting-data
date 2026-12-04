@@ -157,6 +157,8 @@ Betting involves real financial risk and most bettors lose money. If gambling is
 
 ## Communities
 
+[Follow sports data tools in a feed reader](https://jacobiusmakes.github.io/parlayapi-notebooks/sports-data-reading-desk/). Import NBA client releases, R Weekly, the ParlayAPI changelog and Field Notes together or choose individual feeds.
+
 - [Covers Forum](https://www.covers.com/forum) - One of the largest mainstream sports betting forums.
 - [r/algobetting](https://www.reddit.com/r/algobetting/) - Reddit home of quantitative and algorithmic betting; model builds, data sources, and API talk.
 - [r/arbitragebetting](https://www.reddit.com/r/arbitragebetting/) - Arbitrage and low-risk betting strategy discussion.
