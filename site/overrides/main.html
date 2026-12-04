@@ -12,7 +12,8 @@
       "distribution": [
         {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": config.site_url ~ "downloads/catalog.csv"},
         {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": config.site_url ~ "downloads/catalog.json"},
-        {"@type": "DataDownload", "encodingFormat": "application/vnd.sqlite3", "contentUrl": config.site_url ~ "downloads/catalog.sqlite"}
+        {"@type": "DataDownload", "encodingFormat": "application/vnd.sqlite3", "contentUrl": config.site_url ~ "downloads/catalog.sqlite"},
+        {"@type": "DataDownload", "encodingFormat": "application/zip", "contentUrl": config.site_url ~ "downloads/sports-data-directory.zip"}
       ]
     } | tojson }}</script>
   {% endif %}
