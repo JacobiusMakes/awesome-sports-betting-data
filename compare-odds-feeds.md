@@ -28,6 +28,12 @@ Suppose you also timed each complete HTTP call on the client. Feed A took 400 mi
 
 The directory maintainer’s [worked clock example](https://jacobiusmakes.github.io/parlayapi-notebooks/quote-freshness/#can-i-tell-whether-the-api-took-84-seconds) walks through a source update, response and receipt. Its downloadable spreadsheet works offline with fictional quotes.
 
+### What did the endpoint return in those milliseconds?
+
+In the November 30, 2026 public benchmark, the SharpAPI and TheRundown targets both had a median response time of 26 ms after rounding. TheRundown's endpoint returned HTTP 200 on all 20 attempts. The unauthenticated SharpAPI requests returned 401 or 429 on all 20. The saved run does not give the count for each of those two statuses.
+
+[Download the benchmark history as CSV](https://raw.githubusercontent.com/JacobiusMakes/odds-api-benchmarks/main/results/http-timing-history.csv). Filter `run_date` to `2026-11-30` and compare `target_url`, `http_replies`, `http_2xx` and `p50_seconds`. To assess a priced feed, use equivalent account access and inspect a matching market from each provider. ParlayAPI's founder maintains the benchmark. [Read the measurement method and source records](https://github.com/JacobiusMakes/odds-api-benchmarks/blob/480b701907a6cb0de69b49ffff588c7c2a195705/METHODOLOGY.md#work-with-the-run-history).
+
 ## Can you compare two bookmakers?
 
 A feed can return a price for each team while supplying prices from only one bookmaker. You can check that both sides are present, but a cross-book comparison still needs a second bookmaker on the same market.
