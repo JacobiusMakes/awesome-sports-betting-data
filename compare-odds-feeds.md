@@ -34,6 +34,8 @@ A feed can return a price for each team while supplying prices from only one boo
 
 Try the directory maintainer’s [offline basketball example](https://github.com/JacobiusMakes/parlayapi-line-shopper/releases/tag/v1.0.0). Run it as published, then add `--books north`. With both fictional bookmakers, South has the higher Comets price and North has the higher Owls price. With only North, the command reports no comparable odds. Both Comets and Owls still appear in the underlying fixture. Record the number of matched bookmakers separately from the number of outcomes.
 
+For a three-way market, ask which bookmaker supplies the best home, draw and away prices. In the maintainer’s [interactive soccer board](https://jacobiusmakes.github.io/parlayapi-notebooks/serie-a-draws/#book-selection), all three fictional books together imply 93.75%. Leave only North checked and the total reaches 105.43%, even though North still prices all three outcomes. Record which books your client can use alongside the outcomes you matched.
+
 ## Put a bound on the next trial
 
 A 15-minute window sampled once a minute, starting at minute 0 and ending before minute 15, gives 15 polls. If one poll takes two pages, budget 30 HTTP requests per feed, or 60 across two feeds. Retries and event discovery add requests. Use each provider's documented billing unit to calculate credits or cost. A per-game price needs a game count, even when you already know the request count.
