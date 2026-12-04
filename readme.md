@@ -98,9 +98,9 @@ Betting involves real financial risk and most bettors lose money. If gambling is
 - [OddsHarvester](https://github.com/jordantete/OddsHarvester) - Scraper for collecting odds and results from OddsPortal.
 - [oddsapiR](https://github.com/sportsdataverse/oddsapiR) - R wrapper for The Odds API, part of the SportsDataverse project.
 - [parlayapi-arb-scanner](https://github.com/JacobiusMakes/parlayapi-arb-scanner) - Python scanner for comparing complete moneyline outcomes across selected books. Includes a three-way soccer replay with decimal and American prices.
-- [parlayapi-discord-bot](https://github.com/JacobiusMakes/parlayapi-discord-bot) - Self-hostable Discord bot serving live odds, line moves, and parlay math, maintained by ParlayAPI.
+- [parlayapi-discord-bot](https://github.com/JacobiusMakes/parlayapi-discord-bot) - Personal Discord assistant with owner-only replies. Includes an offline soccer example comparing home, away and draw prices across three fictional bookmakers.
 - [parlayapi-line-shopper](https://github.com/JacobiusMakes/parlayapi-line-shopper) - Python terminal tool for comparing prices on matched outcomes across bookmakers. Includes a four-quote offline basketball example and JSON output.
-- [parlayapi-odds-action](https://github.com/JacobiusMakes/parlayapi-odds-action) - GitHub Action that fetches sportsbook odds into JSON or CSV files from cron workflows, maintained by ParlayAPI.
+- [parlayapi-odds-action](https://github.com/JacobiusMakes/parlayapi-odds-action) - GitHub Action for private repositories that fetches odds with the owner’s ParlayAPI key. Includes a fictional NBA workflow rehearsal that runs locally.
 - [penaltyblog](https://github.com/martineastwood/penaltyblog) - Python package with football modeling, team ratings, and odds utilities.
 - [shin](https://github.com/mberk/shin) - Python implementation of Shin's method for computing implied probabilities from odds.
 - [sports-betting](https://github.com/georgedouzas/sports-betting) - Python toolbox with betting datasets, backtesting, and value bet estimation.
