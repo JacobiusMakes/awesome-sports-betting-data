@@ -90,6 +90,7 @@ Betting involves real financial risk and most bettors lose money. If gambling is
 
 - [betfairlightweight](https://github.com/betcode-org/betfair) - Python client for the Betfair Exchange API.
 - [betting-model-starter](https://github.com/JacobiusMakes/betting-model-starter) - Template repository for building a betting model against a live odds feed, maintained by ParlayAPI.
+- [bonus-nko-cash-combinations](https://github.com/smnmrnv/bonus-nko-cash-combinations) - JavaScript reference for decimal-odds combinations with per-line rounding, pending returns, and separate unrounded fold sums.
 - [flumine](https://github.com/betcode-org/flumine) - Betting trading framework built on top of betfairlightweight.
 - [implied](https://github.com/opisthokonta/implied) - R package implementing several methods for converting bookmaker odds into proper probabilities.
 - [OddsHarvester](https://github.com/jordantete/OddsHarvester) - Scraper for collecting odds and results from OddsPortal.
