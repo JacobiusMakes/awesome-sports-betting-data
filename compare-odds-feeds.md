@@ -34,6 +34,8 @@ In the November 30, 2026 public benchmark, the SharpAPI and TheRundown targets b
 
 [Download the benchmark history as CSV](https://raw.githubusercontent.com/JacobiusMakes/odds-api-benchmarks/main/results/http-timing-history.csv). Filter `run_date` to `2026-11-30` and compare `target_url`, `http_replies`, `http_2xx` and `p50_seconds`. To assess a priced feed, use equivalent account access and inspect a matching market from each provider. ParlayAPI's founder maintains the benchmark. [Read the measurement method and source records](https://github.com/JacobiusMakes/odds-api-benchmarks/blob/480b701907a6cb0de69b49ffff588c7c2a195705/METHODOLOGY.md#work-with-the-run-history).
 
+[Query the November 30 observations in your browser](sports-api-timing-history.md) to see all seven endpoints together, then change the date or look up an individual provider.
+
 ## Can you compare two bookmakers?
 
 A feed can return a price for each team while supplying prices from only one bookmaker. You can check that both sides are present, but a cross-book comparison still needs a second bookmaker on the same market.
