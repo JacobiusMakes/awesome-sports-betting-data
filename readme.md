@@ -70,6 +70,8 @@ Betting involves real financial risk and most bettors lose money. If gambling is
 
 [Explore a Serie A matchday](https://jacobiusmakes.github.io/parlayapi-notebooks/serie-a-draws/). Filter full-time draws and missing scores, or download the 380-fixture SQLite file.
 
+[Check Super Bowl favorites against the nflverse schedule](https://jacobiusmakes.github.io/parlayapi-notebooks/super-bowl-spreads/). Compare the listed line with each final score in a 27-game CSV or open the linked graph in CODAP.
+
 - [Beat the Bookie](https://www.kaggle.com/datasets/austro/beat-the-bookie-worldwide-football-dataset) - Kaggle dataset of roughly half a million football matches with closing odds from dozens of bookmakers.
 - [Betfair Hub Data Listing](https://betfair-datascientists.github.io/data/dataListing/) - Historical Betfair Exchange pricing data, indexed on the official automation hub.
 - [FiveThirtyEight Data](https://github.com/fivethirtyeight/data) - Archive of the datasets behind FiveThirtyEight's sports forecasts, including Elo ratings.
@@ -78,7 +80,7 @@ Betting involves real financial risk and most bettors lose money. If gambling is
 - [Match Charting Project](https://github.com/JeffSackmann/tennis_MatchChartingProject) - Crowdsourced shot-by-shot tennis match data.
 - [MLB Bullpen Workload](https://apify.com/o19750120/mlb-season-pitching-bullpen-data) - Historical MLB reliever workloads for 2023–2025 and 2025 starting pitcher data derived from Retrosheet.
 - [MoneyPuck](https://moneypuck.com/) - NHL win probabilities with downloadable shot-level data.
-- [nflverse](https://github.com/nflverse/nflverse-data) - Automated data releases of NFL play-by-play, rosters, and more.
+- [nflverse](https://github.com/nflverse/nflverse-data) - Public NFL schedules with final scores and point spreads, plus play-by-play and rosters.
 - [Odds Portal](https://www.oddsportal.com/) - Browsable archive of closing odds across many bookmakers and leagues.
 - [OpenFootball](https://github.com/openfootball/football.json) - Public-domain league fixtures and results in JSON, organized by season and competition.
 - [Retrosheet](https://www.retrosheet.org/) - Play-by-play accounts of MLB games reaching back to the 19th century.
