@@ -52,6 +52,12 @@ This edition covers August 27 through November 30, 2026. It has **104 provider o
 
 Jacob Galperin, ParlayAPI’s founder, maintains the benchmark. The CSV includes a relative path to each run’s original JSON. [Read the measurement method](https://github.com/JacobiusMakes/odds-api-benchmarks/blob/480b701907a6cb0de69b49ffff588c7c2a195705/METHODOLOGY.md#work-with-the-run-history), [inspect the November 30 source](https://github.com/JacobiusMakes/odds-api-benchmarks/blob/480b701907a6cb0de69b49ffff588c7c2a195705/results/2026-11-30/latency.json) or [download the dated release](https://github.com/JacobiusMakes/odds-api-benchmarks/releases/tag/http-timing-history-2026-11-30).
 
+## Cite this dataset
+
+Jacob Galperin. *Public HTTP timing history for seven sports data APIs, August to November 2026*. Released December 4, 2026. The final measurement in this edition was November 30.
+
+[Download the reference for Zotero or EndNote (RIS)](https://github.com/JacobiusMakes/odds-api-benchmarks/releases/download/http-timing-history-2026-11-30/sports-api-http-timing-2026-11-30.ris) or [open the dated CSV release](https://github.com/JacobiusMakes/odds-api-benchmarks/releases/tag/http-timing-history-2026-11-30). If you quote a response time, include the run date, endpoint and HTTP status so readers can interpret the number.
+
 ## Try the same fixture in two feeds
 
-To compare odds, pick a game and record the same bookmaker, period and selection in each feed. For a first observation, the maintainer’s [public ParlayAPI preview](https://parlay-api.com/try) displays a small sample for the sport you select. Choose a fixture from that sample and check the equivalent request with the other provider. Record the HTTP response separately from whether the exact price you needed was present. [Use the two-feed trial worksheet](compare-odds-feeds.md#copy-this-into-the-client-brief).
+To compare odds, pick a game and record the same bookmaker, period and selection in each feed. For a first observation, the maintainer’s [public ParlayAPI preview](https://parlay-api.com/try?utm_source=github_pages&utm_medium=research_guide&utm_campaign=http_timing_history&utm_content=dataset_preview) displays a small sample for the sport you select. Choose a fixture from that sample and check the equivalent request with the other provider. Record the HTTP response separately from whether the exact price you needed was present. [Use the two-feed trial worksheet](compare-odds-feeds.md#copy-this-into-the-client-brief).
