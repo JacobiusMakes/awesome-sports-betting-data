@@ -6,6 +6,35 @@ Building a shortlist of odds feeds, searching for historical results or putting 
 
 [Browse prediction-market APIs in Datasette Lite](https://lite.datasette.io/?url=https%3A%2F%2Fjacobiusmakes.github.io%2Fawesome-sports-betting-data%2Fdownloads%2Fcatalog.sqlite#/catalog/resources?category=Prediction+Market+APIs). It opens the SQLite download in your browser with a category filter applied. Clear the filter to see the whole directory. Select a resource’s URL to visit its publisher.
 
+## Search the directory
+
+[Try football in Historical Datasets](?term=football&category=Historical%20Datasets#search-the-directory) or [find sources that mention rosters](?term=rosters#search-the-directory). Search results link directly to each publisher.
+
+<div id="catalog-finder" data-catalog="../downloads/catalog.json">
+  <form hidden action="#search-the-directory" method="get">
+    <div class="row g-2 align-items-end mb-2">
+      <div class="col-sm-5">
+        <label class="form-label" for="catalog-query">Name, topic or publisher</label>
+        <input class="form-control" type="search" id="catalog-query" name="term">
+      </div>
+      <div class="col-sm-5">
+        <label class="form-label" for="catalog-category">Category</label>
+        <select class="form-select" id="catalog-category" name="category">
+          <option value="">All categories</option>
+        </select>
+      </div>
+      <div class="col-sm-2">
+        <button class="btn btn-primary" type="submit">Search</button>
+      </div>
+    </div>
+  </form>
+  <p role="status" aria-live="polite"></p>
+  <p class="catalog-export" hidden><a download="sports-data-shortlist.csv">Download these results as CSV</a></p>
+  <ul class="catalog-results"></ul>
+  <noscript><p>Use the <a href="../">full directory</a> to browse every listing by category.</p></noscript>
+</div>
+<script src="../catalog-finder.js" defer></script>
+
 ## Verify a directory snapshot
 
 [Download the data package](downloads/sports-data-directory.zip) if you need to reproduce a shortlist later. Keep the ZIP with your project. It pairs the CSV with its column definitions, row count and SHA-256 fingerprint. The [online descriptor](downloads/datapackage.json) follows the current edition.
