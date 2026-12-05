@@ -35,6 +35,20 @@ Looking for historical football results? The sheet opens with Football-Data.co.u
 
 ## Find historical datasets
 
+### Filter the current CSV in Google Sheets
+
+Paste this formula into A1 of a blank Google Sheet. Leave columns A and B clear below it. It imports the public directory, keeps rows in **Historical Datasets**, and lists each resource beside its publisher URL in alphabetical order.
+
+```text
+=QUERY(IMPORTDATA("https://jacobiusmakes.github.io/awesome-sports-betting-data/downloads/catalog.csv"),"select Col3, Col4 where Col1 = 'Historical Datasets' order by Col3 label Col3 'Resource', Col4 'Publisher URL'",1)
+```
+
+Look for **Football-Data.co.uk** and **OpenFootball** in the results. To browse a different category, replace `Historical Datasets` in the formula with `Prediction Market APIs`. The results follow the published catalogue when Sheets refreshes the import.
+
+On the first import, Sheets may show `#REF!`. An editor can choose **Allow access** in a desktop browser to enable external imports for that spreadsheet. To use a local copy, download the CSV above and filter its **category** column. [Google Sheets import help](https://support.google.com/docs/answer/12188454).
+
+### Query the SQLite download
+
 Save the SQLite file as `catalog.sqlite` and run:
 
 ```sh
