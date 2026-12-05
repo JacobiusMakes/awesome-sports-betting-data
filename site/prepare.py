@@ -13,9 +13,12 @@ if not sep or not title.startswith("# Awesome Sports Betting Data "):
 (DEST / "index.md").write_text("# Sports Betting Data Directory\n" + body)
 write_downloads(source, DEST / "downloads")
 copyfile(ROOT / "site" / "catalog-finder.js", DEST / "catalog-finder.js")
-for name in ("historical-parlay-replay.md", "compare-odds-feeds.md", "sports-api-timing-history.md", "download-directory.md", "feed-trial-worksheet.txt", "contributing.md", "code-of-conduct.md"):
+for name in ("horse-racing-data.md", "historical-parlay-replay.md", "compare-odds-feeds.md", "sports-api-timing-history.md", "download-directory.md", "feed-trial-worksheet.txt", "contributing.md", "code-of-conduct.md"):
     copyfile(ROOT / name, DEST / name)
 copyfile(ROOT / "site" / "a5f22ba9b7294a21ad19f00a3d0be9fb.txt", DEST / "a5f22ba9b7294a21ad19f00a3d0be9fb.txt")
+
+(DEST / "racing").mkdir(exist_ok=True)
+copyfile(ROOT / "racing" / "race-card.sql", DEST / "racing" / "race-card.sql")
 
 (DEST / "replay").mkdir(exist_ok=True)
 for name in ("schema.sql", "query.sql"):
