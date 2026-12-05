@@ -66,6 +66,8 @@ Betting involves real financial risk and most bettors lose money. If gambling is
 
 ## Historical Datasets
 
+[Check a racing price against the race and runner](horse-racing-data.md). Replay seven fictional win and place quotes with one time cutoff.
+
 [Can historical results tell you what a parlay would have paid?](historical-parlay-replay.md) Choose a results archive, a timestamped odds feed or a ticket export, then run six fictional tickets in SQLite.
 
 [Explore a Serie A matchday](https://jacobiusmakes.github.io/parlayapi-notebooks/serie-a-draws/). Filter full-time draws and missing scores, or download the 380-fixture SQLite file.
@@ -74,6 +76,7 @@ Betting involves real financial risk and most bettors lose money. If gambling is
 
 - [Beat the Bookie](https://www.kaggle.com/datasets/austro/beat-the-bookie-worldwide-football-dataset) - Kaggle dataset of roughly half a million football matches with closing odds from dozens of bookmakers.
 - [Betfair Hub Data Listing](https://betfair-datascientists.github.io/data/dataListing/) - Historical Betfair Exchange pricing data, indexed on the official automation hub.
+- [British Horseracing Authority Results](https://www.britishhorseracing.com/racing/results/) - Official British racing results searchable by date and course.
 - [FiveThirtyEight Data](https://github.com/fivethirtyeight/data) - Archive of the datasets behind FiveThirtyEight's sports forecasts, including Elo ratings.
 - [Football-Data.co.uk](https://www.football-data.co.uk/) - Free CSVs of historical football results and bookmaker odds going back decades.
 - [Kaggle March Machine Learning Mania](https://www.kaggle.com/competitions/march-machine-learning-mania-2025) - Annual NCAA basketball prediction competition with rich historical tournament data.
