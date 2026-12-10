@@ -149,6 +149,7 @@ Betting involves real financial risk and most bettors lose money. If gambling is
 
 - [Front of Goal](https://frontofgoal.com/) - Soccer prediction market odds from Polymarket, exposed through a remote MCP server.
 - [kashrock-mcp](https://github.com/kashrockapi/kashrock-mcp) - MCP server for KashRock esports matches, odds and player props.
+- [LazyEdge](https://lazyedge.net/mcp) - Remote MCP server with NBA and NFL model win probabilities and player props beside Kalshi and Polymarket prices; one NBA game a day, and one NFL game on NFL days, is open with no key.
 - [MCP Registry](https://registry.modelcontextprotocol.io/) - Official Model Context Protocol registry; search it for sports and odds servers.
 - [Odds API MCP Server](https://github.com/odds-api/odds-api/tree/main/mcp-server) - Open-source MCP server for events, bookmaker prices and line movement from Odds API.
 - [odds-api-mcp-server](https://github.com/odds-api-io/odds-api-mcp-server) - MCP server for the Odds-API.io odds feed.
