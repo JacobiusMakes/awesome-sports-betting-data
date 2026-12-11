@@ -1,5 +1,5 @@
 ---
-description: Explore 17 runs of seven public sports data APIs. Compare response times, HTTP status and the endpoint each provider exposed without an API key.
+description: Compare the two latest sports API timing runs by endpoint, HTTP status and runner, or explore the 17-run historical edition.
 dataset:
   "@context": https://schema.org
   "@type": Dataset
@@ -27,6 +27,14 @@ dataset:
 Which sports data endpoints answered before you signed up? On November 30, seven endpoints responded to every request. Two returned HTTP 200 throughout. Four required authentication on every attempt, and one returned a mix of authentication and rate-limit responses.
 
 [Explore one date in your browser](https://lite.datasette.io/?csv=https%3A%2F%2Fraw.githubusercontent.com%2FJacobiusMakes%2Fodds-api-benchmarks%2F480b701907a6cb0de69b49ffff588c7c2a195705%2Fresults%2Fhttp-timing-history.csv#/data?sql=select+provider%2C+attempts%2C+http_2xx%2C+statuses_seen%2C%0A+++++++round%281000+%2A+p50_seconds%2C+1%29+as+median_ms%0Afrom+%5Bhttp-timing-history%5D%0Awhere+run_date+%3D+%3Aday%0Aorder+by+provider+collate+nocase&day=2026-11-30) · [Download the fixed CSV edition](https://github.com/JacobiusMakes/odds-api-benchmarks/releases/download/http-timing-history-2026-11-30/http-timing-history.csv)
+
+## Compare the two most recent runs
+
+[Open the two-run comparison in Datasette](https://lite.datasette.io/?csv=https%3A%2F%2Fraw.githubusercontent.com%2FJacobiusMakes%2Fodds-api-benchmarks%2Fmain%2Fresults%2Fhttp-timing-history.csv#/data?sql=select+run_date%2C+provider%2C+target_url%2C+attempts%2C+http_2xx%2C+statuses_seen%2C%0A+++++++round%281000+%2A+p50_seconds%2C+1%29+as+median_ms%2C+runner_platform%0Afrom+%5Bhttp-timing-history%5D%0Awhere+run_date+in+%28%0A++select+distinct+run_date+from+%5Bhttp-timing-history%5D%0A++order+by+run_date+desc+limit+2%0A%29%0Aorder+by+provider+collate+nocase%2C+run_date+desc) or [download the current timing history as CSV](https://raw.githubusercontent.com/JacobiusMakes/odds-api-benchmarks/main/results/http-timing-history.csv). The query picks the two newest dates in the file and shows each endpoint, how many requests returned 2xx, the status codes, median response time and runner platform.
+
+On December 7, 2026, the seven endpoints returned 140 HTTP replies. Only 40 were HTTP 200. Those came from the ParlayAPI and TheRundown sports-list endpoints. The other 100 replies were 86 authentication refusals (401) and 14 rate-limit responses (429). [Inspect the December 7 observations](https://github.com/JacobiusMakes/odds-api-benchmarks/blob/b0b92f23293cb0a2f5a61fd794abcebea11658be/results/2026-12-07/latency.json).
+
+When comparing weeks, check the endpoint and runner before interpreting a timing change. The November 30 and December 7 runs recorded different runner platforms. To measure quote freshness, you also need the timestamp of a priced selection.
 
 ## November 30 in one runner
 
