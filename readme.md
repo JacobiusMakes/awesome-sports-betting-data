@@ -8,6 +8,8 @@ A curated index for people who work with sports betting data: modelers, develope
 
 [Download the directory as CSV, JSON or SQLite](https://jacobiusmakes.github.io/awesome-sports-betting-data/download-directory/) to filter resources by category, or [compare two resources in a spreadsheet](https://jacobiusmakes.github.io/awesome-sports-betting-data/download-directory/#compare-two-resources).
 
+[Ask two vendors to prove the same market](https://jacobiusmakes.github.io/awesome-sports-betting-data/vendor-prop-trial/). Send one prop-data test and compare their replies before choosing a feed.
+
 [Suggest a resource or correct a listing](https://github.com/JacobiusMakes/awesome-sports-betting-data/issues/new?template=directory-resource.yml) with a public GitHub issue.
 
 Entries within each section are alphabetical. Vendors, including direct competitors of each other, are listed on equal footing with neutral one-line descriptions. See the Disclosure section for who maintains this list.
