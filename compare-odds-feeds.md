@@ -42,6 +42,8 @@ In the November 30, 2026 public benchmark, the SharpAPI and TheRundown targets b
 
 A feed can return a price for each team while supplying prices from only one bookmaker. You can check that both sides are present, but a cross-book comparison still needs a second bookmaker on the same market.
 
+First count the checks your import should return. Three fixtures and two required bookmakers give six fixture/book combinations, including any that are missing. The maintainer’s [runnable PostgreSQL example](https://jacobiusmakes.github.io/parlayapi-collections/postgres-books/) preserves all six and flags absent or unidentified books. It uses the ParlayAPI response shape. When testing another supplier, map its event and bookmaker identifiers first, then inspect the prices for the required market.
+
 Try the directory maintainer’s [offline basketball example](https://github.com/JacobiusMakes/parlayapi-line-shopper/releases/tag/v1.0.0). Run it as published, then add `--books north`. With both fictional bookmakers, South has the higher Comets price and North has the higher Owls price. With only North, the command reports no comparable odds. Both Comets and Owls still appear in the underlying fixture. Record the number of matched bookmakers separately from the number of outcomes.
 
 For a three-way market, ask which bookmaker supplies the best home, draw and away prices. In the maintainer’s [interactive soccer board](https://jacobiusmakes.github.io/parlayapi-notebooks/serie-a-draws/#book-selection), all three fictional books together imply 93.75%. Leave only North checked and the total reaches 105.43%, even though North still prices all three outcomes. Record which books your client can use alongside the outcomes you matched.
