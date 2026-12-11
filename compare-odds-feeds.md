@@ -2,6 +2,8 @@
 
 Suppose a client wants to display first-half basketball totals from one bookmaker. A provider can list the right league, book and market on its website while the particular quote the client needs is missing or too old to display. Use a small trial to decide whether to expand the evaluation.
 
+[Send a market test to two vendors](vendor-prop-trial.md) for NBA player points, an NHL alternate puck line or a two-leg same-game parlay. Both suppliers answer the same four questions.
+
 ## Write down what the client will accept
 
 In this fictional example, the client wants a pre-match row for Harbor at Valley in the Example Basketball League. The row must show North Book's **first-half total, over 82.5**, a decimal price and the time the source updated the quote. At collection, the quote must be at most 30 seconds old. The client accepts a CSV row for the prototype. Permission to display prices to customers is a separate requirement for launch.

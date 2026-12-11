@@ -1,0 +1,68 @@
+# Ask two vendors to prove the same market
+
+Send the same four questions to two sports-data suppliers before buying a feed. Each can return a reply link. Open the replies side by side, then ask for a redacted sample for every field that matters to your project.
+
+<div id="vendor-trial" hidden>
+<div id="choose-case">
+<label for="case-id"><strong>What does your project need?</strong></label>
+<select id="case-id"></select>
+</div>
+<h2 id="case-heading"></h2>
+<p id="case-brief"></p>
+<section id="supplier-request">
+<h3>Send this test</h3>
+<label for="ask-url">Send this link to both suppliers</label>
+<input id="ask-url" type="text" readonly>
+<button type="button" id="copy-ask">Copy request link</button>
+</section>
+<section id="supplier-answer">
+<h3>Supplier reply</h3>
+<p>Answer for one sample that meets the brief. “Can supply” means you can show the requested field. Send the evidence privately with your reply link.</p>
+<div id="questions"></div>
+<label for="reply-url">Reply link</label>
+<input type="text" id="reply-url" placeholder="Choose an answer for each question" readonly>
+<button type="button" id="copy-reply" disabled>Copy reply link</button>
+</section>
+<p id="copy-status" role="status"></p>
+<section id="returned" hidden>
+<h3>Returned supplier answers</h3>
+<div id="reply-summary"></div>
+</section>
+<section id="compare">
+<h2>Compare the replies</h2>
+<p>Keep track of who sent each link. The links carry the case and four choices. Anyone can edit them. Vendor identity, private samples and usage rights need independent confirmation.</p>
+<label for="supplier-a">Supplier A’s reply link</label><input id="supplier-a" type="text" autocomplete="off" spellcheck="false">
+<label for="supplier-b">Supplier B’s reply link</label><input id="supplier-b" type="text" autocomplete="off" spellcheck="false">
+<button type="button" id="compare-replies">Compare replies</button>
+<button type="button" id="fictional-replies">Try two fictional replies</button>
+<p id="compare-status" role="status"></p>
+<div id="comparison"></div>
+</section>
+<p id="trial-error" role="status"></p>
+</div>
+<noscript><p>The interactive reply links need JavaScript. You can run the trial by email using the four questions below.</p></noscript>
+
+## Run the NBA points trial by email
+
+Ask both suppliers for one pregame NBA player-points offer. Specify the same player, game, sportsbook, period, side and threshold in your private request.
+
+1. Can you identify the game, player and sportsbook and distinguish a full-game offer from a quarter or half?
+2. Can you give the exact line, Over or Under, quoted price and odds format from the same offer?
+3. Can you identify when that quote was updated and when you received it, including the timezone for each?
+4. Can you show how the same selection is identified on a second observation, including what happens if it disappears?
+
+For each answer, ask the supplier to mark **Can supply**, **Cannot supply**, or **Unconfirmed**. For a claimed match, inspect the sample. A missing price, the opposite side of a line or an application polling clock answers a different question.
+
+This directory is maintained by ParlayAPI. The worksheet applies the same questions to every supplier and produces no vendor ranking. [Browse the providers](https://jacobiusmakes.github.io/awesome-sports-betting-data/#odds-and-line-apis) or [read ParlayAPI’s player prop evaluation guide](https://parlay-api.com/player-props-api).
+
+<script src="../vendor-prop-trial.js" defer></script>
+<style>
+#vendor-trial{max-width:52rem}
+#vendor-trial label{display:block;margin:.75rem 0 .2rem}
+#vendor-trial input,#vendor-trial select{max-width:100%;border:1px solid currentColor;border-radius:.25rem;padding:.42rem .55rem;background:var(--bs-body-bg,white);color:inherit}
+#vendor-trial input{width:100%}
+#vendor-trial button{margin:.65rem .35rem .2rem 0;padding:.45rem .7rem}
+#vendor-trial th,#vendor-trial td{padding:.4rem;vertical-align:top;overflow-wrap:anywhere}
+#vendor-trial th{text-align:left}
+#vendor-trial [hidden]{display:none}
+</style>

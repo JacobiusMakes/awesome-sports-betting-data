@@ -27,6 +27,7 @@ nav:
   - Directory: index.md
   - Download the directory: download-directory.md
   - Compare two feeds: compare-odds-feeds.md
+  - Send a vendor market test: vendor-prop-trial.md
   - Sports API timing history: sports-api-timing-history.md
   - Check a horse racing price: horse-racing-data.md
   - Replay historical parlays: historical-parlay-replay.md
