@@ -89,6 +89,7 @@ Betting involves real financial risk and most bettors lose money. If gambling is
 - [Retrosheet](https://www.retrosheet.org/) - Play-by-play accounts of MLB games reaching back to the 19th century.
 - [SportsDataverse](https://www.sportsdataverse.org/) - Family of open-source sports data packages across R, Python, and Node.
 - [StatsNext NHL advanced stats](https://statsnext.com/nhl/advanced) - Current-season NHL skater rates per 60 minutes and goalie save percentages by game situation.
+- [Steezanomics November 2026 Prop Price Study](https://steezanomics.com/learn/sportsbook-player-prop-prices-november-2026/) - Pregame price comparisons for NFL, NBA and NHL player props, with a downloadable table of bookmaker-level results and denominators.
 - [Tennis Abstract](https://www.tennisabstract.com/) - Jeff Sackmann's tennis stats site with open match-level data.
 - [Tennis-Data.co.uk](http://www.tennis-data.co.uk/) - Free CSVs of historical ATP and WTA results with bookmaker odds.
 - [World Cup Score Explorer](https://parlay-api.com/tools/world-cup-scorelines) - ParlayAPI dataset of 360 matches from five men's World Cups, with regulation, extra-time and shoot-out scores derived from OpenFootball.
@@ -98,6 +99,7 @@ Betting involves real financial risk and most bettors lose money. If gambling is
 - [betfairlightweight](https://github.com/betcode-org/betfair) - Python client for the Betfair Exchange API.
 - [betting-model-starter](https://github.com/JacobiusMakes/betting-model-starter) - Template repository for building a betting model against a live odds feed, maintained by ParlayAPI.
 - [bonus-nko-cash-combinations](https://github.com/smnmrnv/bonus-nko-cash-combinations) - JavaScript reference for decimal-odds combinations with per-line rounding, pending returns, and separate unrounded fold sums.
+- [fggguide-betting-calculators](https://github.com/johnnyangelcoder/fggguide-betting-calculators) - JavaScript functions for settling football Asian handicaps and goal totals, including split stakes on quarter lines.
 - [flumine](https://github.com/betcode-org/flumine) - Betting trading framework built on top of betfairlightweight.
 - [implied](https://github.com/opisthokonta/implied) - R package implementing several methods for converting bookmaker odds into proper probabilities.
 - [OddsHarvester](https://github.com/jordantete/OddsHarvester) - Scraper for collecting odds and results from OddsPortal.
