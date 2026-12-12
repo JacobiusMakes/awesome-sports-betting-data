@@ -77,6 +77,7 @@ Betting involves real financial risk and most bettors lose money. If gambling is
 [Check Super Bowl favorites against the nflverse schedule](https://jacobiusmakes.github.io/parlayapi-notebooks/super-bowl-spreads/). Compare the listed line with each final score in a 27-game CSV or open the linked graph in CODAP.
 
 - [Beat the Bookie](https://www.kaggle.com/datasets/austro/beat-the-bookie-worldwide-football-dataset) - Kaggle dataset of roughly half a million football matches with closing odds from dozens of bookmakers.
+- [BET Intelligence calibration data](https://betintell.com/are-betting-odds-accurate/) - Download probability-band counts and observed win rates for NFL closing favorites and outcomes in a multi-sport sample.
 - [Betfair Hub Data Listing](https://betfair-datascientists.github.io/data/dataListing/) - Historical Betfair Exchange pricing data, indexed on the official automation hub.
 - [British Horseracing Authority Results](https://www.britishhorseracing.com/racing/results/) - Official British racing results searchable by date and course.
 - [FiveThirtyEight Data](https://github.com/fivethirtyeight/data) - Archive of the datasets behind FiveThirtyEight's sports forecasts, including Elo ratings.
