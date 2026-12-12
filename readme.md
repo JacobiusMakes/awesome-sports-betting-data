@@ -76,6 +76,8 @@ Betting involves real financial risk and most bettors lose money. If gambling is
 
 [Check Super Bowl favorites against the nflverse schedule](https://jacobiusmakes.github.io/parlayapi-notebooks/super-bowl-spreads/). Compare the listed line with each final score in a 27-game CSV or open the linked graph in CODAP.
 
+[Which forecasts made the deadline?](https://jacobiusmakes.github.io/parlayapi-notebooks/forecast-cutoff/) Test a 30-minute cutoff on archived NBA, NFL and MLB forecasts. Download the Python script to check the scores.
+
 - [Beat the Bookie](https://www.kaggle.com/datasets/austro/beat-the-bookie-worldwide-football-dataset) - Kaggle dataset of roughly half a million football matches with closing odds from dozens of bookmakers.
 - [BET Intelligence calibration data](https://betintell.com/are-betting-odds-accurate/) - Download probability-band counts and observed win rates for NFL closing favorites and outcomes in a multi-sport sample.
 - [Betfair Hub Data Listing](https://betfair-datascientists.github.io/data/dataListing/) - Historical Betfair Exchange pricing data, indexed on the official automation hub.
@@ -83,6 +85,7 @@ Betting involves real financial risk and most bettors lose money. If gambling is
 - [FiveThirtyEight Data](https://github.com/fivethirtyeight/data) - Archive of the datasets behind FiveThirtyEight's sports forecasts, including Elo ratings.
 - [Football-Data.co.uk](https://www.football-data.co.uk/) - Free CSVs of historical football results and bookmaker odds going back decades.
 - [Kaggle March Machine Learning Mania](https://www.kaggle.com/competitions/march-machine-learning-mania-2025) - Annual NCAA basketball prediction competition with rich historical tournament data.
+- [Leo graded game archive](https://huggingface.co/datasets/flychico/leo-graded-predictions-2026) - New Dawn Horizon’s NFL, NBA and MLB game probabilities with save times and results. Some MLB rows lack final scores.
 - [Match Charting Project](https://github.com/JeffSackmann/tennis_MatchChartingProject) - Crowdsourced shot-by-shot tennis match data.
 - [MLB Bullpen Workload](https://apify.com/o19750120/mlb-season-pitching-bullpen-data) - Historical MLB reliever workloads for 2023–2025 and 2025 starting pitcher data derived from Retrosheet.
 - [MoneyPuck](https://moneypuck.com/) - NHL win probabilities with downloadable shot-level data.
