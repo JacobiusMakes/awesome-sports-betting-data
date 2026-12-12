@@ -40,7 +40,18 @@ In the November 30, 2026 public benchmark, the SharpAPI and TheRundown targets b
 
 ## Can you compare two bookmakers?
 
-A feed can return a price for each team while supplying prices from only one bookmaker. You can check that both sides are present, but a cross-book comparison still needs a second bookmaker on the same market.
+Pick the game and two books before you look at the response. One bookmaker can supply both team prices. That gives you a complete moneyline at one book, but leaves nothing to compare across books.
+
+[Run the directory maintainer’s NBA example](https://jacobiusmakes.github.io/parlayapi-collections/two-books/). This uses ParlayAPI. The opening board is fictional. Choose **Check the NBA sample** to read up to five games without an account. Repeat the same test on the other feed with the same teams, start time and market.
+
+| What came back for the selected game | What to record |
+| --- | --- |
+| Both team prices and a market time at both books | Record both clocks and your receipt time. Apply your age cutoff before comparing prices. |
+| One book missing or one team missing | Keep the game and mark the comparison incomplete. |
+| A missing or ambiguous market clock | Record the time as unknown. |
+| Game outside the sample, or a failed request | Leave coverage undecided. Check the exact fixture separately. |
+
+The example uses American prices. Convert them to the same format as the other supplier’s before comparing. A difference between two snapshots can reflect when you collected them.
 
 First count the checks your import should return. Three fixtures and two required bookmakers give six fixture/book combinations, including any that are missing. The maintainer’s [runnable PostgreSQL example](https://jacobiusmakes.github.io/parlayapi-collections/postgres-books/) preserves all six and flags absent or unidentified books. It uses the ParlayAPI response shape. When testing another supplier, map its event and bookmaker identifiers first, then inspect the prices for the required market.
 
