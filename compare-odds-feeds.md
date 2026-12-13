@@ -24,6 +24,20 @@ Both fictional feeds returned a price for the same event and bookmaker at **18:0
 
 Equal prices alone would hide the mismatch. Keep A's row as a sample. For B, check the documented period filter and repeat the same observation while the market is open. A response with only a collection timestamp leaves source age **unknown**. A correctly matched quote last updated at 17:59:29 would be 31 seconds old and would fail this trial's cutoff.
 
+### One point, two outcomes
+
+Say both feeds show **1.91** for Austin at the same bookmaker. Your importer stores the game, book, market, team and price. What goes wrong if it drops the spread?
+
+| Fictional final, Austin first | Austin -4.5 | Austin -5.5 |
+| --- | --- | --- |
+| 104 to 100 | Misses | Misses |
+| 105 to 100 | Covers | Misses |
+| 106 to 100 | Covers | Covers |
+
+A four-point or six-point win hides the error. A five-point win exposes it. Keep a five-point result in your import tests. At 105 to 100, your code should return two distinct selections. Keep the signed line with the team even if a supplier reverses the order of its outcomes.
+
+[Run the five-point check](https://jacobiusmakes.github.io/parlayapi-collections/same-line/) with the directory maintainer’s ParlayAPI tool. Start with its fictional responses or compare two local NBA JSON files from The Odds API and ParlayAPI. It checks full-game markets only. The first-half example above still needs a separate period check.
+
 ### Did the older price take longer to fetch?
 
 Suppose you also timed each complete HTTP call on the client. Feed A took 400 milliseconds and Feed B took 900 milliseconds. A returned the older quote even though its request finished faster. Compare source age with the buyer’s age limit, and compare request duration with the time your application can wait. If the only timestamp is receipt, leave source age unknown.
