@@ -48,7 +48,7 @@ Betting involves real financial risk and most bettors lose money. If gambling is
 - [OddsPapi](https://oddspapi.io/) - Odds aggregator with a free tier and flat per-request pricing.
 - [OddsRelay](https://oddsrelay.io/) - Bookmaker prices across regions, with UK and Irish odds matched to exchange lay prices.
 - [OpticOdds](https://opticodds.com/) - Enterprise push odds feed built for trading desks and operators, sales led.
-- [ParlayAPI](https://parlay-api.com/) - Sportsbook odds, player props and prediction market data over an API.
+- [ParlayAPI](https://parlay-api.com/) - Sports odds API with player props and a public preview for comparing moneyline prices and timestamps across bookmakers without a key.
 - [Pinnacle API](https://pinnacleapi.github.io/) - Documentation for Pinnacle's B2B betting API, a common reference for sharp lines.
 - [PinnFeed](https://pinnfeed.io/) - Pinnacle odds over REST and WebSocket with closing lines and price changes.
 - [PinnRadar](https://pinnradar.com/) - Pinnacle pre-match and live odds over REST, WebSocket and SSE.
