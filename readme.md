@@ -72,6 +72,8 @@ Betting involves real financial risk and most bettors lose money. If gambling is
 
 [Can historical results tell you what a parlay would have paid?](historical-parlay-replay.md) Choose a results archive, a timestamped odds feed or a ticket export, then run six fictional tickets in SQLite.
 
+[Count the games in a Brasileirão backtest](https://github.com/openfootball/football.json/blob/3b8066e9c5825a84536185b8f11482cee3c7cb97/2025/br.1.json). OpenFootball lists 300 Série A fixtures from May 1 through November 30, 2025. [Compare archive dates in Portuguese](https://jacobiusmakes.github.io/parlayapi-collections/brasileirao/) for that window, then check each fixture for the market and price you need.
+
 [Explore a Serie A matchday](https://jacobiusmakes.github.io/parlayapi-notebooks/serie-a-draws/). Filter full-time draws and missing scores, or download the 380-fixture SQLite file.
 
 [Check Super Bowl favorites against the nflverse schedule](https://jacobiusmakes.github.io/parlayapi-notebooks/super-bowl-spreads/). Compare the listed line with each final score in a 27-game CSV or open the linked graph in CODAP.
