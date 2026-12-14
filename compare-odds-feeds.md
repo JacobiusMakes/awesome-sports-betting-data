@@ -73,6 +73,24 @@ Try the directory maintainer’s [offline basketball example](https://github.com
 
 For a three-way market, ask which bookmaker supplies the best home, draw and away prices. In the maintainer’s [interactive soccer board](https://jacobiusmakes.github.io/parlayapi-notebooks/serie-a-draws/#book-selection), all three fictional books together imply 93.75%. Leave only North checked and the total reaches 105.43%, even though North still prices all three outcomes. Record which books your client can use alongside the outcomes you matched.
 
+### Which team is favored when both prices are negative?
+
+In a two-team moneyline, compare what each side would return for the same stake at the **same book**. The shorter price pays less on a win. A minus sign alone cannot tell you which team has the shorter price.
+
+Here are three test cases for an odds importer. Prices are in American format, away team first. DK is DraftKings and FD is FanDuel. These are saved examples from the directory maintainer’s ParlayAPI previews on December 14, 2026.
+
+| Away at home | DK | FD | Result |
+| --- | --- | --- | --- |
+| Florida at Boston | +102 / −122 | −102 / −118 | Boston favored at both |
+| Pittsburgh at Jacksonville | +211 / −256 | +225 / −275 | Jacksonville favored at both |
+| Chicago at Buffalo | +120 / −142 | +120 / −142 | Buffalo favored at both, identical quotes |
+
+The [NHL example](https://jacobiusmakes.github.io/parlayapi-collections/nhl-odds-api/) is a useful test. At FanDuel, a $100 stake on Boston at −118 would win $84.75 before returning the stake. Florida at −102 would win $98.04. A parser that tags every negative price as a favorite would pick both teams. Confirm the overtime and shootout rules separately.
+
+In the [NFL example](https://jacobiusmakes.github.io/parlayapi-collections/nfl-odds-api/), the two Pittsburgh prices differ by $14 in winnings per $100, yet the books agree on the favorite. Keep **price difference**, **different favorite** and **missing comparison** as separate results. If the two sides pay the same at one book, report no favorite there.
+
+Both examples include market timestamps and a public request. The saved prices let you test the same inputs again. A new request can return different games. These observations cannot establish a price change over time or a provider’s overall coverage.
+
 ## Put a bound on the next trial
 
 A 15-minute window sampled once a minute, starting at minute 0 and ending before minute 15, gives 15 polls. If one poll takes two pages, budget 30 HTTP requests per feed, or 60 across two feeds. Retries and event discovery add requests. Use each provider's documented billing unit to calculate credits or cost. A per-game price needs a game count, even when you already know the request count.
