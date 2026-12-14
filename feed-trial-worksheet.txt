@@ -38,6 +38,18 @@ Cost and rights
   Permitted use for each feed, with dated source:
   Unconfirmed rights, coverage gaps or missing observations:
 
+Monthly comparison across the trial records
+  Use the same schedule and pass criteria for both feeds.
+  Active days, active hours per day, refreshes per hour and leagues:
+  Monthly calls and expected billable units, including extras:
+  Monthly fee covering that usage, currency and price date per feed:
+  Total scheduled trial observations, including missing or failed checks:
+  Observations meeting every requirement for A and for B:
+  Projected passes = monthly checks x trial passes / scheduled trial checks
+  Cost per 1,000 passes = monthly fee x 1,000 / projected passes
+  Leave the calculation undefined if its denominator is zero or unknown.
+  Which hours or leagues still need a sample before extrapolating?
+
 Decision
   Which requirements passed, failed or remain unknown?
   What is the smallest next sample or document needed?

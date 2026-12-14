@@ -77,6 +77,21 @@ For a three-way market, ask which bookmaker supplies the best home, draw and awa
 
 A 15-minute window sampled once a minute, starting at minute 0 and ending before minute 15, gives 15 polls. If one poll takes two pages, budget 30 HTTP requests per feed, or 60 across two feeds. Retries and event discovery add requests. Use each provider's documented billing unit to calculate credits or cost. A per-game price needs a game count, even when you already know the request count.
 
+### What does a month of usable checks cost?
+
+A scoreboard refreshes one league every minute for six hours each night. Across 30 days it makes 10,800 calls. On a plan charging one credit per market per region, adding spreads to a US moneyline request doubles the budget to 21,600 credits without adding a single call. A 20,000-credit tier would fall short by 1,600 credits.
+
+[Change the schedule and compare monthly plans](https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/) for The Odds API and ParlayAPI. The directory maintainer runs ParlayAPI. The calculator assumes every scheduled response returns all chosen markets and is billable. Use your own logs to check actual usage.
+
+Now compare the price of a useful result. Suppose the trial checks the same 100 scheduled observations on both feeds. Count one pass when all required books, markets and timestamps meet the brief in that observation. Keep missed games and failed calls in the denominator.
+
+| Fictional feed | Monthly fee | Trial passes | Projected passes in 10,800 checks | Monthly fee per 1,000 projected passes |
+| --- | ---: | ---: | ---: | ---: |
+| A | $20 | 50 of 100 | 5,400 | $3.70 |
+| B | $30 | 90 of 100 | 9,720 | $3.09 |
+
+Divide the fee by projected passes and multiply by 1,000. Here the higher fee buys more usable observations per dollar. The projection assumes each plan covers the full workload and the trial represents the rest of the month. With zero passes, leave the unit cost undefined. Repeat the check across the leagues and hours you intend to serve before committing.
+
 ## Copy this into the client brief
 
 [Open the plain-text trial worksheet](feed-trial-worksheet.txt). Save a copy for each observation and record both feeds against the same requirement. A missing source time leaves freshness unknown.
