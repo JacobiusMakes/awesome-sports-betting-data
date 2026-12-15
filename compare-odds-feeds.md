@@ -52,6 +52,24 @@ In the November 30, 2026 public benchmark, the SharpAPI and TheRundown targets b
 
 [Query the November 30 observations in your browser](sports-api-timing-history.md) to see all seven endpoints together, then change the date or look up an individual provider.
 
+## Time two odds streams
+
+One feed connects in 120 milliseconds. The other takes 350. Which one can put a price on your screen first?
+
+Start both requests on the same machine at the same time. For this fictional trial, each feed has 10 seconds to return North Book’s full-game home moneyline for Valley against Harbor. Match the same fixture, book and selection on both feeds. Start each stopwatch when you send the request and leave it running.
+
+| Time from request | Feed A | Feed B |
+| --- | --- | --- |
+| Connection opens | 0.12 s | 0.35 s |
+| First matching price in the opening snapshot | 1.40 s at +115 | 0.55 s at +115 |
+| First subsequent update with a matching price | 6.30 s at +115 | None observed in 10 s |
+
+**B showed the starting price 0.85 seconds sooner.** A’s update repeated +115. Neither sample shows a change in price. A heartbeat tells you the connection is alive. A withdrawal tells you to remove a quote. Neither gives you a price to display.
+
+If your screen needs a price within one second, B passed this attempt and A missed. Repeat across several games and record passes out of **all** attempts, including failed connections. Record how many windows had no update separately. A quiet market can explain a quiet window. To measure delivery delay, independently timestamp a change at the sportsbook and match that change on a synchronized clock.
+
+[Try the free NBA stream replay](https://jacobiusmakes.github.io/parlayapi-collections/odds-stream-timing/) from ParlayAPI, which the directory maintainer runs. Its fictional example separates these clocks without a key. Its optional Python test uses a ParlayAPI odds streaming subscription and accepts any qualifying NBA home price. Apply the same selection filter to both feeds for the matched trial above.
+
 ## Can you compare two bookmakers?
 
 Pick the game and two books before you look at the response. One bookmaker can supply both team prices. That gives you a complete moneyline at one book, but leaves nothing to compare across books.
