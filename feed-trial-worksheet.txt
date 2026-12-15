@@ -38,6 +38,17 @@ Cost and rights
   Permitted use for each feed, with dated source:
   Unconfirmed rights, coverage gaps or missing observations:
 
+Optional stream trial, one record per simultaneous pair
+  Time limit for a usable starting price and total observation window:
+  Record elapsed seconds from each request, without resetting the clock.
+  Connection opened, A / B:
+  First matching price in the opening snapshot, time and price, A / B:
+  First later matching priced update, time and price, A / B:
+  Did the price actually change, A / B? Record the first observed change:
+  Failed, withdrawn, unknown or quiet? Leave missing times blank.
+  Starting prices on time / all attempts, including failed connections:
+  Windows with no matching update / completed observation windows:
+
 Monthly comparison across the trial records
   Use the same schedule and pass criteria for both feeds.
   Active days, active hours per day, refreshes per hour and leagues:

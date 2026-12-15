@@ -35,6 +35,8 @@ Betting involves real financial risk and most bettors lose money. If gambling is
 
 [Compare two odds feeds](compare-odds-feeds.md) using one fixture, quote age and request duration. [Check whether both books price the same game](compare-odds-feeds.md#can-you-compare-two-bookmakers) before joining two sets of quotes. [Identify the favorite when both prices are negative](compare-odds-feeds.md#which-team-is-favored-when-both-prices-are-negative). [Test a five-point finish](compare-odds-feeds.md#one-point-two-outcomes) to catch a missing spread in your import. [Download the trial worksheet](https://jacobiusmakes.github.io/awesome-sports-betting-data/feed-trial-worksheet.txt) to record both results. For a public example from seven APIs, [query observed HTTP statuses and response times by date](https://jacobiusmakes.github.io/awesome-sports-betting-data/sports-api-timing-history/).
 
+[Time two odds streams](compare-odds-feeds.md#time-two-odds-streams) to see which delivers a usable price first. A connection can open before a price arrives.
+
 - [Arbifold Odds API](https://arbifold.com/api/) - Australian sports and racing odds API with player props, bookmakers' own same game multi prices, closing prices and results.
 - [Betfair Exchange](https://betfair-datascientists.github.io/) - Official automation hub for the Betfair Exchange API, with tutorials, models, and data access guides.
 - [Cloudbet API](https://www.cloudbet.com/api/) - Odds feed and betting API from a crypto sportsbook.
