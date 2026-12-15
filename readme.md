@@ -35,6 +35,8 @@ Betting involves real financial risk and most bettors lose money. If gambling is
 
 [Compare two odds feeds](compare-odds-feeds.md) using one fixture, quote age and request duration. [Check whether both books price the same game](compare-odds-feeds.md#can-you-compare-two-bookmakers) before joining two sets of quotes. [Identify the favorite when both prices are negative](compare-odds-feeds.md#which-team-is-favored-when-both-prices-are-negative). [Test a five-point finish](compare-odds-feeds.md#one-point-two-outcomes) to catch a missing spread in your import. [Download the trial worksheet](https://jacobiusmakes.github.io/awesome-sports-betting-data/feed-trial-worksheet.txt) to record both results. For a public example from seven APIs, [query observed HTTP statuses and response times by date](https://jacobiusmakes.github.io/awesome-sports-betting-data/sports-api-timing-history/).
 
+[How often can your scoreboard check odds?](https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/#scenario) Compare The Odds API and ParlayAPI for three leagues. Switching from one minute to five cuts scheduled calls by 80% but can miss short price moves. The directory maintainer runs ParlayAPI.
+
 [Compare odds API costs per 1,000 usable results](https://jacobiusmakes.github.io/awesome-sports-betting-data/compare-odds-feeds/#feed-trial-cost). Enter two monthly fees and your trial results. See how many checks the other feed would need to pass to catch up.
 
 [Time two odds streams](compare-odds-feeds.md#time-two-odds-streams) to see which delivers a usable price first. A connection can open before a price arrives.
