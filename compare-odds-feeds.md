@@ -121,6 +121,19 @@ A scoreboard refreshes one league every minute for six hours each night. Across 
 
 [Change the schedule and compare monthly plans](https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/) for The Odds API and ParlayAPI. The directory maintainer runs ParlayAPI. The calculator assumes every scheduled response returns all chosen markets and is billable. Use your own logs to check actual usage.
 
+#### What changes when you add two leagues?
+
+Suppose you cover the NBA, NFL and NHL for eight hours a day on 30 days. Each league needs one request per refresh, with moneylines, spreads and totals in one region. Assume each response is billable for all three markets.
+
+| Refresh interval | Calls per month | Credits at three per call |
+| --- | ---: | ---: |
+| One minute | 43,200 | 129,600 |
+| Five minutes | 8,640 | 25,920 |
+
+[Try the three-league example](https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/#scenario) in the same calculator. Check the plan limits on both sides. Then run a timing test. A five-minute schedule can miss a price that appears at 7:01 and disappears at 7:04 between two checks at 7:00 and 7:05. Checking every minute still depends on when the supplier publishes the price.
+
+#### How much does each passing check cost?
+
 Now compare the price of a useful result. Suppose the trial checks the same 100 scheduled observations on both feeds. Count one pass when all required books, markets and timestamps meet the brief in that observation. Keep missed games and failed calls in the denominator.
 
 Count a scheduled check once, even when it takes several requests. Include any extra charges in the fee. The estimate assumes the same pass rate next month.
