@@ -1,0 +1,141 @@
+/* Estimate cost per 1,000 usable checks. Compare exact fractions before rounding. */
+(() => {
+  'use strict';
+  const section = document.getElementById('feed-trial-cost');
+  if (!section || !section.attachShadow || section.shadowRoot || typeof BigInt !== 'function') return;
+  const root = section.attachShadow({mode:'open'});
+  // Only fixed markup is inserted here. User inputs are read as numbers, never as HTML.
+  root.innerHTML = `<style>
+* {box-sizing:border-box} :host {display:block} :host([hidden]) {display:none}
+#feed-budget {color:#112d33;background:#f4f8f7;color-scheme:light;border:1px solid #bcd0ce;border-radius:14px;padding:clamp(12px,3vw,24px);font-size:16px;margin:18px 0 14px;font-variant-numeric:tabular-nums;line-height:1.45}
+#feed-budget [hidden]{display:none}
+#feed-budget h4{font-weight:700;color:#112d33;font-size:1.25em;margin:0 0 .4em;padding:0;border:none}
+#feed-budget p{margin:0 0 14px;color:#254449}
+#feed-budget .fb-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#feed-budget .fb-panel{padding:14px;background:white;border:1px solid #c6d5d3;border-radius:10px;min-width:0}
+#feed-budget .fb-name{color:#245c72;font-size:.86em;font-weight:750;letter-spacing:.08em}
+#feed-budget .fb-panel:nth-child(2) .fb-name{color:#8f462a}
+#feed-budget label{display:block;width:auto;font-size:.9em;font-weight:600;margin:0 0 .85em;line-height:1.4}
+#feed-budget input{appearance:none;box-sizing:border-box;width:100%;max-width:none;height:44px;margin:5px 0 0;background:#fff;color:#133135;border-radius:6px;font:inherit;font-size:16px;font-weight:500;border:1px solid #789693;padding:7px 9px}
+#feed-budget [aria-invalid="true"]{border:2px solid #ab342e}
+#feed-budget button{border:1px solid #376462;border-radius:28px;background:#fff;color:#104e4d;padding:9px 16px;font-size:15px;min-height:44px;font-weight:650;cursor:pointer}
+#feed-budget button:hover{background:#e3f0ed}
+#feed-budget :focus-visible{outline:3px solid #0764b4;outline-offset:3px}
+#feed-budget .fb-amount{display:block;font-weight:750;overflow-wrap:anywhere;letter-spacing:-.04em;font-size:clamp(21px,3vw,30px);line-height:1.3;padding-top:6px;border-top:1px solid #d6e2e0}
+#feed-budget small{display:block;color:#314f53;font-size:.86em;margin-top:4px}
+#feed-budget #fb-verdict{padding:15px;border-radius:9px;background:#103f41;color:#f2fffb;margin:14px 0}
+#feed-budget #fb-verdict strong{font-weight:700;color:#bff68e;font-size:1.08em}
+#feed-budget #fb-detail{display:block;margin-top:6px}
+#feed-budget a {color:#094e56;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+#feed-budget .fb-next {border-top:1px solid #bcd0ce;margin:14px 0 0;padding-top:11px;font-size:15px}
+@media(max-width:620px){
+  #feed-budget .fb-pair{gap:8px}#feed-budget .fb-panel{padding:9px}
+  #feed-budget label{display:flex;flex-direction:column;justify-content:flex-end;min-height:82px;font-size:14px;margin-bottom:6px}
+  #feed-budget input{min-width:0;padding:5px 6px}#feed-budget .fb-name{font-size:.75em}
+}
+@media(max-width:359px){
+  #feed-budget .fb-pair{grid-template-columns:1fr}#feed-budget label{min-height:0}
+}
+</style>
+<div id="feed-budget" role="group" aria-label="Compare two odds API plans" hidden>
+<h4>Which odds feed costs less per usable result?</h4>
+<p>Try the fictional trial or use your own. Both feeds face the same checks. Count a pass only if every required price arrives on time. Include overages in the monthly fee.</p>
+<div class="fb-pair">
+<label>Checks per month<input id="fb-month" inputmode="numeric" value="10800" autocomplete="off"></label>
+<label>Checks in trial<input id="fb-trial" inputmode="numeric" value="100" autocomplete="off"></label>
+</div>
+<div class="fb-pair">
+<div class="fb-panel">
+<div class="fb-name">FEED A</div>
+<label>Monthly fee A ($)<input id="fb-cost-a" inputmode="decimal" value="20" autocomplete="off"></label>
+<label>Passes for A<input id="fb-hit-a" inputmode="numeric" value="50" autocomplete="off"></label>
+<div id="fb-a" hidden><span class="fb-amount" id="fb-amount-a"></span><small id="fb-count-a"></small></div>
+</div>
+<div class="fb-panel">
+<div class="fb-name">FEED B</div>
+<label>Monthly fee B ($)<input id="fb-cost-b" inputmode="decimal" value="30" autocomplete="off"></label>
+<label>Passes for B<input id="fb-hit-b" inputmode="numeric" value="90" autocomplete="off"></label>
+<div id="fb-b" hidden><span class="fb-amount" id="fb-amount-b"></span><small id="fb-count-b"></small></div>
+</div>
+</div>
+<div role="status" aria-live="polite" aria-atomic="true" id="fb-verdict"><strong id="fb-head"></strong><span id="fb-detail"></span></div>
+<button id="fb-reset" type="button">Restore example</button>
+<small>Amounts stay in this tab. All fees are in US dollars.</small>
+<p class="fb-next">Need a monthly fee? <a href="https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/">Price a polling schedule</a> or <a href="https://jacobiusmakes.github.io/parlayapi-collections/archive-check/">check a backtest window</a>. Both tools are from ParlayAPI, which the directory maintainer runs.</p>
+</div>`;
+  const by = id => root.getElementById('fb-' + id);
+  const panel = root.getElementById('feed-budget');
+  const inputs = Array.from(panel.querySelectorAll('input'));
+  const format = value => value.toLocaleString('en-US');
+  const tell = (label, text) => {
+    by('head').textContent = label;
+    by('detail').textContent = text;
+  };
+  function dollars(cents, denominator) {
+    if (cents > 0n && cents < denominator) return 'Under $0.01';
+    const amount = (cents + denominator / 2n) / denominator;
+    return '$' + format(amount / 100n) + '.' + String(amount % 100n).padStart(2, '0');
+  }
+  function update() {
+    for (const side of ['a', 'b']) {
+      by(side).hidden = true;
+      by('amount-' + side).textContent = '';
+      by('count-' + side).textContent = '';
+    }
+    for (const el of inputs) el.removeAttribute('aria-invalid');
+    function read(id, fee, min, max) {
+      const el = by(id);
+      const raw = el.value.trim();
+      const valid = fee ? /^\d+(?:\.\d{1,2})?$/.test(raw) : /^\d+$/.test(raw);
+      if (valid && raw.length <= 14) {
+        const [whole, fraction = ''] = raw.split('.');
+        const value = fee ? BigInt(whole) * 100n + BigInt(fraction.padEnd(2, '0')) : BigInt(whole);
+        if (value >= min && value <= max) return value;
+      }
+      el.setAttribute('aria-invalid', 'true');
+      return null;
+    }
+    const month = read('month', false, 1n, 1000000000n);
+    const trial = read('trial', false, 1n, 1000000000n);
+    if (month === null || trial === null) {
+      return tell('Check the schedule.', 'Use whole numbers from 1 to 1,000,000,000 without commas.');
+    }
+    const a = read('cost-a', true, 0n, 100000000n);
+    const b = read('cost-b', true, 0n, 100000000n);
+    const ha = read('hit-a', false, 0n, trial);
+    const hb = read('hit-b', false, 0n, trial);
+    if (a === null || b === null) {
+      return tell('Check the monthly costs.', 'Enter 0 to 1000000 in dollars with up to two decimal places. Leave out commas and currency signs.');
+    }
+    if (ha === null || hb === null) {
+      return tell('Check the pass counts.', 'Enter a whole number from 0 to ' + format(trial) + ' for each feed.');
+    }
+    function display(side, hits, fee) {
+      by('amount-' + side).textContent = hits ? dollars(fee * 1000n * trial, hits * month) : 'Undefined';
+      by('count-' + side).textContent = hits ? 'per 1,000 projected passes' : 'No trial checks passed';
+      by(side).hidden = false;
+    }
+    display('a', ha, a);
+    display('b', hb, b);
+    if (!ha || !hb) return tell('No cost comparison yet.', 'A feed with zero passes has no measurable cost per usable check. Verify coverage and filters before comparing prices.');
+    const gap = a * hb - b * ha;
+    if (!gap) return tell('The unit costs tie.', 'Compare missed games, source timestamps and display rights before choosing.');
+    const cheaper = gap < 0n ? 'A' : 'B';
+    const other = cheaper === 'A' ? 'B' : 'A';
+    const fee = cheaper === 'A' ? a : b;
+    const product = cheaper === 'A' ? b * ha : a * hb;
+    const threshold = fee ? (product + fee - 1n) / fee : null;
+    const same = by('amount-a').textContent === by('amount-b').textContent;
+    const detail = threshold === null || threshold > trial
+      ? 'Even passing every check would leave ' + other + ' more expensive per usable result at these prices.'
+      : 'At its current fee, ' + other + ' needs at least ' + format(threshold) + ' of ' + format(trial) + ' passes to match or beat ' + cheaper + ' on unit cost.';
+    tell('Feed ' + cheaper + ' costs less per usable result.', (same ? 'The displayed amounts round together. ' : '') + detail);
+  }
+  for (const input of inputs) input.addEventListener('input', update);
+  by('reset').addEventListener('click', () => {
+    for (const input of inputs) input.value = input.defaultValue;
+    update();
+  });
+  update();
+  panel.hidden = false;
+})();

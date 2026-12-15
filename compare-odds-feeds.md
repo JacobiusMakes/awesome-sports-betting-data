@@ -2,6 +2,8 @@
 
 Suppose a client wants to display first-half basketball totals from one bookmaker. A provider can list the right league, book and market on its website while the particular quote the client needs is missing or too old to display. Use a small trial to decide whether to expand the evaluation.
 
+[Calculate the monthly cost of usable odds](#feed-trial-cost) if you already have sample results.
+
 [Send a market test to two vendors](vendor-prop-trial.md) for NBA player points, an NHL alternate puck line or a two-leg same-game parlay. Both suppliers answer the same four questions.
 
 ## Write down what the client will accept
@@ -121,12 +123,23 @@ A scoreboard refreshes one league every minute for six hours each night. Across 
 
 Now compare the price of a useful result. Suppose the trial checks the same 100 scheduled observations on both feeds. Count one pass when all required books, markets and timestamps meet the brief in that observation. Keep missed games and failed calls in the denominator.
 
+Count a scheduled check once, even when it takes several requests. Include any extra charges in the fee. The estimate assumes the same pass rate next month.
+
+<div id="feed-trial-cost" style="scroll-margin-top:5rem"></div>
+<script src="../feed-budget.js" defer></script>
+
 | Fictional feed | Monthly fee | Trial passes | Projected passes in 10,800 checks | Monthly fee per 1,000 projected passes |
 | --- | ---: | ---: | ---: | ---: |
 | A | $20 | 50 of 100 | 5,400 | $3.70 |
 | B | $30 | 90 of 100 | 9,720 | $3.09 |
 
 Divide the fee by projected passes and multiply by 1,000. Here the higher fee buys more usable observations per dollar. The projection assumes each plan covers the full workload and the trial represents the rest of the month. With zero passes, leave the unit cost undefined. Repeat the check across the leagues and hours you intend to serve before committing.
+
+In this example, A needs 60 passes out of 100 to tie B at the current fees. Try changing A from 50 to 60, then to 61.
+
+### What if the project is a backtest?
+
+First check the oldest date you need. Polling current odds cannot recover a price from last season. [Check a league, book and start date](https://jacobiusmakes.github.io/parlayapi-collections/archive-check/) with ParlayAPI, which the directory maintainer runs. The tool estimates the requests and credits for one US moneyline lookup per day. An archive date range can contain gaps. Confirm the actual game, market and timestamp with a priced sample before committing to a plan.
 
 ## Copy this into the client brief
 
