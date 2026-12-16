@@ -2,7 +2,7 @@
 
 Suppose a client wants to display first-half basketball totals from one bookmaker. A provider can list the right league, book and market on its website while the particular quote the client needs is missing or too old to display. Use a small trial to decide whether to expand the evaluation.
 
-[Calculate the monthly cost of usable odds](#feed-trial-cost) if you already have sample results.
+[Estimate monthly API credits](#what-does-a-month-of-usable-checks-cost) before your first request, or [calculate the cost per 1,000 usable results](#feed-trial-cost) with your trial data.
 
 [Send a market test to two vendors](vendor-prop-trial.md) for NBA player points, an NHL alternate puck line or a two-leg same-game parlay. Both suppliers answer the same four questions.
 
@@ -117,9 +117,14 @@ A 15-minute window sampled once a minute, starting at minute 0 and ending before
 
 ### What does a month of usable checks cost?
 
-A scoreboard refreshes one league every minute for six hours each night. Across 30 days it makes 10,800 calls. On a plan charging one credit per market per region, adding spreads to a US moneyline request doubles the budget to 21,600 credits without adding a single call. A 20,000-credit tier would fall short by 1,600 credits.
+How can the same 10,800 calls use twice as many credits? Take a scoreboard that requests NBA odds for one US region once a minute, six hours a night for 30 nights. At one credit per returned market per region, a 20,000-credit plan covers the first version below.
 
-[Change the schedule and compare monthly plans](https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/) for The Odds API and ParlayAPI. The directory maintainer runs ParlayAPI. The calculator assumes every scheduled response returns all chosen markets and is billable. Use your own logs to check actual usage.
+| NBA request | HTTP calls | Monthly credits | Room on a 20,000-credit plan |
+| --- | ---: | ---: | --- |
+| [Moneyline](https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/#schedule-v1/nba/1/6/30/1/h2h) | 10,800 | 10,800 | 9,200 left |
+| [Moneyline and spreads](https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/#schedule-v1/nba/1/6/30/1/h2h-spreads) | 10,800 | 21,600 | 1,600 short |
+
+Open a row to compare The Odds API and ParlayAPI at that schedule. The directory maintainer runs ParlayAPI. Each estimate assumes all selected markets come back and every scheduled response is billable. Check actual usage against your logs. Retries and extra pages can add calls.
 
 #### What changes when you add two leagues?
 
@@ -127,10 +132,10 @@ Suppose you cover the NBA, NFL and NHL for eight hours a day on 30 days. Each le
 
 | Refresh interval | Calls per month | Credits at three per call |
 | --- | ---: | ---: |
-| One minute | 43,200 | 129,600 |
-| Five minutes | 8,640 | 25,920 |
+| [One minute](https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/#schedule-v1/nba/1/8/30/3/h2h-spreads-totals) | 43,200 | 129,600 |
+| [Five minutes](https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/#schedule-v1/nba/5/8/30/3/h2h-spreads-totals) | 8,640 | 25,920 |
 
-[Try the three-league example](https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/#scenario) in the same calculator. Check the plan limits on both sides. Then run a timing test. A five-minute schedule can miss a price that appears at 7:01 and disappears at 7:04 between two checks at 7:00 and 7:05. Checking every minute still depends on when the supplier publishes the price.
+Slowing the checks saves 103,680 credits in this example. Would you have seen the move? A five-minute schedule can miss a price that appears at 7:01 and disappears at 7:04 between two checks at 7:00 and 7:05. Checking every minute still depends on when the supplier publishes the price.
 
 #### How much does each passing check cost?
 
