@@ -12,6 +12,8 @@ In this fictional example, the client wants a pre-match row for Harbor at Valley
 
 For your own trial, agree on the period, outcome, line, odds format, maximum age and output before collecting a sample. Match the event by teams, competition and scheduled start. Store each provider's event ID separately.
 
+For a separate moneyline example, [compare two saved NBA responses](https://parlay-api.com/migrate-from-the-odds-api?utm_source=github&utm_medium=directory&utm_campaign=directory_fixture_match&utm_content=compare_odds_feeds#local-migration-check) with the directory maintainer’s ParlayAPI checker. In this fictional game the Owls are −120 in one snapshot and −125 in the other. Both pass because the teams, book and outcomes match and both markets have timestamps. Joining on the event ID alone would miss the game.
+
 ## Compare what actually came back
 
 Both fictional feeds returned a price for the same event and bookmaker at **18:00:00 UTC**, before tipoff. Their timestamps are on the same date and use UTC.
