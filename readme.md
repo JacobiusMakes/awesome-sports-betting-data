@@ -37,6 +37,8 @@ Betting involves real financial risk and most bettors lose money. If gambling is
 
 Building a scoreboard for the NBA, NFL and NHL? Compare The Odds API and ParlayAPI at [one minute between checks](https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/#schedule-v1/nba/1/8/30/3/h2h-spreads-totals) or [five minutes between checks](https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/#schedule-v1/nba/5/8/30/3/h2h-spreads-totals). With three markets per league, eight hours a day for 30 days, that changes 43,200 calls to 8,640. A price can move and come back between polls. The directory maintainer runs ParlayAPI.
 
+Before slowing the scoreboard down, [check for duplicate requests](https://jacobiusmakes.github.io/parlayapi-collections/odds-request-audit/). If the scoreboard and an alert fetch the same odds at the same instant, one response may serve both when permissions and timing allow. Run the check locally on redacted logs.
+
 [Compare odds API costs per 1,000 usable results](https://jacobiusmakes.github.io/awesome-sports-betting-data/compare-odds-feeds/#feed-trial-cost). Enter two monthly fees and your trial results. See how many checks the other feed would need to pass to catch up.
 
 [Time two odds streams](compare-odds-feeds.md#time-two-odds-streams) to see which delivers a usable price first. A connection can open before a price arrives.

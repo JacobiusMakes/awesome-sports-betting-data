@@ -137,6 +137,30 @@ Suppose you cover the NBA, NFL and NHL for eight hours a day on 30 days. Each le
 
 Slowing the checks saves 103,680 credits in this example. Would you have seen the move? A five-minute schedule can miss a price that appears at 7:01 and disappears at 7:04 between two checks at 7:00 and 7:05. Checking every minute still depends on when the supplier publishes the price.
 
+#### Did two workers fetch the same odds?
+
+An NBA scoreboard and an alert service each check the same three markets at 7 p.m. A third call lands one millisecond later. Which calls would you investigate before you cut the refresh rate?
+
+Try this in SQLite. Each row represents one successful, billed request. The example uses a permission group, a label for the complete request and the credits actually charged. The labels are local aliases.
+
+```sql
+WITH calls(at_utc, scope, request, credits) AS (
+  VALUES
+    ('2026-01-03T19:00:00.000Z', 'desk_a', 'nba_board', 3),
+    ('2026-01-03T19:00:00.000Z', 'desk_a', 'nba_board', 3),
+    ('2026-01-03T19:00:00.001Z', 'desk_a', 'nba_board', 3)
+)
+SELECT at_utc, scope, request, COUNT(*) AS copies,
+       (COUNT(*) - 1) * credits AS credits_to_review
+FROM calls
+GROUP BY at_utc, scope, request, credits
+HAVING COUNT(*) > 1
+```
+
+The first two calls match. Three of the nine credits are worth reviewing. The later observation might catch a new price. Keep timestamps at full precision in a consistent UTC format, and rule out duplicate log entries. Even simultaneous responses can differ.
+
+Use separate labels for different permissions, credentials or customers. Change the request label when any parameter changes. Only share responses when permitted and when one observation serves both readers. The maintainer's [local odds request audit](https://jacobiusmakes.github.io/parlayapi-collections/odds-request-audit/) runs the check in Python on a redacted CSV. Its monthly plan comparison uses ParlayAPI credits.
+
 #### How much does each passing check cost?
 
 Now compare the price of a useful result. Suppose the trial checks the same 100 scheduled observations on both feeds. Count one pass when all required books, markets and timestamps meet the brief in that observation. Keep missed games and failed calls in the denominator.
