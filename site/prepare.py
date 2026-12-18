@@ -19,6 +19,9 @@ for name in ("vendor-prop-trial.md", "horse-racing-data.md", "historical-parlay-
     copyfile(ROOT / name, DEST / name)
 copyfile(ROOT / "site" / "a5f22ba9b7294a21ad19f00a3d0be9fb.txt", DEST / "a5f22ba9b7294a21ad19f00a3d0be9fb.txt")
 
+(DEST / "trial").mkdir(exist_ok=True)
+copyfile(ROOT / "trial" / "player-points.sql", DEST / "trial" / "player-points.sql")
+
 (DEST / "racing").mkdir(exist_ok=True)
 copyfile(ROOT / "racing" / "race-card.sql", DEST / "racing" / "race-card.sql")
 

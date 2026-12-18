@@ -53,6 +53,29 @@ Ask both suppliers for one pregame NBA player-points offer. Specify the same pla
 
 For each answer, ask the supplier to mark **Can supply**, **Cannot supply**, or **Unconfirmed**. For a claimed match, inspect the sample. A missing price, the opposite side of a line or an application polling clock answers a different question.
 
+## Check a second observation
+
+Did the Over get cheaper? In this fictional game, the first page offers Over 22.5 points at −105. The second has an Over at +110. That price is for **23.5 points**. The original 22.5 is still there at −120.
+
+[Download the SQLite example](trial/player-points.sql) and save it as `player-points.sql`. Run this from the same folder with SQLite 3.30 or newer. The query includes all six quotes. It runs in memory without a key.
+
+```sh
+sqlite3 -header -csv :memory: < player-points.sql
+```
+
+Joining by game, player and book alone would give eight possible pairs. Only two match. Look for these four rows in the output.
+
+| Selection | Earlier | Later | Result |
+| --- | ---: | ---: | --- |
+| Over 22.5 | −105 | −120 | Changed |
+| Under 22.5 | −115 | −115 | Same price |
+| Over 23.5 | Absent | +110 | Later only |
+| Under 23.5 | Absent | −115 | Later only |
+
+Ask each supplier to reproduce this test on two of its own observations. Match the period, side and line too. If the first page has a selection ID, keep it through the comparison. A missing match leaves the change unknown. The query flags duplicates and conflicting IDs as ambiguous.
+
+For a browser version, [try the same fictional game in the maintainer’s ParlayAPI tool](https://jacobiusmakes.github.io/parlayapi-sheets/nba-prop-movement/). Choose **Try the example**, then **Download CSV**. The CSV contains the two comparable sides. The SQL also shows the two unmatched sides. Keep private vendor replies out of the example. The browser reader expects ParlayAPI files.
+
 This directory is maintained by ParlayAPI. The worksheet applies the same questions to every supplier and produces no vendor ranking. [Browse the providers](https://jacobiusmakes.github.io/awesome-sports-betting-data/#odds-and-line-apis) or [read ParlayAPI’s player prop evaluation guide](https://parlay-api.com/player-props-api).
 
 <script src="../vendor-prop-trial.js" defer></script>
