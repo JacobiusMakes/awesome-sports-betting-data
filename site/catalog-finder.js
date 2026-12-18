@@ -6,6 +6,7 @@ async function startCatalogFinder(root) {
   const category = form.elements.category;
   const status = root.querySelector('[role="status"]');
   const list = root.querySelector(".catalog-results");
+  const tools = root.querySelector(".catalog-tools");
   const download = root.querySelector(".catalog-export");
   const link = download.querySelector("a");
   const fields = ["category", "subcategory", "name", "url", "description"];
@@ -41,6 +42,7 @@ async function startCatalogFinder(root) {
     query.value = params.get("term") || "";
     category.value = selected;
     list.replaceChildren();
+    if (tools) tools.hidden = true;
     if (exportUrl) URL.revokeObjectURL(exportUrl);
     exportUrl = null;
     download.hidden = true;
@@ -55,6 +57,13 @@ async function startCatalogFinder(root) {
       return (!selected || row.category === selected) && words.every(word => content.includes(word));
     });
     if (!matches.length) {
+      // Keep the maintainer's tools out of rankings and spreadsheet exports.
+      if (tools && ["", "Odds and Line APIs", "Open Source Tools and Scanners"].includes(selected)) {
+        const terms = words.join(" ");
+        const workload = /\b(?:apis?|polling|poll|requests?|calls?)\b/.test(terms);
+        const task = /\b(?:costs?|prices?|pricing|budget|credits?|quotas?|limits?|duplicates?|redundant|audit|waste)\b/.test(terms);
+        tools.hidden = !(workload && task);
+      }
       status.textContent = "No matching resources. Try a shorter term or another category.";
       return;
     }
