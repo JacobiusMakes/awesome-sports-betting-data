@@ -113,6 +113,22 @@ In the [NFL example](https://jacobiusmakes.github.io/parlayapi-collections/nfl-o
 
 Both examples include market timestamps and a public request. The saved prices let you test the same inputs again. A new request can return different games. These observations cannot establish a price change over time or a provider’s overall coverage.
 
+### Can +170 and +180 give the same percentage?
+
+Harbor visits Valley. These fictional books quote the same two-way, full-game moneyline at the same time under identical rules. After removing each book’s margin proportionally, which book gives Harbor the highest percentage?
+
+| Book | Harbor (away) | Valley (home) |
+| --- | --- | --- |
+| A | +170 | −224 |
+| B | +180 | −200 |
+| C | +150 | −165 |
+
+For Book A, divide Harbor’s implied probability by the sum for both teams. That gives `(100/270) ÷ (100/270 + 224/324)`, or **34.88%**. Try B and C, keeping the full precision until the last step.
+
+Book B pays $10 more than A on a winning $100 stake on Harbor, yet both give Harbor **34.88%** after adjustment. Book C gives Harbor **39.11%**, or **4.23 percentage points** above the median of A and B.
+
+[Check the three calculations](https://jacobiusmakes.github.io/parlayapi-collections/consensus-odds/#demo) in the directory maintainer’s ParlayAPI example. The gap measures disagreement under this method. It cannot tell you Harbor’s true chance of winning.
+
 ## Put a bound on the next trial
 
 A 15-minute window sampled once a minute, starting at minute 0 and ending before minute 15, gives 15 polls. If one poll takes two pages, budget 30 HTTP requests per feed, or 60 across two feeds. Retries and event discovery add requests. Use each provider's documented billing unit to calculate credits or cost. A per-game price needs a game count, even when you already know the request count.
