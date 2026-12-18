@@ -2,7 +2,7 @@
 
 Suppose a client wants to display first-half basketball totals from one bookmaker. A provider can list the right league, book and market on its website while the particular quote the client needs is missing or too old to display. Use a small trial to decide whether to expand the evaluation.
 
-[Estimate monthly API credits](#what-does-a-month-of-usable-checks-cost) before your first request, or [calculate the cost per 1,000 usable results](#feed-trial-cost) with your trial data.
+[Estimate monthly API credits](#what-does-a-month-of-usable-checks-cost) before your first request, or [calculate the cost per 1,000 usable results](https://jacobiusmakes.github.io/awesome-sports-betting-data/compare-odds-feeds/#feed-trial-cost) with your trial data.
 
 [Send a market test to two vendors](vendor-prop-trial.md) for NBA player points, an NHL alternate puck line or a two-leg same-game parlay. Both suppliers answer the same four questions.
 
@@ -78,7 +78,9 @@ If your screen needs a price within one second, B passed this attempt and A miss
 
 Pick the game and two books before you look at the response. One bookmaker can supply both team prices. That gives you a complete moneyline at one book, but leaves nothing to compare across books.
 
-[Run the directory maintainer’s NBA example](https://jacobiusmakes.github.io/parlayapi-collections/two-books/). This uses ParlayAPI. The opening board is fictional. Choose **Check the NBA sample** to read up to five games without an account. Repeat the same test on the other feed with the same teams, start time and market.
+[Try the directory maintainer’s ParlayAPI example](https://jacobiusmakes.github.io/parlayapi-collections/two-books/?via=directory). The opening board is fictional. Choose **Check the NBA sample** for up to five games without an account. If a pregame matchup has comparable prices, choose **Check these books again** later in the same tab. Each click requests one sample.
+
+Compare the same team at the same book between checks. If the game drops out, record the second price as unknown. Equal prices at both checks can hide changes in between. Repeat the trial on the other feed with the same teams, start time and market.
 
 | What came back for the selected game | What to record |
 | --- | --- |
