@@ -1,0 +1,89 @@
+"""Run the downloadable player-points query against its own example and variants."""
+
+import sqlite3
+import unittest
+from pathlib import Path
+
+
+SQL = (Path(__file__).resolve().parents[1] / "trial/player-points.sql").read_text(encoding="utf-8")
+# Keep the distributed aggregation and classification intact in every variant.
+SAMPLE, PAIRING = SQL.split("\npaired AS (", 1)
+
+
+class TrialTest(unittest.TestCase):
+    def setUp(self):
+        self.db = sqlite3.connect(":memory:")
+        self.addCleanup(self.db.close)
+        self.db.execute("PRAGMA query_only = ON")
+        self.db.row_factory = sqlite3.Row
+
+    def variant(self, select):
+        source = SAMPLE.replace("quotes AS (", "original AS (")
+        return self.db.execute(source + "\nquotes AS (" + select + "),\npaired AS (" + PAIRING).fetchall()
+
+    def change_later(self, field, replacement):
+        query = SAMPLE + "\nq AS (SELECT * FROM quotes) SELECT * FROM q"
+        columns = [c[0] for c in self.db.execute(query).description]
+        self.assertIn(field, columns)
+        changed = f"CASE WHEN snapshot = 'later' THEN {replacement} ELSE {field} END AS {field}"
+        projection = ", ".join(changed if c == field else c for c in columns)
+        return self.variant("SELECT " + projection + " FROM original")
+
+    def test_naive_join_invents_pairs(self):
+        naive = self.db.execute(SAMPLE + """
+            naive AS (
+              SELECT * FROM quotes AS a JOIN quotes AS b USING (event_id, player, book)
+              WHERE a.snapshot = 'earlier' AND b.snapshot = 'later'
+            )
+            SELECT count(*) FROM naive
+        """).fetchone()[0]
+        self.assertEqual(naive, 8)
+        rows = self.db.execute(SQL).fetchall()
+        self.assertEqual([(r["line"], r["side"], r["earlier_price"], r["later_price"], r["status"])
+                          for r in rows], [
+            (22.5, "over", -105, -120, "changed"),
+            (22.5, "under", -115, -115, "same_price"),
+            (23.5, "over", None, 110, "later_only"),
+            (23.5, "under", None, -115, "later_only"),
+        ])
+        self.assertEqual(rows[0]["earlier_id"], "example-A")
+        self.assertEqual(rows[2]["later_id"], "example-B")
+        self.assertEqual(self.db.total_changes, 0)
+
+    def test_missing_second_observation(self):
+        rows = self.variant("SELECT * FROM original WHERE snapshot = 'earlier'")
+        self.assertEqual([r["status"] for r in rows], ["earlier_only", "earlier_only"])
+        self.assertTrue(all(r["later_price"] is None for r in rows))
+
+    def test_duplicate_side_is_ambiguous_without_discarding_other_sides(self):
+        for snapshot in ("earlier", "later"):
+            with self.subTest(snapshot=snapshot):
+                rows = self.variant(f"""
+                    SELECT * FROM original UNION ALL SELECT * FROM original
+                    WHERE snapshot = '{snapshot}' AND side = 'over' AND line = 22.5
+                """)
+                self.assertEqual([r["status"] for r in rows],
+                                 ["ambiguous", "same_price", "later_only", "later_only"])
+                for field in ("price", "id", "utc"):
+                    self.assertIsNone(rows[0][snapshot + "_" + field])
+
+    def test_unreliable_price_change(self):
+        for field, replacement in [
+            ("selection_id", "'another-id'"), ("selection_id", "NULL"),
+            ("updated_utc", "'2026-12-17T14:59:59Z'"),
+            ("updated_utc", "'2026-12-17T15:00:00Z'"),
+            ("updated_utc", "NULL"), ("american", "NULL"),
+        ]:
+            with self.subTest(field=field, replacement=replacement):
+                rows = self.change_later(field, replacement)
+                self.assertEqual(rows[0]["status"], "ambiguous")
+
+    def test_identity_changes_keep_the_two_observations_separate(self):
+        for key in ("event_id", "game_date", "home", "away", "book", "player", "market", "period"):
+            with self.subTest(key=key):
+                rows = self.change_later(key, "'other'")
+                self.assertCountEqual([r["status"] for r in rows], ["earlier_only"] * 2 + ["later_only"] * 4)
+
+
+if __name__ == "__main__":
+    unittest.main()
