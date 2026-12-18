@@ -8,6 +8,8 @@ Building a shortlist of odds feeds, searching for historical results or putting 
 
 ## Search the directory
 
+When is a $30 feed cheaper than a $20 feed? <a rel="noreferrer" href="../compare-odds-feeds/#feed-trial-cost">Compare the cost of 1,000 usable results</a> with your own trial numbers or the fictional example.
+
 [Try football in Historical Datasets](?term=football&category=Historical%20Datasets#search-the-directory) or [find sources that mention rosters](?term=rosters#search-the-directory). Search results link directly to each publisher.
 
 <div id="catalog-finder" data-catalog="../downloads/catalog.json">
@@ -31,6 +33,13 @@ Building a shortlist of odds feeds, searching for historical results or putting 
   <p role="status" aria-live="polite"></p>
   <p class="catalog-export" hidden><a download="sports-data-shortlist.csv">Download these results as CSV</a></p>
   <ul class="catalog-results"></ul>
+  <aside class="catalog-tools" hidden aria-label="Tools from the directory maintainer">
+    <p><strong>Planning an odds feed?</strong> The directory maintainer runs ParlayAPI. These tools are separate from the directory listings and CSV.</p>
+    <ul>
+      <li>Before building, <a rel="noreferrer" href="https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/">compare monthly API costs</a> for your leagues and polling schedule.</li>
+      <li>Already running a feed? <a rel="noreferrer" href="https://jacobiusmakes.github.io/parlayapi-collections/odds-request-audit/">Check for duplicate requests</a> locally with a redacted log before slowing down updates.</li>
+    </ul>
+  </aside>
   <noscript><p>Use the <a href="../">full directory</a> to browse every listing by category.</p></noscript>
 </div>
 <script src="../catalog-finder.js" defer></script>
