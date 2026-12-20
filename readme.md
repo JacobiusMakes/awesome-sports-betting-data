@@ -101,7 +101,7 @@ Before slowing the scoreboard down, [check for duplicate requests](https://jacob
 - [Match Charting Project](https://github.com/JeffSackmann/tennis_MatchChartingProject) - Crowdsourced shot-by-shot tennis match data.
 - [MLB Bullpen Workload](https://apify.com/o19750120/mlb-season-pitching-bullpen-data) - Historical MLB reliever workloads for 2023–2025 and 2025 starting pitcher data derived from Retrosheet.
 - [MoneyPuck](https://moneypuck.com/) - NHL win probabilities with downloadable shot-level data.
-- [NeuPortal Forecast Ledger](https://huggingface.co/datasets/neuportal/neuportal-forecast-ledger) - Open CSV of AI probability forecasts on Polymarket questions with the market price at each call and the outcome. Most rows are weather; 178 are sports.
+- [NeuPortal Forecast Ledger](https://huggingface.co/datasets/neuportal/neuportal-forecast-ledger) - Polymarket forecasts with prices at call time and outcomes for resolved questions, including 178 sports forecasts in a mostly weather dataset.
 - [nflverse](https://github.com/nflverse/nflverse-data) - Public NFL schedules with final scores and point spreads, plus play-by-play and rosters.
 - [Odds Portal](https://www.oddsportal.com/) - Browsable archive of closing odds across many bookmakers and leagues.
 - [OpenFootball](https://github.com/openfootball/football.json) - Public-domain league fixtures and results in JSON, organized by season and competition.
@@ -116,7 +116,7 @@ Before slowing the scoreboard down, [check for duplicate requests](https://jacob
 ## Open Source Tools and Scanners
 
 - [betfairlightweight](https://github.com/betcode-org/betfair) - Python client for the Betfair Exchange API.
-- [betting-model-starter](https://github.com/JacobiusMakes/betting-model-starter) - Template repository for building a betting model against a live odds feed, maintained by ParlayAPI.
+- [betting-model-starter](https://github.com/JacobiusMakes/betting-model-starter) - ParlayAPI’s Python template for modeling home margins and grading spreads on fictional basketball games.
 - [bonus-nko-cash-combinations](https://github.com/smnmrnv/bonus-nko-cash-combinations) - JavaScript reference for decimal-odds combinations with per-line rounding, pending returns, and separate unrounded fold sums.
 - [fggguide-betting-calculators](https://github.com/johnnyangelcoder/fggguide-betting-calculators) - JavaScript functions for settling football Asian handicaps and goal totals, including split stakes on quarter lines.
 - [flumine](https://github.com/betcode-org/flumine) - Betting trading framework built on top of betfairlightweight.
@@ -132,6 +132,10 @@ Before slowing the scoreboard down, [check for duplicate requests](https://jacob
 - [sports-betting](https://github.com/georgedouzas/sports-betting) - Python toolbox with betting datasets, backtesting, and value bet estimation.
 
 ## Modeling Books and Courses
+
+[Run a basketball model in Colab](https://colab.research.google.com/github/JacobiusMakes/betting-model-starter/blob/main/04-nba-spread-model.ipynb). Train on two fictional seasons, test on the third, then see how a four-point win grades at −3.5, −4 and −4.5.
+
+**Could you have made the prediction in time?** Filter the [NeuPortal CSV](https://huggingface.co/datasets/neuportal/neuportal-forecast-ledger/blob/cd4b69340850825773f017c4d47ab6c54a772151/forecasts.csv) to `track = sports`. Of 178 forecasts, 165 have outcomes. Add `sealed_before_resolution = true` to those 165 and only 125 remain. For the other 40, the file’s timestamps can’t establish that the forecast existed before the result.
 
 ### Books
 
