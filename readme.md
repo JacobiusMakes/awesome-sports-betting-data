@@ -101,6 +101,7 @@ Before slowing the scoreboard down, [check for duplicate requests](https://jacob
 - [Match Charting Project](https://github.com/JeffSackmann/tennis_MatchChartingProject) - Crowdsourced shot-by-shot tennis match data.
 - [MLB Bullpen Workload](https://apify.com/o19750120/mlb-season-pitching-bullpen-data) - Historical MLB reliever workloads for 2023–2025 and 2025 starting pitcher data derived from Retrosheet.
 - [MoneyPuck](https://moneypuck.com/) - NHL win probabilities with downloadable shot-level data.
+- [NeuPortal Forecast Ledger](https://huggingface.co/datasets/neuportal/neuportal-forecast-ledger) - Open CSV of AI probability forecasts on Polymarket questions with the market price at each call and the outcome. Most rows are weather; 178 are sports.
 - [nflverse](https://github.com/nflverse/nflverse-data) - Public NFL schedules with final scores and point spreads, plus play-by-play and rosters.
 - [Odds Portal](https://www.oddsportal.com/) - Browsable archive of closing odds across many bookmakers and leagues.
 - [OpenFootball](https://github.com/openfootball/football.json) - Public-domain league fixtures and results in JSON, organized by season and competition.
