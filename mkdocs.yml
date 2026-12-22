@@ -15,7 +15,7 @@ extra:
   share_cards:
     historical-parlay-replay.md:
       title: Both legs won. What did the ticket return?
-      description: Replay six soccer tickets in SQL. See what final scores can settle, which prices were available at the decision, and when the return is unknown.
+      description: Replay nine soccer tickets in SQL. See what final scores can settle, which quotes reached your app in time, and when the return is unknown.
       image: cards/historical-parlay-replay.png
       alt: Two fictional soccer winners with an accepted decimal price of 3.20 and a $10 stake return $32 gross.
     compare-odds-feeds.md:

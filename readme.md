@@ -80,7 +80,7 @@ Before slowing the scoreboard down, [check for duplicate requests](https://jacob
 
 [Check a racing price against the race and runner](horse-racing-data.md). Replay seven fictional win and place quotes with one time cutoff.
 
-[Can historical results tell you what a parlay would have paid?](historical-parlay-replay.md) Choose a results archive, a timestamped odds feed or a ticket export, then run six fictional tickets in SQLite.
+[Can historical results tell you what a parlay would have paid?](historical-parlay-replay.md) Run nine examples in SQLite. Watch a 1.90 price disappear from the replay when a withdrawal arrives, then check what happens when two prices share a timestamp.
 
 [Count the games in a Brasileirão backtest](https://github.com/openfootball/football.json/blob/3b8066e9c5825a84536185b8f11482cee3c7cb97/2025/br.1.json). OpenFootball lists 300 Série A fixtures from May 1 through November 30, 2025. [Compare archive dates in Portuguese](https://jacobiusmakes.github.io/parlayapi-collections/brasileirao/) for that window, then check each fixture for the market and price you need.
 
