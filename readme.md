@@ -109,6 +109,7 @@ Before slowing the scoreboard down, [check for duplicate requests](https://jacob
 - [SportsDataverse](https://www.sportsdataverse.org/) - Family of open-source sports data packages across R, Python, and Node.
 - [StatsNext NHL advanced stats](https://statsnext.com/nhl/advanced) - Current-season NHL skater rates per 60 minutes and goalie save percentages by game situation.
 - [Steezanomics November 2026 Prop Price Study](https://steezanomics.com/learn/sportsbook-player-prop-prices-november-2026/) - Pregame price comparisons for NFL, NBA and NHL player props, with a downloadable table of bookmaker-level results and denominators.
+- [Tabularium](https://tabularium.markets/) - UFC results since 1993, sportsbook odds since 2007, and Kalshi and Polymarket trades on shared bout IDs, by REST API, Parquet files or MCP server. Free plan with one full sample event; paid plans for the full history.
 - [Tennis Abstract](https://www.tennisabstract.com/) - Jeff Sackmann's tennis stats site with open match-level data.
 - [Tennis-Data.co.uk](http://www.tennis-data.co.uk/) - Free CSVs of historical ATP and WTA results with bookmaker odds.
 - [World Cup Score Explorer](https://parlay-api.com/tools/world-cup-scorelines) - ParlayAPI dataset of 360 matches from five men's World Cups, with regulation, extra-time and shoot-out scores derived from OpenFootball.
