@@ -86,6 +86,8 @@ Before slowing the scoreboard down, [check for duplicate requests](https://jacob
 
 [Explore a Serie A matchday](https://jacobiusmakes.github.io/parlayapi-notebooks/serie-a-draws/). Filter full-time draws and missing scores, or download the 380-fixture SQLite file.
 
+[Download 1,359 NFL games with moneylines and scores](https://jacobiusmakes.github.io/parlayapi-notebooks/nfl-favorites/#data). Replay the 2021–2025 regular seasons in Python and inspect how picking 900 winners in 1,350 decisions still lost 39.85 units at the recorded prices.
+
 [Check Super Bowl favorites against the nflverse schedule](https://jacobiusmakes.github.io/parlayapi-notebooks/super-bowl-spreads/). Compare the listed line with each final score in a 27-game CSV or open the linked graph in CODAP.
 
 [Which forecasts made the deadline?](https://jacobiusmakes.github.io/parlayapi-notebooks/forecast-cutoff/) Test a 30-minute cutoff on archived NBA, NFL and MLB forecasts. Download the Python script to check the scores.
