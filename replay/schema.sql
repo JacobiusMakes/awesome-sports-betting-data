@@ -15,7 +15,8 @@ CREATE TABLE quotes (
   book TEXT NOT NULL, game TEXT NOT NULL REFERENCES games(id),
   side TEXT NOT NULL CHECK(side IN ('H','D','A')),
   source_utc TEXT NOT NULL, seen_utc TEXT NOT NULL,
-  decimal_price REAL NOT NULL CHECK(decimal_price > 1),
+  -- NULL here represents an explicit withdrawal, never a missing observation.
+  decimal_price REAL CHECK(decimal_price IS NULL OR decimal_price > 1),
   PRIMARY KEY(book,game,side,source_utc,seen_utc)
 );
 INSERT INTO quotes VALUES
@@ -24,6 +25,10 @@ INSERT INTO quotes VALUES
   ('Cedar','g2','H','2026-05-15T17:59:50Z','2026-05-15T17:59:58Z',2.10),
   ('Cedar','g3','A','2026-05-15T17:59:10Z','2026-05-15T17:59:12Z',1.75),
   ('Cedar','g1','H','2026-05-15T17:59:59Z','2026-05-15T18:00:06Z',1.95),
+  ('Cedar','g2','A','2026-05-15T18:00:02Z','2026-05-15T18:00:04Z',NULL),
+  ('Cedar','g2','A','2026-05-15T18:00:10Z','2026-05-15T18:00:11Z',1.92),
+  ('Cedar','g2','A','2026-05-15T18:00:10Z','2026-05-15T18:00:12Z',1.96),
+  ('Cedar','g2','A','2026-05-15T18:00:16Z','2026-05-15T18:00:18Z',2.00),
   ('Birch','g2','A','2026-05-15T17:58:00Z','2026-05-15T17:58:02Z',2.05);
 
 CREATE TABLE cases (
@@ -38,7 +43,10 @@ INSERT INTO cases VALUES
   (3,'Second quote arrived late','Cedar','2026-05-15T17:59:53Z',0,NULL,NULL),
   (4,'Accepted losing ticket','Cedar','2026-05-15T18:00:00Z',1,1000,3500),
   (5,'Missing regulation result','Cedar','2026-05-15T18:00:00Z',1,1000,2900),
-  (6,'Results only','Cedar','2026-05-15T17:58:30Z',0,NULL,NULL);
+  (6,'Results only','Cedar','2026-05-15T17:58:30Z',0,NULL,NULL),
+  (7,'Price withdrawn','Cedar','2026-05-15T18:00:07Z',0,NULL,NULL),
+  (8,'Conflicting prices','Cedar','2026-05-15T18:00:12Z',0,NULL,NULL),
+  (9,'Newer price received','Cedar','2026-05-15T18:00:18Z',0,NULL,NULL);
 
 CREATE TABLE legs (
   case_id INTEGER NOT NULL REFERENCES cases(id),
@@ -49,20 +57,42 @@ CREATE TABLE legs (
 INSERT INTO legs VALUES
   (1,1,'g1','H'), (1,2,'g2','A'), (2,1,'g1','H'), (2,2,'g2','A'),
   (3,1,'g1','H'), (3,2,'g2','A'), (4,1,'g1','H'), (4,2,'g2','H'),
-  (5,1,'g1','H'), (5,2,'g3','A'), (6,1,'g1','H'), (6,2,'g2','A');
+  (5,1,'g1','H'), (5,2,'g3','A'), (6,1,'g1','H'), (6,2,'g2','A'),
+  (7,1,'g1','H'), (7,2,'g2','A'), (8,1,'g1','H'), (8,2,'g2','A'),
+  (9,1,'g1','H'), (9,2,'g2','A');
 
+-- Rank only the updates already received at the decision. Retain every
+-- observation tied at the newest eligible source time, including withdrawals.
 CREATE VIEW leg_evidence AS
-SELECT l.case_id, l.leg, l.game, l.side, c.decision_utc,
-       CASE WHEN g.final_home IS NULL THEN NULL
-            WHEN g.final_home > g.final_away THEN 'H'
-            WHEN g.final_home < g.final_away THEN 'A'
-            ELSE 'D' END AS final_side,
-       (SELECT q.decimal_price FROM quotes AS q
-        WHERE q.book=c.book AND q.game=l.game AND q.side=l.side
-          AND q.source_utc <= c.decision_utc AND q.seen_utc <= c.decision_utc
-          AND c.decision_utc < g.kickoff
-        ORDER BY q.source_utc DESC, q.seen_utc DESC LIMIT 1) AS observed_single
-FROM legs AS l JOIN cases AS c ON c.id=l.case_id JOIN games AS g ON g.id=l.game;
+WITH visible AS (
+  SELECT l.case_id, l.leg, l.game, l.side, c.decision_utc, g.kickoff,
+         g.final_home, g.final_away, q.source_utc, q.decimal_price,
+         dense_rank() OVER (
+           PARTITION BY l.case_id, l.leg ORDER BY q.source_utc DESC
+         ) AS recency
+  FROM legs AS l JOIN cases AS c ON c.id=l.case_id JOIN games AS g ON g.id=l.game
+  LEFT JOIN quotes AS q ON q.book=c.book AND q.game=l.game AND q.side=l.side
+    AND q.source_utc <= c.decision_utc AND q.seen_utc <= c.decision_utc
+    AND c.decision_utc < g.kickoff
+), latest AS (
+  SELECT case_id, leg, game, side, decision_utc,
+         CASE WHEN final_home IS NULL THEN NULL
+              WHEN final_home > final_away THEN 'H'
+              WHEN final_home < final_away THEN 'A'
+              ELSE 'D' END AS final_side,
+         CASE WHEN decision_utc >= kickoff THEN 'outside pregame'
+              WHEN source_utc IS NULL THEN 'unseen'
+              WHEN count(decimal_price) = 0 THEN 'withdrawn'
+              WHEN count(decimal_price) != count(*) OR min(decimal_price) != max(decimal_price)
+                THEN 'conflict'
+              ELSE 'quoted' END AS quote_state,
+         min(decimal_price) AS candidate
+  FROM visible WHERE recency=1
+  GROUP BY case_id, leg, game, side, decision_utc, kickoff, final_home, final_away, source_utc
+)
+SELECT case_id, leg, game, side, decision_utc, final_side,
+       CASE WHEN quote_state='quoted' THEN candidate END AS observed_single, quote_state
+FROM latest;
 
 CREATE VIEW ticket_replay AS
 WITH totals AS (
