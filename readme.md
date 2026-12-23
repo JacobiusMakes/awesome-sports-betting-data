@@ -14,7 +14,7 @@ A curated index for people who work with sports betting data: modelers, develope
 
 Entries within each section are alphabetical. Vendors, including direct competitors of each other, are listed on equal footing with neutral one-line descriptions. See the Disclosure section for who maintains this list.
 
-Betting involves real financial risk and most bettors lose money. If gambling is causing you or someone you know harm, free and confidential help exists: in the US, call or text 1-800-GAMBLER. More resources are in the Responsible Gambling section below.
+Betting involves real financial risk and most bettors lose money. If gambling is causing you or someone you know harm, free and confidential help exists: in the US, call or text 1-800-MY-RESET. More resources are in the Responsible Gambling section below.
 
 ## Contents
 
@@ -216,7 +216,7 @@ Most bettors lose money over time, and data or models do not change the house ed
 - [GamCare](https://www.gamcare.org.uk/) - UK charity operating the National Gambling Helpline.
 - [Gambling Therapy](https://www.gamblingtherapy.org/) - Free international online support service.
 - [GAMSTOP](https://www.gamstop.co.uk/) - Free UK self-exclusion scheme covering all licensed online operators.
-- [National Council on Problem Gambling](https://www.ncpgambling.org/) - US organization behind the 1-800-GAMBLER helpline, chat, and treatment directory.
+- [National Council on Problem Gambling](https://www.ncpgambling.org/) - US organization behind the 1-800-MY-RESET helpline, chat, and treatment directory.
 - [r/problemgambling](https://www.reddit.com/r/problemgambling/) - Peer support community for quitting gambling.
 - [Responsible Gambling Council](https://responsiblegambling.org/) - Canadian nonprofit focused on preventing gambling harm.
 
