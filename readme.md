@@ -121,6 +121,7 @@ Before slowing the scoreboard down, [check for duplicate requests](https://jacob
 - [betfairlightweight](https://github.com/betcode-org/betfair) - Python client for the Betfair Exchange API.
 - [betting-model-starter](https://github.com/JacobiusMakes/betting-model-starter) - ParlayAPI’s Python template for modeling home margins and grading spreads on fictional basketball games.
 - [bonus-nko-cash-combinations](https://github.com/smnmrnv/bonus-nko-cash-combinations) - JavaScript reference for decimal-odds combinations with per-line rounding, pending returns, and separate unrounded fold sums.
+- [closing-line-value](https://github.com/JacobiusMakes/closing-line-value) - ParlayAPI’s one-file Python tool for no-vig odds, closing line value, and Brier and log loss against the no-vig close. Runs offline on fictional examples.
 - [fggguide-betting-calculators](https://github.com/johnnyangelcoder/fggguide-betting-calculators) - JavaScript functions for settling football Asian handicaps and goal totals, including split stakes on quarter lines.
 - [flumine](https://github.com/betcode-org/flumine) - Betting trading framework built on top of betfairlightweight.
 - [implied](https://github.com/opisthokonta/implied) - R package implementing several methods for converting bookmaker odds into proper probabilities.
