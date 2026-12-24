@@ -35,17 +35,7 @@ Betting involves real financial risk and most bettors lose money. If gambling is
 
 ## Odds and Line APIs
 
-[Compare two odds feeds](compare-odds-feeds.md) using one fixture, quote age and request duration. [Check two books twice](https://jacobiusmakes.github.io/parlayapi-collections/two-books/?via=directory) to see which NBA prices changed in the maintainer’s ParlayAPI demo. [Identify the favorite when both prices are negative](compare-odds-feeds.md#which-team-is-favored-when-both-prices-are-negative). [Test a five-point finish](compare-odds-feeds.md#one-point-two-outcomes) to catch a missing spread in your import. [Download the trial worksheet](https://jacobiusmakes.github.io/awesome-sports-betting-data/feed-trial-worksheet.txt) to record both results. For a public example from seven APIs, [query observed HTTP statuses and response times by date](https://jacobiusmakes.github.io/awesome-sports-betting-data/sports-api-timing-history/).
-
-Switching from The Odds API? The same game can have different IDs in each feed. [Run a fictional NBA moneyline comparison](https://parlay-api.com/migrate-from-the-odds-api?utm_source=github&utm_medium=directory&utm_campaign=directory_fixture_match&utm_content=odds_and_line_apis#local-migration-check) with the directory maintainer’s ParlayAPI example. It runs locally without a key.
-
-Building a scoreboard for the NBA, NFL and NHL? Compare The Odds API and ParlayAPI at [one minute between checks](https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/#schedule-v1/nba/1/8/30/3/h2h-spreads-totals) or [five minutes between checks](https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/#schedule-v1/nba/5/8/30/3/h2h-spreads-totals). With three markets per league, eight hours a day for 30 days, that changes 43,200 calls to 8,640. A price can move and come back between polls. The directory maintainer runs ParlayAPI.
-
-Before slowing the scoreboard down, [check for duplicate requests](https://jacobiusmakes.github.io/parlayapi-collections/odds-request-audit/). If the scoreboard and an alert fetch the same odds at the same instant, one response may serve both when permissions and timing allow. Run the check locally on redacted logs.
-
-[Compare odds API costs per 1,000 usable results](https://jacobiusmakes.github.io/awesome-sports-betting-data/compare-odds-feeds/#feed-trial-cost). Enter two monthly fees and your trial results. See how many checks the other feed would need to pass to catch up.
-
-[Time two odds streams](compare-odds-feeds.md#time-two-odds-streams) to see which delivers a usable price first. A connection can open before a price arrives.
+The APIs come first. Ways to compare two feeds and the maintainer's worked examples follow the list.
 
 - [Arbifold Odds API](https://arbifold.com/api/) - Australian sports and racing odds API with player props, bookmakers' own same game multi prices, closing prices and results.
 - [Betfair Exchange](https://betfair-datascientists.github.io/) - Official automation hub for the Betfair Exchange API, with tutorials, models, and data access guides.
@@ -77,6 +67,18 @@ Before slowing the scoreboard down, [check for duplicate requests](https://jacob
 - [The Odds API](https://the-odds-api.com/) - Long-running self-serve odds API across many sports and bookmakers, with a free tier; the default in many tutorials.
 - [TheRundown](https://therundown.io/) - Odds and scores API that also carries Kalshi and Polymarket markets.
 - [Unabated API](https://unabated.com/odds-api/enterprise) - Low-latency odds API from the Unabated team, aimed at professional bettors.
+
+[Compare two odds feeds](compare-odds-feeds.md) using one fixture, quote age and request duration. [Check two books twice](https://jacobiusmakes.github.io/parlayapi-collections/two-books/?via=directory) to see which NBA prices changed in the maintainer’s ParlayAPI demo. [Identify the favorite when both prices are negative](compare-odds-feeds.md#which-team-is-favored-when-both-prices-are-negative). [Test a five-point finish](compare-odds-feeds.md#one-point-two-outcomes) to catch a missing spread in your import. [Download the trial worksheet](https://jacobiusmakes.github.io/awesome-sports-betting-data/feed-trial-worksheet.txt) to record both results. For a public example from seven APIs, [query observed HTTP statuses and response times by date](https://jacobiusmakes.github.io/awesome-sports-betting-data/sports-api-timing-history/).
+
+Switching from The Odds API? The same game can have different IDs in each feed. [Run a fictional NBA moneyline comparison](https://parlay-api.com/migrate-from-the-odds-api?utm_source=github&utm_medium=directory&utm_campaign=directory_fixture_match&utm_content=odds_and_line_apis#local-migration-check) with the directory maintainer’s ParlayAPI example. It runs locally without a key.
+
+Building a scoreboard for the NBA, NFL and NHL? Compare The Odds API and ParlayAPI at [one minute between checks](https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/#schedule-v1/nba/1/8/30/3/h2h-spreads-totals) or [five minutes between checks](https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/#schedule-v1/nba/5/8/30/3/h2h-spreads-totals). With three markets per league, eight hours a day for 30 days, that changes 43,200 calls to 8,640. A price can move and come back between polls. The directory maintainer runs ParlayAPI.
+
+Before slowing the scoreboard down, [check for duplicate requests](https://jacobiusmakes.github.io/parlayapi-collections/odds-request-audit/). If the scoreboard and an alert fetch the same odds at the same instant, one response may serve both when permissions and timing allow. Run the check locally on redacted logs.
+
+[Compare odds API costs per 1,000 usable results](https://jacobiusmakes.github.io/awesome-sports-betting-data/compare-odds-feeds/#feed-trial-cost). Enter two monthly fees and your trial results. See how many checks the other feed would need to pass to catch up.
+
+[Time two odds streams](compare-odds-feeds.md#time-two-odds-streams) to see which delivers a usable price first. A connection can open before a price arrives.
 
 ## Historical Datasets
 
