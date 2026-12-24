@@ -65,7 +65,7 @@ To run the exercise offline, download [the tables and views](replay/schema.sql) 
 
 An NBA model comparing a final moneyline across books can use a closing archive. For a decision at 18:00:03, a closing row alone cannot settle the question above.
 
-[Try the directory maintainer’s NBA closing-price notebook](https://colab.research.google.com/github/JacobiusMakes/betting-model-starter/blob/main/02-backtest-clv.ipynb). Leave `USE_ARCHIVE = False`, set `ARCHIVE_DATE` to a past UTC game date and run the settings cell. It checks ParlayAPI’s published history windows without making an odds request. Compare yesterday with 14 days ago. Both pages cost 10 credits each if requested, but the older date needs a longer history window under the listed terms. Check [plan limits](https://parlay-api.com/pricing) and coverage first. Even a successful empty page costs credits.
+[Try the directory maintainer’s NBA closing-price notebook](https://colab.research.google.com/github/JacobiusMakes/betting-model-starter/blob/main/02-backtest-clv.ipynb). Leave `USE_ARCHIVE = False`, set `ARCHIVE_DATE` to a past UTC game date and run the settings cell. It checks ParlayAPI’s published history windows without making an odds request. Compare yesterday with 14 days ago. Each page with rows costs 10 credits, but the older date needs a longer history window under the listed terms. Check [plan limits](https://parlay-api.com/pricing) and coverage first. A page with no rows costs nothing, and the `x-requests-last` response header shows what a call cost.
 
 For a historical simulation, decide how to handle missing prices before comparing strategies. Report how many candidate tickets had all required observations. Nine teaching cases cannot establish a betting edge.
 
