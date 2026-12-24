@@ -4,6 +4,8 @@
 
 A curated index for people who work with sports betting data: modelers, developers, researchers, and students. The previous index of this space, ianalloway/awesome-sports-betting, was archived in July 2026; this list aims to keep a living, fair, and link-checked index for the category.
 
+The maintainer is the founder of ParlayAPI ([plans and prices](https://parlay-api.com/pricing)), one of the odds APIs listed here, and several examples and tools on this page are from ParlayAPI. See Disclosure at the end.
+
 [Find a resource by name, topic or publisher](https://jacobiusmakes.github.io/awesome-sports-betting-data/download-directory/#search-the-directory). Narrow the results by category, share the search or save matching entries as CSV.
 
 [Download the directory as CSV, JSON or SQLite](https://jacobiusmakes.github.io/awesome-sports-betting-data/download-directory/) to filter resources by category, or [compare two resources in a spreadsheet](https://jacobiusmakes.github.io/awesome-sports-betting-data/download-directory/#compare-two-resources).
