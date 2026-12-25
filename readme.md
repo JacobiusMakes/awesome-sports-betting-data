@@ -41,6 +41,7 @@ The APIs come first. Ways to compare two feeds and the maintainer's worked examp
 - [Betfair Exchange](https://betfair-datascientists.github.io/) - Official automation hub for the Betfair Exchange API, with tutorials, models, and data access guides.
 - [Cloudbet API](https://www.cloudbet.com/api/) - Odds feed and betting API from a crypto sportsbook.
 - [dino.markets](https://dino.markets/) - Sports odds API with prices from sportsbooks and prediction markets, over REST or MCP, free to start.
+- [FanLine Wire](https://fanlinewire.com/) - FanDuel odds API with live and pre-match markets, NFL, NCAAF, NBA and NCAAB player props, and a free plan.
 - [Genius Sports](https://developer.geniussports.com/) - Enterprise official league data and odds feeds, sales led.
 - [KashRock](https://www.kashrock.com/docs) - Esports match data, odds and player props.
 - [LSports](https://www.lsports.eu/) - Enterprise pre-match and in-play odds feeds for operators.
