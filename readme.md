@@ -173,6 +173,7 @@ Before slowing the scoreboard down, [check for duplicate requests](https://jacob
 - [Dissonance.fi API](https://dissonance.fi/docs) - REST and WebSocket feed that matches the same event across Kalshi, Polymarket and other prediction markets, sports included, and reports price gaps after fees and depth. Paid, with a free Telegram alert feed.
 - [Kalshi API](https://docs.kalshi.com/) - REST and WebSocket documentation for the regulated US event exchange.
 - [Manifold API](https://docs.manifold.markets/) - API for the play-money prediction market.
+- [MatchWire](https://matchwire.win/) - REST, SSE and MCP service that maps the same sports game across Kalshi, Polymarket, Predict.fun and SX Bet to each venue's market ID. No prices; key required, paid, with a 14-day Starter trial.
 - [Metaculus API](https://www.metaculus.com/api/) - API for the forecasting platform's questions and community predictions.
 - [Polymarket Docs](https://docs.polymarket.com/) - Developer documentation for Polymarket's CLOB and market data APIs.
 - [PredictIt](https://www.predictit.org/) - Political prediction market with a public market data endpoint.
