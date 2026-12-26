@@ -28,6 +28,16 @@
 #feed-budget #fb-detail{display:block;margin-top:6px}
 #feed-budget a {color:#094e56;font-weight:650;text-decoration:underline;text-underline-offset:3px}
 #feed-budget .fb-next {border-top:1px solid #bcd0ce;margin:14px 0 0;padding-top:11px;font-size:15px}
+#fb-nba{margin-top:16px;background:#fff;border:1px solid #bcd0ce;border-radius:10px;padding:14px;overflow-wrap:anywhere}
+#fb-nba summary{cursor:pointer;color:#094e56;font-weight:700}
+#fb-nba p{margin:10px 0}
+#fb-nba label{display:block;min-height:0;margin:12px 0}
+#fb-nba select{display:block;width:100%;min-height:44px;font:inherit;font-weight:500;background:#fff;color:#133135;border:1px solid #789693;border-radius:6px;padding:6px;margin-top:5px}
+#fb-nba #fb-bill{display:block;color:#245c72;font-weight:700}
+#fb-nba #fb-quote{display:block;font-weight:600}
+#fb-nba a#fb-account{display:inline-block;background:#094e56;color:white;text-decoration:none;border-radius:7px;padding:11px 16px;margin:10px 0}
+#fb-nba a#fb-account:hover{text-decoration:underline}
+#fb-nba a#fb-account[hidden]{display:none}
 @media(max-width:620px){
   #feed-budget .fb-pair{gap:8px}#feed-budget .fb-panel{padding:9px}
   #feed-budget label{display:flex;flex-direction:column;justify-content:flex-end;min-height:82px;font-size:14px;margin-bottom:6px}
@@ -61,6 +71,22 @@
 <div role="status" aria-live="polite" aria-atomic="true" id="fb-verdict"><strong id="fb-head"></strong><span id="fb-detail"></span></div>
 <button id="fb-reset" type="button">Restore example</button>
 <small>Amounts stay in this tab. All fees are in US dollars.</small>
+<details id="fb-nba">
+<summary>Price this schedule for NBA odds on ParlayAPI</summary>
+<p>Use the monthly check count above for one US NBA odds request per check. Checking once a minute for six hours on 30 days takes 10,800 requests.</p>
+<label>Markets per request
+<select id="fb-markets">
+<option value="1">Moneyline</option>
+<option value="2">Moneyline + spreads</option>
+<option value="3">Moneyline + spreads + totals</option>
+</select>
+</label>
+<div role="status" aria-atomic="true"><span id="fb-bill"></span><span id="fb-quote"></span></div>
+<a id="fb-account" hidden></a>
+<small>Budget one credit per market per check. This assumes one region, no retries and no other account usage. Empty boards can cost less.</small>
+<p>To compare, enter the fee above for one feed and supply your own pass count. The example pass rates are fictional.</p>
+<small>The directory maintainer runs ParlayAPI. <a href="https://parlay-api.com/try">Check a sample</a> and confirm <a href="https://parlay-api.com/pricing">plans and usage rights</a>. Rates checked December 26, 2026.</small>
+</details>
 <p class="fb-next">Need a monthly fee? <a href="https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/">Price a polling schedule</a> or <a href="https://jacobiusmakes.github.io/parlayapi-collections/archive-check/">check a backtest window</a>. Both tools are from ParlayAPI, which the directory maintainer runs.</p>
 </div>`;
   const by = id => root.getElementById('fb-' + id);
@@ -75,6 +101,46 @@
     if (cents > 0n && cents < denominator) return 'Under $0.01';
     const amount = (cents + denominator / 2n) / denominator;
     return '$' + format(amount / 100n) + '.' + String(amount % 100n).padStart(2, '0');
+  }
+  // Keep the optional quote independent of both suppliers' trial results.
+  const markets = by('markets');
+  const tiers = [
+    ['Free', 1000n, 0], ['Starter', 20000n, 5], ['Pro', 100000n, 20],
+    ['Business', 1000000n, 40], ['Enterprise', 5000000n, 100], ['Scale', 50000000n, 200]
+  ];
+  function quoteNBA(month) {
+    const link = by('account');
+    link.hidden = true;
+    link.removeAttribute('href');
+    link.textContent = '';
+    by('bill').textContent = '';
+    if (month === null) {
+      by('quote').textContent = 'Enter a valid whole number of monthly checks above.';
+      return;
+    }
+    const count = BigInt(markets.value);
+    const credits = month * count;
+    by('bill').textContent = format(month) + ' × ' + count + ' = ' + format(credits) + (credits === 1n ? ' credit' : ' credits');
+    const tier = tiers.find(([, cap]) => credits <= cap);
+    if (!tier) {
+      by('quote').textContent = 'This exceeds the listed plans. Check custom capacity before buying.';
+      return;
+    }
+    const [name, cap, fee] = tier;
+    by('quote').textContent = (fee ? name + ' at $' + fee + '/month' : name) +
+      ' covers this budget with ' + format(cap - credits) + ' left.';
+    const url = new URL('https://parlay-api.com/signup');
+    if (fee) {
+      url.searchParams.set('tier', name.toLowerCase());
+      url.searchParams.set('billing_interval', 'month');
+    }
+    url.searchParams.set('utm_source', 'github_pages');
+    url.searchParams.set('utm_medium', 'directory');
+    url.searchParams.set('utm_campaign', 'nba_feed_trial');
+    url.searchParams.set('utm_content', name.toLowerCase());
+    link.href = url.href;
+    link.textContent = fee ? 'Choose ' + name + ' monthly' : 'Start with Free';
+    link.hidden = false;
   }
   function update() {
     for (const side of ['a', 'b']) {
@@ -96,6 +162,7 @@
       return null;
     }
     const month = read('month', false, 1n, 1000000000n);
+    quoteNBA(month);
     const trial = read('trial', false, 1n, 1000000000n);
     if (month === null || trial === null) {
       return tell('Check the schedule.', 'Use whole numbers from 1 to 1,000,000,000 without commas.');
@@ -131,8 +198,11 @@
       : 'At its current fee, ' + other + ' needs at least ' + format(threshold) + ' of ' + format(trial) + ' passes to match or beat ' + cheaper + ' on unit cost.';
     tell('Feed ' + cheaper + ' costs less per usable result.', (same ? 'The displayed amounts round together. ' : '') + detail);
   }
+  markets.addEventListener('input', update);
+  window.addEventListener('pageshow', update);
   for (const input of inputs) input.addEventListener('input', update);
   by('reset').addEventListener('click', () => {
+    markets.selectedIndex = 0;
     for (const input of inputs) input.value = input.defaultValue;
     update();
   });
