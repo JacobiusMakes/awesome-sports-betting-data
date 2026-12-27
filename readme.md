@@ -190,6 +190,7 @@ Before slowing the scoreboard down, [check for duplicate requests](https://jacob
 - [MCP Registry](https://registry.modelcontextprotocol.io/) - Official Model Context Protocol registry; search it for sports and odds servers.
 - [Odds API MCP Server](https://github.com/odds-api/odds-api/tree/main/mcp-server) - Open-source MCP server for events, bookmaker prices and line movement from Odds API.
 - [odds-api-mcp-server](https://github.com/odds-api-io/odds-api-mcp-server) - MCP server for the Odds-API.io odds feed.
+- [opuas-mcp](https://github.com/KEithwy1030/opuas-mcp) - Open-source MCP server for OPUAS football data: independent live win-probability curves, shot-level xG and pass networks for 10 competitions, useful as a non-market probability to compare against bookmaker prices. No odds feed. Free tier 1,000 requests/day.
 - [OddsSocket MCP](https://oddssocket.com/docs/mcp/) - Remote read-only MCP server for OddsSocket bookmaker lists, events and odds.
 - [parlay-api-mcp](https://github.com/JacobiusMakes/parlay-api-mcp) - MCP server for ParlayAPI with live odds, props, arbitrage, and EV tools.
 - [parlayapi-agent-tools](https://github.com/JacobiusMakes/parlayapi-agent-tools) - ParlayAPI odds tools packaged for LangChain, LlamaIndex, raw OpenAI or Anthropic function calling, and a Dify plugin.
