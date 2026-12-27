@@ -131,6 +131,7 @@ Before slowing the scoreboard down, [check for duplicate requests](https://jacob
 - [closing-line-value](https://github.com/JacobiusMakes/closing-line-value) - ParlayAPI’s one-file Python tool for no-vig odds, closing line value, and Brier and log loss against the no-vig close. Runs offline on fictional examples.
 - [fggguide-betting-calculators](https://github.com/johnnyangelcoder/fggguide-betting-calculators) - JavaScript functions for settling football Asian handicaps and goal totals, including split stakes on quarter lines.
 - [flumine](https://github.com/betcode-org/flumine) - Betting trading framework built on top of betfairlightweight.
+- [ha-sports-odds](https://github.com/JacobiusMakes/ha-sports-odds) - ParlayAPI’s Home Assistant integration that shows the next game, spread, total, best moneyline and win chance of chosen teams as sensors.
 - [implied](https://github.com/opisthokonta/implied) - R package implementing several methods for converting bookmaker odds into proper probabilities.
 - [OddsHarvester](https://github.com/jordantete/OddsHarvester) - Scraper for collecting odds and results from OddsPortal.
 - [oddsapiR](https://github.com/sportsdataverse/oddsapiR) - R wrapper for The Odds API, part of the SportsDataverse project.
@@ -191,7 +192,7 @@ Before slowing the scoreboard down, [check for duplicate requests](https://jacob
 - [odds-api-mcp-server](https://github.com/odds-api-io/odds-api-mcp-server) - MCP server for the Odds-API.io odds feed.
 - [OddsSocket MCP](https://oddssocket.com/docs/mcp/) - Remote read-only MCP server for OddsSocket bookmaker lists, events and odds.
 - [parlay-api-mcp](https://github.com/JacobiusMakes/parlay-api-mcp) - MCP server for ParlayAPI with live odds, props, arbitrage, and EV tools.
-- [parlayapi-agent-tools](https://github.com/JacobiusMakes/parlayapi-agent-tools) - ParlayAPI odds tools packaged for LangChain, LlamaIndex, and raw OpenAI or Anthropic function calling.
+- [parlayapi-agent-tools](https://github.com/JacobiusMakes/parlayapi-agent-tools) - ParlayAPI odds tools packaged for LangChain, LlamaIndex, raw OpenAI or Anthropic function calling, and a Dify plugin.
 - [parlayapi-betting-agent-starter](https://github.com/JacobiusMakes/parlayapi-betting-agent-starter) - Python starter for comparing no-vig probabilities across books and testing your own model. The first run checks fictional prices offline. [Create a repository from the template](https://github.com/JacobiusMakes/parlayapi-betting-agent-starter/generate) or open the linked Colab notebook. Choose demo mode for one anonymous sample.
 - [PinnFeed MCP](https://pinnfeed.io/docs/mcp) - Hosted MCP server for Pinnacle odds, price changes and closing lines.
 - [PinnRadar MCP](https://pinnradar.com/mcp) - Hosted MCP server for Pinnacle odds, line moves and price drops.
