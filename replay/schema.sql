@@ -21,7 +21,7 @@ CREATE TABLE quotes (
 );
 INSERT INTO quotes VALUES
   ('Cedar','g1','H','2026-05-15T17:59:00Z','2026-05-15T17:59:02Z',1.80),
-  ('Cedar','g2','A','2026-05-15T17:59:50Z','2026-05-15T17:59:58Z',1.90),
+  ('Cedar','g2','A','2026-05-15T17:59:50Z','2026-05-15T17:59:53.500Z',1.90),
   ('Cedar','g2','H','2026-05-15T17:59:50Z','2026-05-15T17:59:58Z',2.10),
   ('Cedar','g3','A','2026-05-15T17:59:10Z','2026-05-15T17:59:12Z',1.75),
   ('Cedar','g1','H','2026-05-15T17:59:59Z','2026-05-15T18:00:06Z',1.95),
@@ -64,31 +64,44 @@ INSERT INTO legs VALUES
 -- Rank only the updates already received at the decision. Retain every
 -- observation tied at the newest eligible source time, including withdrawals.
 CREATE VIEW leg_evidence AS
-WITH visible AS (
-  SELECT l.case_id, l.leg, l.game, l.side, c.decision_utc, g.kickoff,
-         g.final_home, g.final_away, q.source_utc, q.decimal_price,
+-- Input contract: valid UTC YYYY-MM-DDTHH:MM:SS[.fraction]Z, zero padded.
+-- Keep the whole second, then append only significant fraction digits.
+-- This makes .5Z and .500Z equal without rounding to milliseconds.
+WITH prices AS (
+  SELECT *, substr(source_utc,1,19) || rtrim(substr(source_utc,21),'Z0') AS source_key,
+            substr(seen_utc,1,19) || rtrim(substr(seen_utc,21),'Z0') AS seen_key
+  FROM quotes
+), decisions AS (
+  SELECT *, substr(decision_utc,1,19) || rtrim(substr(decision_utc,21),'Z0') AS decision_key
+  FROM cases
+), fixtures AS (
+  SELECT *, substr(kickoff,1,19) || rtrim(substr(kickoff,21),'Z0') AS kickoff_key
+  FROM games
+), visible AS (
+  SELECT l.case_id, l.leg, l.game, l.side, c.decision_utc, c.decision_key, g.kickoff_key,
+         g.final_home, g.final_away, q.source_key, q.decimal_price,
          dense_rank() OVER (
-           PARTITION BY l.case_id, l.leg ORDER BY q.source_utc DESC
+           PARTITION BY l.case_id, l.leg ORDER BY q.source_key DESC
          ) AS recency
-  FROM legs AS l JOIN cases AS c ON c.id=l.case_id JOIN games AS g ON g.id=l.game
-  LEFT JOIN quotes AS q ON q.book=c.book AND q.game=l.game AND q.side=l.side
-    AND q.source_utc <= c.decision_utc AND q.seen_utc <= c.decision_utc
-    AND c.decision_utc < g.kickoff
+  FROM legs AS l JOIN decisions AS c ON c.id=l.case_id JOIN fixtures AS g ON g.id=l.game
+  LEFT JOIN prices AS q ON q.book=c.book AND q.game=l.game AND q.side=l.side
+    AND q.source_key <= c.decision_key AND q.seen_key <= c.decision_key
+    AND c.decision_key < g.kickoff_key
 ), latest AS (
   SELECT case_id, leg, game, side, decision_utc,
          CASE WHEN final_home IS NULL THEN NULL
               WHEN final_home > final_away THEN 'H'
               WHEN final_home < final_away THEN 'A'
               ELSE 'D' END AS final_side,
-         CASE WHEN decision_utc >= kickoff THEN 'outside pregame'
-              WHEN source_utc IS NULL THEN 'unseen'
+         CASE WHEN decision_key >= kickoff_key THEN 'outside pregame'
+              WHEN source_key IS NULL THEN 'unseen'
               WHEN count(decimal_price) = 0 THEN 'withdrawn'
               WHEN count(decimal_price) != count(*) OR min(decimal_price) != max(decimal_price)
                 THEN 'conflict'
               ELSE 'quoted' END AS quote_state,
          min(decimal_price) AS candidate
   FROM visible WHERE recency=1
-  GROUP BY case_id, leg, game, side, decision_utc, kickoff, final_home, final_away, source_utc
+  GROUP BY case_id, leg, game, side, decision_utc, decision_key, kickoff_key, final_home, final_away, source_key
 )
 SELECT case_id, leg, game, side, decision_utc, final_side,
        CASE WHEN quote_state='quoted' THEN candidate END AS observed_single, quote_state
@@ -103,11 +116,12 @@ WITH totals AS (
          max(CASE WHEN leg=2 THEN observed_single END) AS product_of_singles
   FROM leg_evidence GROUP BY case_id
 )
-SELECT c.id, c.label, t.results_known, t.singles_known,
+SELECT c.id, c.label, coalesce(t.results_known,0) AS results_known,
+       coalesce(t.singles_known,0) AS singles_known,
        round(t.product_of_singles, 3) AS product_of_singles,
        c.ticket_price_milli / 1000.0 AS accepted_decimal,
-       CASE WHEN c.accepted=0 OR t.legs!=2 THEN NULL
+       CASE WHEN c.accepted=0 OR coalesce(t.legs,0)!=2 THEN NULL
             WHEN t.losing_legs>0 THEN 0
             WHEN t.results_known=2 THEN (c.stake_cents*c.ticket_price_milli+500)/1000
             END AS gross_return_cents
-FROM cases AS c JOIN totals AS t ON t.case_id=c.id;
+FROM cases AS c LEFT JOIN totals AS t ON t.case_id=c.id;
