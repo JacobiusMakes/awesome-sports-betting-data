@@ -47,6 +47,7 @@ The APIs come first. Ways to compare two feeds and the maintainer's worked examp
 - [Odds API](https://odds-api.net/) - Pre-match sports and racing odds with REST snapshots and line movement over SSE and WebSocket.
 - [Odds-API.io](https://odds-api.io/) - REST and WebSocket odds aggregator with value bet and arbitrage endpoints.
 - [OddsBlaze](https://oddsblaze.com/) - Sportsbook odds API with pricing tiered by data latency.
+- [OddsGrid](https://oddsgrid.dev/) - Soccer odds API with pre-match and live prices, closing odds, price history and match statistics over REST, with a free test key for core markets and paid plans.
 - [OddsPapi](https://oddspapi.io/) - Odds aggregator with a free tier and flat per-request pricing.
 - [OddsRelay](https://oddsrelay.io/) - Bookmaker prices across regions, with UK and Irish odds matched to exchange lay prices.
 - [OpticOdds](https://opticodds.com/) - Enterprise push odds feed built for trading desks and operators, sales led.
