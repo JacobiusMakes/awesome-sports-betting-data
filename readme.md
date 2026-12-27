@@ -50,6 +50,7 @@ The APIs come first. Ways to compare two feeds and the maintainer's worked examp
 - [OddsGrid](https://oddsgrid.dev/) - Soccer odds API with pre-match and live prices, closing odds, price history and match statistics over REST, with a free test key for core markets and paid plans.
 - [OddsPapi](https://oddspapi.io/) - Odds aggregator with a free tier and flat per-request pricing.
 - [OddsRelay](https://oddsrelay.io/) - Bookmaker prices across regions, with UK and Irish odds matched to exchange lay prices.
+- [OddsSocket](https://oddssocket.com/) - Sports odds API with bookmakers from 54 countries over REST and WebSocket, with a free REST plan for two bookmakers.
 - [OpticOdds](https://opticodds.com/) - Enterprise push odds feed built for trading desks and operators, sales led.
 - [ParlayAPI](https://parlay-api.com/) - Sports odds API with player props and a public preview for comparing moneyline prices and timestamps across bookmakers without a key.
 - [Pinnacle API](https://pinnacleapi.github.io/) - Documentation for Pinnacle's B2B betting API, a common reference for sharp lines.
@@ -188,6 +189,7 @@ Before slowing the scoreboard down, [check for duplicate requests](https://jacob
 - [MCP Registry](https://registry.modelcontextprotocol.io/) - Official Model Context Protocol registry; search it for sports and odds servers.
 - [Odds API MCP Server](https://github.com/odds-api/odds-api/tree/main/mcp-server) - Open-source MCP server for events, bookmaker prices and line movement from Odds API.
 - [odds-api-mcp-server](https://github.com/odds-api-io/odds-api-mcp-server) - MCP server for the Odds-API.io odds feed.
+- [OddsSocket MCP](https://oddssocket.com/docs/mcp/) - Remote read-only MCP server for OddsSocket bookmaker lists, events and odds.
 - [parlay-api-mcp](https://github.com/JacobiusMakes/parlay-api-mcp) - MCP server for ParlayAPI with live odds, props, arbitrage, and EV tools.
 - [parlayapi-agent-tools](https://github.com/JacobiusMakes/parlayapi-agent-tools) - ParlayAPI odds tools packaged for LangChain, LlamaIndex, and raw OpenAI or Anthropic function calling.
 - [parlayapi-betting-agent-starter](https://github.com/JacobiusMakes/parlayapi-betting-agent-starter) - Python starter for comparing no-vig probabilities across books and testing your own model. The first run checks fictional prices offline. [Create a repository from the template](https://github.com/JacobiusMakes/parlayapi-betting-agent-starter/generate) or open the linked Colab notebook. Choose demo mode for one anonymous sample.
