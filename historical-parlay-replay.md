@@ -22,7 +22,7 @@ In this fictional example the book accepted the two legs at **3.20**, so the win
 | --- | --- |
 | Accepted winning ticket | Two winning legs. The $10 stake at 3.20 returns $32 gross, or $22 profit. |
 | Straight prices only | Both selections won and both singles were visible. The combined price and actual return are unknown. |
-| Second quote arrived late | The source stamped the second price at 17:59:50 UTC. It reached the desk at 17:59:58. At 17:59:53 only one single was available. |
+| Second quote arrived late | The source stamped the second price at 17:59:50 UTC. It reached the desk at 17:59:53.500. At 17:59:53 only one single was available. |
 | Accepted losing ticket | One selection lost. Under the stated cash-ticket rules the gross return is $0. |
 | Missing regulation result | The ticket has an accepted price. One result is missing, and the known leg won, so the return is still unknown. |
 | Results only | Both final results are available in hindsight. Neither straight price from that book was visible by the earlier decision time. |
@@ -60,6 +60,60 @@ To run the exercise offline, download [the tables and views](replay/schema.sql) 
 .read schema.sql
 .read query.sql
 ```
+
+## Half a second can put a future price in your backtest
+
+The model makes its decision at 17:59:53. The book stamped a 1.90 quote
+three seconds earlier, but the app received it at 17:59:53.500. Should the
+model get to use it?
+
+Try this in the playground after running the nine cases. The last two
+columns show what a text comparison lets through and what the replay
+actually counts.
+
+```sql
+SELECT e.decision_utc, q.seen_utc, q.decimal_price,
+       q.seen_utc <= e.decision_utc AS raw_text_says_visible,
+       e.observed_single AS price_visible_at_decision
+FROM leg_evidence AS e
+JOIN cases AS c ON c.id = e.case_id
+JOIN quotes AS q ON q.book = c.book AND q.game = e.game AND q.side = e.side
+WHERE e.case_id = 3 AND e.leg = 2 AND q.decimal_price = 1.90;
+```
+
+You should get **1** in the fourth column and a **blank** in the fifth.
+SQLite sorts the dot in `.500Z` before the `Z` in the whole-second timestamp.
+That puts a late price on screen early. The replay compares the whole second
+and fractional digits together, treating `.5Z` and `.500Z` as the same instant.
+
+For your own data, first convert valid times to zero-padded UTC like
+`2026-05-15T17:59:53Z` or `2026-05-15T17:59:53.500Z`. The example assumes
+that format. Keep tickets with missing legs in the results so you can count
+how many you couldn't grade.
+
+## What would it cost to collect my own snapshots?
+
+A closing line can't tell you when your app saw a price. If you need that
+history, save each response with its receipt time. Before paying for a faster
+schedule, check how often your model actually makes a decision.
+
+For example, take one US NBA moneyline board per check during a three-hour
+window on 20 nights. [Download the maintainer’s Python example](https://raw.githubusercontent.com/JacobiusMakes/parlay-api-python/main/examples/odds_dashboard.py)
+and run these two estimates locally. Neither command needs a key or calls the API.
+
+```sh
+python3 odds_dashboard.py --minutes 5 --estimate 3 20
+python3 odds_dashboard.py --minutes 1 --estimate 3 20
+```
+
+* Every five minutes gives 36 checks a night, or **720 credits** a month. [ParlayAPI Free includes 1,000](https://parlay-api.com/signup?utm_source=github_pages&utm_medium=directory&utm_campaign=replay_receipt_time&utm_content=five_minute).
+* Every minute gives 180 checks a night, or **3,600 credits** a month. [Starter includes 20,000 for $5 a month](https://parlay-api.com/signup?tier=starter&billing_interval=month&utm_source=github_pages&utm_medium=directory&utm_campaign=replay_receipt_time&utm_content=one_minute).
+
+The dashboard displays current prices. You supply the storage. Both schedules
+can miss a price that comes and goes between checks. Neither reconstructs past
+tickets or supplies combined parlay prices. These estimates assume one market,
+one region and one credit per check. Include other calls and billable retries
+when you [compare plans](https://parlay-api.com/pricing) or [check your existing plan](https://parlay-api.com/dashboard/billing).
 
 ## If you only need the closing line
 
