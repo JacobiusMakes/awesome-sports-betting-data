@@ -91,6 +91,39 @@ For your own data, first convert valid times to zero-padded UTC like
 that format. Keep tickets with missing legs in the results so you can count
 how many you couldn't grade.
 
+## How many Brazilian games fall outside the archive?
+
+A two-leg football replay loses the whole ticket if either leg has no usable price. Start by ruling out impossible dates. On December 28, 2026, the earliest Série A game date with a bet365 moneyline in the ParlayAPI archive was August 16, 2025. That alone puts **118 of 300 fixtures (39.3%)** from May through November 2025 out of reach for that source.
+
+Run this in Python without a key. It reads [OpenFootball’s fixture dates](https://github.com/openfootball/football.json/blob/3b8066e9c5825a84536185b8f11482cee3c7cb97/2025/br.1.json) and the [six saved archive checks](https://jacobiusmakes.github.io/parlayapi-sheets/football-2026-12-28.json). ParlayAPI maintains this directory and supplied the archive sample.
+
+```python
+import json
+from urllib.request import urlopen
+
+def read(url):
+    with urlopen(url, timeout=15) as response:
+        return json.load(response)
+
+games = read("https://raw.githubusercontent.com/openfootball/football.json/"
+             "3b8066e9c5825a84536185b8f11482cee3c7cb97/2025/br.1.json")["matches"]
+checks = read("https://jacobiusmakes.github.io/parlayapi-sheets/"
+              "football-2026-12-28.json")["data"]
+dates = [game["date"] for game in games
+         if "2025-05-01" <= game["date"] <= "2025-11-30"]
+for row in checks:
+    if row["sport_key"] != "soccer_brazil_campeonato":
+        continue
+    first = row["first_moneyline_game_date"]
+    last = row["last_moneyline_game_date"]
+    outside = sum(day < first or day > last for day in dates)
+    print(row["source"], outside, "outside,", len(dates) - outside, "to check")
+```
+
+You should see 182 games left to check for bet365 and zero for Superbet, whose range begins in August 2026. This screen compares the recorded calendar dates. Reconcile kickoff times and time zones near each boundary. For the remaining fixtures, match the teams and look for home, draw and away prices at the same book before the decision time. Count a missing leg separately from a losing pick.
+
+[Repeat the source checks in Portuguese for Série A](https://jacobiusmakes.github.io/parlayapi-sheets/pt-br/odds-historicas-brasileirao/) or [in Spanish for Liga MX and LaLiga](https://jacobiusmakes.github.io/parlayapi-sheets/es/cuotas-historicas-liga-mx/). For your own dates, [check ParlayAPI’s archive and plan windows](https://parlay-api.com/historical-coverage?utm_source=github&utm_medium=directory&utm_campaign=directory_archive_dates&utm_content=fixture_window) before requesting a paid sample. A longer plan window cannot fill a missing fixture.
+
 ## What would it cost to collect my own snapshots?
 
 A closing line can't tell you when your app saw a price. If you need that
