@@ -184,6 +184,7 @@ Before slowing the scoreboard down, [check for duplicate requests](https://jacob
 - [Polymarket Docs](https://docs.polymarket.com/) - Developer documentation for Polymarket's CLOB and market data APIs.
 - [PredictIt](https://www.predictit.org/) - Political prediction market with a public market data endpoint.
 - [py-clob-client](https://github.com/Polymarket/py-clob-client) - Official Python client for the Polymarket CLOB.
+- [ROWNDTECH](https://rowndtech.com/) - REST and WebSocket API with live airport temperature for weather markets, updated every minute, with the day's high and low. Paid, with a 3-day trial.
 
 ## MCP Servers and AI Agent Tools
 
