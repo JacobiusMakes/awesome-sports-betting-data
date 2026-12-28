@@ -28,6 +28,45 @@ Both fictional feeds returned a price for the same event and bookmaker at **18:0
 
 Equal prices alone would hide the mismatch. Keep A's row as a sample. For B, check the documented period filter and repeat the same observation while the market is open. A response with only a collection timestamp leaves source age **unknown**. A correctly matched quote last updated at 17:59:29 would be 31 seconds old and would fail this trial's cutoff.
 
+### Can three prices still leave a market incomplete?
+
+Everton **+410**, draw **+330**, Manchester City **−165**. A feed importer that skips the draw gives Everton a 23.95% share of the two team prices. Include the draw and that falls to **18.65%**. The underlying Everton quote never changed.
+
+These are FanDuel prices from a ParlayAPI sample on December 28, 2026 at 03:13 UTC. The calculation divides each implied probability by the sum for the market. It estimates a share after removing the margin proportionally. It cannot tell you the actual chance of a win.
+
+Now imagine your importer has three rows, but the draw came from a second book. Try this Python check with the saved prices and fictional source labels. All rows here refer to the same fixture, snapshot and regulation-time market. Keep those fields separate in your own data.
+
+```python
+from collections import defaultdict
+
+def everton_share(rows):
+    books = defaultdict(list)
+    for book, side, price in rows:
+        books[book].append((side, price))
+    for book, pairs in books.items():
+        if len(pairs) != 3 or set(dict(pairs)) != {"EVE", "Draw", "MCI"}:
+            print(book, "skip")
+            continue
+        p = {side: 100/(100+x) if x > 0 else -x/(100-x)
+             for side, x in pairs}
+        print(book, f"{p['EVE']/sum(p.values()):.2%}")
+
+teams = [("A", "EVE", 410), ("A", "MCI", -165)]
+everton_share(teams + [("B", "Draw", 330)])
+everton_share(teams + [("A", "Draw", 330)])
+```
+
+The first call skips both books. The second prints `A 18.65%`. Try substituting a second Everton row for the draw. A row count alone would let it through. This example assumes valid American prices.
+
+For a two-way hockey moneyline that includes overtime and a shootout if needed, requiring a draw would reject a complete pair. Try the directory maintainer’s ParlayAPI worksheets. Each has a price you can edit and a Python example you can run without a key.
+
+- [España · Cambia la cuota del empate y comprueba el efecto en el Everton](https://jacobiusmakes.github.io/parlayapi-notebooks/downloads/odds-practice/cuotas-futbol-1x2.html)
+- [Brasil · Mude a odd do empate e confira a probabilidade do Everton](https://jacobiusmakes.github.io/parlayapi-notebooks/downloads/odds-practice/odds-futebol-1x2.html)
+- [Canada · Change Colorado’s price and check Anaheim’s share](https://jacobiusmakes.github.io/parlayapi-notebooks/downloads/odds-practice/nhl-odds-canada.html)
+- [Québec · Modifiez la cote de l’Avalanche et vérifiez celle des Ducks](https://jacobiusmakes.github.io/parlayapi-notebooks/downloads/odds-practice/cotes-lnh.html)
+
+**Budget for the checks you actually run.** With ParlayAPI, one standard odds call for one league, one market and one region costs one credit. Checking every five minutes for four hours a day over 30 days uses 1,440 credits. At ten minutes it uses 720. Each estimate assumes no retries or additional requests. [Check current prices and limits](https://parlay-api.com/pricing). The five-minute schedule fits [Starter monthly](https://parlay-api.com/signup?tier=starter&billing_interval=month&utm_source=github&utm_medium=directory&utm_campaign=directory_1x2_test&utm_content=starter), while the ten-minute schedule fits [Free](https://parlay-api.com/signup?utm_source=github&utm_medium=directory&utm_campaign=directory_1x2_test&utm_content=free).
+
 ### One point, two outcomes
 
 Say both feeds show **1.91** for Austin at the same bookmaker. Your importer stores the game, book, market, team and price. What goes wrong if it drops the spread?
