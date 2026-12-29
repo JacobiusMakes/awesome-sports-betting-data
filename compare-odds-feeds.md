@@ -226,8 +226,11 @@ Now compare the price of a useful result. Suppose the trial checks the same 100 
 
 Count a scheduled check once, even when it takes several requests. Include any extra charges in the fee. The estimate assumes the same pass rate next month.
 
+<div id="nba-props-sql" style="scroll-margin-top:5rem"></div>
+<div id="nba-props-schedule" style="scroll-margin-top:5rem"></div>
 <div id="feed-trial-cost" style="scroll-margin-top:5rem"></div>
-<script src="../feed-budget.js" defer></script>
+<script src="../feed-budget.js?v=props1" defer></script>
+<noscript><p><a href="#how-many-pages-does-an-nba-player-prop-check-take">See the NBA player points budget below.</a></p></noscript>
 
 | Fictional feed | Monthly fee | Trial passes | Projected passes in 10,800 checks | Monthly fee per 1,000 projected passes |
 | --- | ---: | ---: | ---: | ---: |
@@ -237,6 +240,14 @@ Count a scheduled check once, even when it takes several requests. Include any e
 Divide the fee by projected passes and multiply by 1,000. Here the higher fee buys more usable observations per dollar. The projection assumes each plan covers the full workload and the trial represents the rest of the month. With zero passes, leave the unit cost undefined. Repeat the check across the leagues and hours you intend to serve before committing.
 
 In this example, A needs 60 passes out of 100 to tie B at the current fees. Try changing A from 50 to 60, then to 61.
+
+#### How many pages does an NBA player prop check take?
+
+Suppose you refresh NBA player points every 30 seconds for two hours on six game nights. That makes **1,440 scheduled checks**. On the directory maintainer’s ParlayAPI, each successful league props page costs three credits, even an empty one. Count the pages your filters actually require.
+
+With four pages every time, that’s 1,440 × 4 × 3 = **17,280 credits**. Starter includes 20,000 per month. You could fetch a fifth page on 906 of those checks and finish at 19,998 credits. One more page puts you at 20,001. That’s a reason to measure how often page five shows up before you choose a plan.
+
+[Check NBA player points coverage](https://parlay-api.com/player-props-api) with your own key, then inspect the charge on a sample page. For a local test without a key, [match six fictional player quotes in SQLite](vendor-prop-trial.md#check-a-second-observation). These budgets assume no other usage. Check [current plan limits](https://parlay-api.com/pricing) for your account.
 
 ### What if the project is a backtest?
 

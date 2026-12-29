@@ -84,7 +84,7 @@ Building a scoreboard for the NBA, NFL and NHL? Compare The Odds API and ParlayA
 
 Before slowing the scoreboard down, [check for duplicate requests](https://jacobiusmakes.github.io/parlayapi-collections/odds-request-audit/). If the scoreboard and an alert fetch the same odds at the same instant, one response may serve both when permissions and timing allow. Run the check locally on redacted logs.
 
-[Compare odds API costs per 1,000 usable results](https://jacobiusmakes.github.io/awesome-sports-betting-data/compare-odds-feeds/#feed-trial-cost). Enter two monthly fees and your trial results. See how many checks the other feed would need to pass to catch up.
+[Compare odds API costs per 1,000 usable results](https://jacobiusmakes.github.io/awesome-sports-betting-data/compare-odds-feeds/#feed-trial-cost). Enter two monthly fees and your trial results. For player props, [see how one extra page can change the monthly plan](https://jacobiusmakes.github.io/awesome-sports-betting-data/compare-odds-feeds/#nba-props-schedule) in the maintainer’s ParlayAPI example.
 
 [Time two odds streams](compare-odds-feeds.md#time-two-odds-streams) to see which delivers a usable price first. A connection can open before a price arrives.
 

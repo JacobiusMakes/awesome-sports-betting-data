@@ -90,6 +90,8 @@ Joining by game, player and book alone would give eight possible pairs. Only two
 
 Ask each supplier to reproduce this test on two of its own observations. Match the period, side and line too. If the first page has a selection ID, keep it through the comparison. A missing match leaves the change unknown. The query flags duplicates and conflicting IDs as ambiguous.
 
+How many requests did it take to find both sides? [Price a month of NBA player points](https://jacobiusmakes.github.io/awesome-sports-betting-data/compare-odds-feeds/#nba-props-sql) with the directory maintainer’s ParlayAPI example. Count every page you had to fetch, including a successful empty page.
+
 For a browser version, [try the same fictional game in the maintainer’s ParlayAPI tool](https://jacobiusmakes.github.io/parlayapi-sheets/nba-prop-movement/). Choose **Try the example**, then **Download CSV**. The CSV contains the two comparable sides. The SQL also shows the two unmatched sides. Keep private vendor replies out of the example. The browser reader expects ParlayAPI files.
 
 This directory is maintained by ParlayAPI. The worksheet applies the same questions to every supplier and produces no vendor ranking. [Browse the providers](https://jacobiusmakes.github.io/awesome-sports-betting-data/#odds-and-line-apis) or [read ParlayAPI’s player prop evaluation guide](https://parlay-api.com/player-props-api).
