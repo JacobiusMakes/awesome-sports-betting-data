@@ -12,6 +12,8 @@ The maintainer is the founder of ParlayAPI ([plans and prices](https://parlay-ap
 
 [Ask two vendors to prove the same market](https://jacobiusmakes.github.io/awesome-sports-betting-data/vendor-prop-trial/). Compare their replies or [run the SQLite player points exercise](https://jacobiusmakes.github.io/awesome-sports-betting-data/vendor-prop-trial/#check-a-second-observation) to catch mismatched lines.
 
+What happens if it’s 1–1 after regulation? Test a supplier’s settlement rules. [LaLiga · 1X2](https://jacobiusmakes.github.io/awesome-sports-betting-data/vendor-prop-trial/#ask/laliga) · [Ligue 1 · 1N2](https://jacobiusmakes.github.io/awesome-sports-betting-data/vendor-prop-trial/#ask/ligue1) · [Brasileirão Série A · 1X2](https://jacobiusmakes.github.io/awesome-sports-betting-data/vendor-prop-trial/#ask/brasileirao) · [LNH · Québec · Vainqueur du match](https://jacobiusmakes.github.io/awesome-sports-betting-data/vendor-prop-trial/#ask/lnh)
+
 [Suggest a resource or correct a listing](https://github.com/JacobiusMakes/awesome-sports-betting-data/issues/new?template=directory-resource.yml) with a public GitHub issue.
 
 Entries within each section are alphabetical. Vendors, including direct competitors of each other, are listed on equal footing with neutral one-line descriptions. See the Disclosure section for who maintains this list.
