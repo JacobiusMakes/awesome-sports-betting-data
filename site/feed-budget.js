@@ -33,7 +33,8 @@
 #fb-nba p{margin:10px 0}
 #fb-nba label{display:block;min-height:0;margin:12px 0}
 #fb-nba select{display:block;width:100%;min-height:44px;font:inherit;font-weight:500;background:#fff;color:#133135;border:1px solid #789693;border-radius:6px;padding:6px;margin-top:5px}
-#fb-nba #fb-bill{display:block;color:#245c72;font-weight:700}
+#fb-nba #fb-summary{margin-top:16px;background:#ebf5f2;border-left:4px solid #287264;border-radius:5px;padding:12px}
+#fb-nba #fb-bill{display:block;color:#245c72;font-weight:700;margin-bottom:5px}
 #fb-nba #fb-quote{display:block;font-weight:600}
 #fb-nba a#fb-account{display:inline-block;background:#094e56;color:white;text-decoration:none;border-radius:7px;padding:11px 16px;margin:10px 0}
 #fb-nba a#fb-account:hover{text-decoration:underline}
@@ -72,8 +73,15 @@
 <button id="fb-reset" type="button">Restore example</button>
 <small>Amounts stay in this tab. All fees are in US dollars.</small>
 <details id="fb-nba">
-<summary>Price this schedule for NBA odds on ParlayAPI</summary>
-<p>Use the monthly check count above for one US NBA odds request per check. Checking once a minute for six hours on 30 days takes 10,800 requests.</p>
+<summary>Price NBA odds or player props on ParlayAPI</summary>
+<label>What do you request?
+<select id="fb-route">
+<option value="odds">Game odds</option>
+<option value="props">Player props by league</option>
+</select>
+</label>
+<div id="fb-odds">
+<p>Use the monthly check count above for one US NBA odds request per check. For example, checking once a minute for six hours on 30 days takes 10,800 requests.</p>
 <label>Markets per request
 <select id="fb-markets">
 <option value="1">Moneyline</option>
@@ -81,11 +89,22 @@
 <option value="3">Moneyline + spreads + totals</option>
 </select>
 </label>
-<div role="status" aria-atomic="true"><span id="fb-bill"></span><span id="fb-quote"></span></div>
-<a id="fb-account" hidden></a>
 <small>Budget one credit per market per check. This assumes one region, no retries and no other account usage. Empty boards can cost less.</small>
+</div>
+<div id="fb-props" hidden>
+<p>Count each successful NBA props page, including empty pages. Each costs 3 credits. This example assumes no other usage.</p>
+<div class="fb-pair">
+<label>Pages every check<input id="fb-pages" inputmode="numeric" value="4" autocomplete="off"></label>
+<label>Extra pages all month<input id="fb-extra" inputmode="numeric" value="0" autocomplete="off"></label>
+</div>
+<p>Try six game nights, two hours each, every 30 seconds. Four pages per check, plus a fifth on 906 checks. Then change 906 to 907.</p>
+<button type="button" id="fb-example">Load the 1,440-check example</button>
+</div>
+<div role="status" id="fb-summary" aria-atomic="true"><span id="fb-bill"></span><span id="fb-quote"></span></div>
+<a id="fb-account" hidden></a>
+<small>Already have an account? <a href="https://parlay-api.com/upgrade" rel="noreferrer">Review upgrade options</a>.</small>
 <p>To compare, enter the fee above for one feed and supply your own pass count. The example pass rates are fictional.</p>
-<small>The directory maintainer runs ParlayAPI. <a href="https://parlay-api.com/try">Check a sample</a> and confirm <a href="https://parlay-api.com/pricing">plans and usage rights</a>. Rates checked December 26, 2026.</small>
+<small>The directory maintainer runs ParlayAPI. <a id="fb-sample" href="https://parlay-api.com/try">Check a sample</a> and confirm <a href="https://parlay-api.com/pricing">plans and usage rights</a>. Rates checked December 29, 2026.</small>
 </details>
 <p class="fb-next">Need a monthly fee? <a href="https://jacobiusmakes.github.io/parlayapi-collections/odds-api-cost/">Price a polling schedule</a> or <a href="https://jacobiusmakes.github.io/parlayapi-collections/archive-check/">check a backtest window</a>. Both tools are from ParlayAPI, which the directory maintainer runs.</p>
 </div>`;
@@ -108,7 +127,23 @@
     ['Free', 1000n, 0], ['Starter', 20000n, 5], ['Pro', 100000n, 20],
     ['Business', 1000000n, 40], ['Enterprise', 5000000n, 100], ['Scale', 50000000n, 200]
   ];
-  function quoteNBA(month) {
+  const route = by('route');
+  const entry = location.hash;
+  const fromTrial = entry === '#nba-props-sql';
+  const fromDirectory = entry === '#nba-props-schedule';
+  if (fromTrial || fromDirectory) {
+    route.value = 'props';
+    by('month').value = '1440';
+    by('nba').open = true;
+    // Bring the estimate next to the schedule without moving the comparison inputs into it.
+    by('month').closest('.fb-pair').after(by('nba'));
+  }
+  function quoteNBA(month, read) {
+    const props = route.value === 'props';
+    by('odds').hidden = props;
+    by('props').hidden = !props;
+    by('sample').href = 'https://parlay-api.com/' + (props ? 'player-props-api' : 'try');
+    by('sample').textContent = props ? 'Check props coverage' : 'Check a sample';
     const link = by('account');
     link.hidden = true;
     link.removeAttribute('href');
@@ -118,17 +153,36 @@
       by('quote').textContent = 'Enter a valid whole number of monthly checks above.';
       return;
     }
-    const count = BigInt(markets.value);
-    const credits = month * count;
-    by('bill').textContent = format(month) + ' × ' + count + ' = ' + format(credits) + (credits === 1n ? ' credit' : ' credits');
+    let credits, expression;
+    if (props) {
+      const pages = read('pages', false, 1n, 1000000000n);
+      const extra = read('extra', false, 0n, 1000000000n);
+      if (pages === null || extra === null) {
+        by('quote').textContent = 'Use whole numbers up to 1,000,000,000 without commas. Enter at least one page per check and zero or more extra pages.';
+        return;
+      }
+      const requests = month * pages + extra;
+      credits = requests * 3n;
+      expression = '(' + format(month) + ' × ' + format(pages) + ' + ' + format(extra) + ') × 3';
+    } else {
+      const count = BigInt(markets.value);
+      credits = month * count;
+      expression = format(month) + ' × ' + count;
+    }
+    by('bill').textContent = expression + ' = ' + format(credits) + (credits === 1n ? ' credit' : ' credits');
     const tier = tiers.find(([, cap]) => credits <= cap);
     if (!tier) {
       by('quote').textContent = 'This exceeds the listed plans. Check custom capacity before buying.';
       return;
     }
     const [name, cap, fee] = tier;
+    const remaining = cap - credits;
+    const room = remaining / 3n;
+    const capacity = room === 0n ? ' One more page would exceed this plan.' :
+      ' Room for ' + format(room) + (room === 1n ? ' more page.' : ' more pages.');
     by('quote').textContent = (fee ? name + ' at $' + fee + '/month' : name) +
-      ' covers this budget with ' + format(cap - credits) + ' left.';
+      ' covers this budget with ' + format(remaining) + (remaining === 1n ? ' credit' : ' credits') + ' left.' +
+      (props ? capacity : '');
     const url = new URL('https://parlay-api.com/signup');
     if (fee) {
       url.searchParams.set('tier', name.toLowerCase());
@@ -136,7 +190,8 @@
     }
     url.searchParams.set('utm_source', 'github_pages');
     url.searchParams.set('utm_medium', 'directory');
-    url.searchParams.set('utm_campaign', 'nba_feed_trial');
+    const campaign = fromTrial ? 'dir_props_sql' : fromDirectory ? 'dir_props_schedule' : 'dir_props_compare';
+    url.searchParams.set('utm_campaign', props ? campaign : 'nba_feed_trial');
     url.searchParams.set('utm_content', name.toLowerCase());
     link.href = url.href;
     link.textContent = fee ? 'Choose ' + name + ' monthly' : 'Start with Free';
@@ -162,7 +217,7 @@
       return null;
     }
     const month = read('month', false, 1n, 1000000000n);
-    quoteNBA(month);
+    quoteNBA(month, read);
     const trial = read('trial', false, 1n, 1000000000n);
     if (month === null || trial === null) {
       return tell('Check the schedule.', 'Use whole numbers from 1 to 1,000,000,000 without commas.');
@@ -198,11 +253,19 @@
       : 'At its current fee, ' + other + ' needs at least ' + format(threshold) + ' of ' + format(trial) + ' passes to match or beat ' + cheaper + ' on unit cost.';
     tell('Feed ' + cheaper + ' costs less per usable result.', (same ? 'The displayed amounts round together. ' : '') + detail);
   }
+  by('example').addEventListener('click', () => {
+    by('month').value = '1440';
+    by('pages').value = '4';
+    by('extra').value = '906';
+    update();
+  });
+  route.addEventListener('change', update);
   markets.addEventListener('input', update);
   window.addEventListener('pageshow', update);
   for (const input of inputs) input.addEventListener('input', update);
   by('reset').addEventListener('click', () => {
     markets.selectedIndex = 0;
+    route.value = 'odds';
     for (const input of inputs) input.value = input.defaultValue;
     update();
   });
