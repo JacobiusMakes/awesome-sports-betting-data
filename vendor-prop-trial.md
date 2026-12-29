@@ -38,9 +38,25 @@ Send the same four questions to two sports-data suppliers before buying a feed. 
 <p id="compare-status" role="status"></p>
 <div id="comparison"></div>
 </section>
+<aside id="lesson" hidden>
+<strong>Try the directory maintainer’s ParlayAPI example</strong>
+<p><a id="lesson-link" rel="noreferrer"></a></p>
+<p>Check your exact fixture and market separately. A working example does not establish match coverage. No supplier answers are sent to ParlayAPI.</p>
+</aside>
 <p id="trial-error" role="status"></p>
 </div>
 <noscript><p>The interactive reply links need JavaScript. You can run the trial by email using the four questions below.</p></noscript>
+
+## What happens at 1–1?
+
+A supplier can return two team prices for a football match. Would a draw refund both stakes? For a regular three-way market you need a third price for the draw. For draw no bet, a draw refunds the stake. Ask for the settlement rule alongside the prices.
+
+Choose a test above, or send the question below with your fixture details privately. Ask for a sample with the book, scheduled start, offer time and receipt time. Leave the answer unconfirmed if a field is missing.
+
+- <span lang="es">LaLiga · ¿Puedes mostrar las cuotas de local, empate y visitante de la misma casa en una sola captura?</span>
+- <span lang="fr">Ligue 1 · Pouvez-vous fournir les trois cotes 1N2 du même opérateur au même instant ?</span>
+- <span lang="pt-BR">Brasileirão · As odds de mandante, empate e visitante são da mesma casa e da mesma captura?</span>
+- <span lang="fr-CA">LNH · Au Québec, les deux cotes incluent-elles la prolongation et les tirs de barrage en saison régulière ?</span>
 
 ## Run the NBA points trial by email
 
@@ -78,9 +94,22 @@ For a browser version, [try the same fictional game in the maintainer’s Parlay
 
 This directory is maintained by ParlayAPI. The worksheet applies the same questions to every supplier and produces no vendor ranking. [Browse the providers](https://jacobiusmakes.github.io/awesome-sports-betting-data/#odds-and-line-apis) or [read ParlayAPI’s player prop evaluation guide](https://parlay-api.com/player-props-api).
 
-<script src="../vendor-prop-trial.js" defer></script>
+<script src="../vendor-prop-trial.js?v=leagues1" defer></script>
 <style>
-#vendor-trial{max-width:52rem}
+#vendor-trial{max-width:52rem;overflow-wrap:anywhere}
+#vendor-trial #lesson{border-inline-start:.25rem solid currentColor;padding:.5rem 1rem;margin:1rem 0}
+#vendor-trial #lesson p:last-child{margin-bottom:0}
+#vendor-trial table{width:100%;table-layout:fixed;font-size:.94rem;line-height:1.42;border-collapse:collapse}
+#vendor-trial tr{border-bottom:1px solid var(--bs-border-color,#939da7)}
+#vendor-trial tbody th{font-weight:400}
+#vendor-trial thead,#vendor-trial tbody tr:nth-child(even){background:var(--bs-tertiary-bg,#eceff2)}
+#vendor-trial td{font-weight:600}
+#vendor-trial #compare-status:not(:empty){margin:.5rem 0 .8rem;font-weight:600}
+#vendor-trial button{border:1px solid currentColor;border-radius:.3rem;background:transparent;color:inherit}
+#vendor-trial button:disabled{opacity:.55}
+#vendor-trial button:not(:disabled):hover{text-decoration:underline}
+#vendor-trial #compare-replies{background:#154aa0;color:white;border-color:#154aa0}
+#vendor-trial th:first-child{width:48%}
 #vendor-trial label{display:block;margin:.75rem 0 .2rem}
 #vendor-trial input,#vendor-trial select{max-width:100%;border:1px solid currentColor;border-radius:.25rem;padding:.42rem .55rem;background:var(--bs-body-bg,white);color:inherit}
 #vendor-trial input{width:100%}
