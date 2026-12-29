@@ -47,6 +47,7 @@ The APIs come first. Ways to compare two feeds and the maintainer's worked examp
 - [KashRock](https://www.kashrock.com/docs) - Esports match data, odds and player props.
 - [LSports](https://www.lsports.eu/) - Enterprise pre-match and in-play odds feeds for operators.
 - [Odds API](https://odds-api.net/) - Pre-match sports and racing odds with REST snapshots and line movement over SSE and WebSocket.
+- [OddiseusWire](https://oddiwire.com/) - Esports odds API with live and pre-match prices and no-vig probabilities over REST, SSE and MCP, with a free plan.
 - [Odds-API.io](https://odds-api.io/) - REST and WebSocket odds aggregator with value bet and arbitrage endpoints.
 - [OddsBlaze](https://oddsblaze.com/) - Sportsbook odds API with pricing tiered by data latency.
 - [OddsGrid](https://oddsgrid.dev/) - Soccer odds API with pre-match and live prices, closing odds, price history and match statistics over REST, with a free test key for core markets and paid plans.
