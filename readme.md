@@ -10,7 +10,7 @@ The maintainer is the founder of ParlayAPI ([plans and prices](https://parlay-ap
 
 [Download the directory as CSV, JSON or SQLite](https://jacobiusmakes.github.io/awesome-sports-betting-data/download-directory/) to filter resources by category, or [compare two resources in a spreadsheet](https://jacobiusmakes.github.io/awesome-sports-betting-data/download-directory/#compare-two-resources).
 
-[Ask two vendors to prove the same market](https://jacobiusmakes.github.io/awesome-sports-betting-data/vendor-prop-trial/). Compare their replies or [run the SQLite player points exercise](https://jacobiusmakes.github.io/awesome-sports-betting-data/vendor-prop-trial/#check-a-second-observation) to catch mismatched lines.
+[Ask two vendors to prove the same market](https://jacobiusmakes.github.io/awesome-sports-betting-data/vendor-prop-trial/). Compare their replies or [run the SQLite player points exercise](https://jacobiusmakes.github.io/awesome-sports-betting-data/vendor-prop-trial/#check-a-second-observation) in your browser. Which of four rows should trigger a price alert?
 
 What happens if it’s 1–1 after regulation? Test a supplier’s settlement rules. [LaLiga · 1X2](https://jacobiusmakes.github.io/awesome-sports-betting-data/vendor-prop-trial/#ask/laliga) · [Ligue 1 · 1N2](https://jacobiusmakes.github.io/awesome-sports-betting-data/vendor-prop-trial/#ask/ligue1) · [Brasileirão Série A · 1X2](https://jacobiusmakes.github.io/awesome-sports-betting-data/vendor-prop-trial/#ask/brasileirao) · [LNH · Québec · Vainqueur du match](https://jacobiusmakes.github.io/awesome-sports-betting-data/vendor-prop-trial/#ask/lnh)
 

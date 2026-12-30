@@ -50,6 +50,33 @@ class TrialTest(unittest.TestCase):
         self.assertEqual(rows[2]["later_id"], "example-B")
         self.assertEqual(self.db.total_changes, 0)
 
+    def test_even_money_is_one_payout_in_either_direction(self):
+        for first, last in [(-100, 100), (100, -100)]:
+            for clock in ['2026-12-17T15:00:00Z', '2026-12-18T16:00:00Z']:
+                variant = SQL.replace("-105,", f"{first},").replace("-120,", f"{last},")
+                row = self.db.execute(variant.replace("2026-12-18T16:00:00Z", clock)).fetchone()
+                self.assertEqual(row["status"], "same_price")
+                self.assertEqual((row["earlier_price"], row["later_price"]), (first, last))
+                self.assertEqual(row["profit_change_per_100"], 0)
+
+    def test_only_matched_prices_have_a_payout_comparison(self):
+        rows = self.db.execute(SQL).fetchall()
+        self.assertEqual([r["profit_change_per_100"] for r in rows], [-11.9, 0, None, None])
+        for field, value in [("american", "0"), ("american", "-99"), ("american", "'off'"),
+                             ("american", "102.5"), ("american", "101000000"),
+                             ("updated_utc", "NULL"), ("selection_id", "'other'")]:
+            with self.subTest(field=field, value=value):
+                row = self.change_later(field, value)[0]
+                self.assertEqual(row["status"], "ambiguous")
+                self.assertIsNone(row["profit_change_per_100"])
+
+    def test_genuine_moves_near_even_money(self):
+        for first, last, delta in [(-101, 100, 0.99), (100, -101, -0.99), (-100, 101, 1)]:
+            variant = SQL.replace("-105,", f"{first},").replace("-120,", f"{last},")
+            row = self.db.execute(variant).fetchone()
+            self.assertEqual(row["status"], "changed")
+            self.assertEqual(row["profit_change_per_100"], delta)
+
     def test_missing_second_observation(self):
         rows = self.variant("SELECT * FROM original WHERE snapshot = 'earlier'")
         self.assertEqual([r["status"] for r in rows], ["earlier_only", "earlier_only"])

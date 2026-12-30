@@ -5,7 +5,7 @@
 --
 -- To use your own data, replace the quotes CTE with one row per side.
 -- Use two captures from ONE supplier. Normalize active quotes to integer
--- American odds, whole or half-point lines and UTC YYYY-MM-DDTHH:MM:SSZ.
+-- American odds (absolute value from 100 to 100000000), whole or half-point lines and UTC YYYY-MM-DDTHH:MM:SSZ.
 -- Require all identity fields. Use a stable player key if names can collide.
 -- Keep absent selection IDs as NULL. updated_utc is the book's timestamp.
 -- Keep your own receipt times separately to measure delivery.
@@ -40,7 +40,8 @@ paired AS (
          max(updated_utc)  FILTER (WHERE snapshot = 'later')   AS last_time
   FROM quotes
   GROUP BY event_id, game_date, away, home, book, player, market, period, line, side
-)
+),
+classified AS (
 SELECT event_id, game_date, away, home, book, player, market, period, line, side,
        CASE WHEN n_first = 1 THEN first_id    END AS earlier_id,
        CASE WHEN n_last  = 1 THEN last_id     END AS later_id,
@@ -55,10 +56,26 @@ SELECT event_id, game_date, away, home, book, player, market, period, line, side
          -- SQLite IS NOT permits two absent IDs but rejects a one-sided ID.
          WHEN first_id IS NOT last_id THEN 'ambiguous'
          WHEN first_time IS NULL OR last_time IS NULL OR last_time < first_time THEN 'ambiguous'
-         WHEN first_price IS NULL OR last_price IS NULL THEN 'ambiguous'
+         WHEN typeof(first_price) NOT IN ('integer', 'real')
+           OR typeof(last_price) NOT IN ('integer', 'real')
+           OR first_price != CAST(first_price AS INTEGER) OR last_price != CAST(last_price AS INTEGER)
+           OR first_price NOT BETWEEN -100000000 AND 100000000
+           OR last_price NOT BETWEEN -100000000 AND 100000000
+           OR first_price BETWEEN -99 AND 99 OR last_price BETWEEN -99 AND 99 THEN 'ambiguous'
+         -- American +100 and -100 both pay 100 on a winning stake of 100.
+         WHEN first_price IN (-100, 100) AND last_price IN (-100, 100) THEN 'same_price'
          WHEN first_price = last_price THEN 'same_price'
          WHEN first_time = last_time THEN 'ambiguous'
          ELSE 'changed'
        END AS status
 FROM paired
+)
+-- Change in net profit for a winning 100-unit stake, later minus earlier.
+-- A missing or ambiguous comparison has no delta. Round only the difference.
+SELECT classified.*,
+       CASE WHEN status IN ('changed', 'same_price') THEN ROUND(
+         (CASE WHEN later_price > 0 THEN later_price ELSE -10000.0 / later_price END)
+         - (CASE WHEN earlier_price > 0 THEN earlier_price ELSE -10000.0 / earlier_price END), 2)
+       END AS profit_change_per_100
+FROM classified
 ORDER BY event_id, game_date, away, home, book, player, market, period, line, side;

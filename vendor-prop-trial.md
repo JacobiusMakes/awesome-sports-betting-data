@@ -73,6 +73,14 @@ For each answer, ask the supplier to mark **Can supply**, **Cannot supply**, or 
 
 Did the Over get cheaper? In this fictional game, the first page offers Over 22.5 points at −105. The second has an Over at +110. That price is for **23.5 points**. The original 22.5 is still there at −120.
 
+[Run the four-row comparison in SQLime](https://sqlime.org/#gist:6b6387b5f703b1752784b5efd66154ed). This browser version changes the Under at 22.5 from −100 to +100. Both pay 100 in profit on a winning stake of 100. A test for unequal numbers alone would send a second alert.
+
+Only **Over 22.5** should trigger. For a winning 100-unit stake, profit falls from about 95.238 at −105 to 83.333 at −120. The final column shows the difference in profit, rounded **after** subtraction, so the change is **−11.90**. The two new 23.5 rows have no earlier price to compare.
+
+In SQLime, remove the two dashes before `WHERE` and select **Run** to see just the change. Use the fictional inputs there and keep private supplier data on your machine.
+
+### Run the original example locally
+
 [Download the SQLite example](trial/player-points.sql) and save it as `player-points.sql`. Run this from the same folder with SQLite 3.30 or newer. The query includes all six quotes. It runs in memory without a key.
 
 ```sh
@@ -90,9 +98,19 @@ Joining by game, player and book alone would give eight possible pairs. Only two
 
 Ask each supplier to reproduce this test on two of its own observations. Match the period, side and line too. If the first page has a selection ID, keep it through the comparison. A missing match leaves the change unknown. The query flags duplicates and conflicting IDs as ambiguous.
 
+### How much would a month of alerts cost?
+
+Count the pages you need to **check** each time, even when no price moves. For example, the directory maintainer's ParlayAPI charges three credits per successful NBA props page, including empty pages. Here’s what six two-hour nights in a month would cost with no other usage, retries or extra scans.
+
+- Every five minutes, two pages per check → 144 checks × 2 × 3 = **864 credits**. [Free covers 1,000](https://parlay-api.com/signup?utm_source=github_pages&utm_medium=directory&utm_campaign=nba_payout_sql&utm_content=free).
+- Every 30 seconds, two pages → 1,440 × 2 × 3 = **8,640 credits**. [Starter covers 20,000 for $5 a month](https://parlay-api.com/signup?tier=starter&billing_interval=month&utm_source=github_pages&utm_medium=directory&utm_campaign=nba_payout_sql&utm_content=starter).
+- Every 30 seconds, five pages → 1,440 × 5 × 3 = **21,600 credits**. [Pro covers 100,000 for $20 a month](https://parlay-api.com/signup?tier=pro&billing_interval=month&utm_source=github_pages&utm_medium=directory&utm_campaign=nba_payout_sql&utm_content=pro).
+
+Check [your book and market](https://parlay-api.com/player-props-api) first. A faster check can return the same quote.
+
 How many requests did it take to find both sides? [Price a month of NBA player points](https://jacobiusmakes.github.io/awesome-sports-betting-data/compare-odds-feeds/#nba-props-sql) with the directory maintainer’s ParlayAPI example. Count every page you had to fetch, including a successful empty page.
 
-For a browser version, [try the same fictional game in the maintainer’s ParlayAPI tool](https://jacobiusmakes.github.io/parlayapi-sheets/nba-prop-movement/). Choose **Try the example**, then **Download CSV**. The CSV contains the two comparable sides. The SQL also shows the two unmatched sides. Keep private vendor replies out of the example. The browser reader expects ParlayAPI files.
+For a CSV you can open in a spreadsheet, [try the same fictional game in the maintainer’s ParlayAPI tool](https://jacobiusmakes.github.io/parlayapi-sheets/nba-prop-movement/). Choose **Try the example**, then **Download CSV**. The CSV contains the two comparable sides. The SQL also shows the two unmatched sides. Keep private vendor replies out of the example. The browser reader expects ParlayAPI files.
 
 This directory is maintained by ParlayAPI. The worksheet applies the same questions to every supplier and produces no vendor ranking. [Browse the providers](https://jacobiusmakes.github.io/awesome-sports-betting-data/#odds-and-line-apis) or [read ParlayAPI’s player prop evaluation guide](https://parlay-api.com/player-props-api).
 
