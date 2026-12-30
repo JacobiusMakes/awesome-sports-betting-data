@@ -94,6 +94,8 @@ Before slowing the scoreboard down, [check for duplicate requests](https://jacob
 
 [Can historical results tell you what a parlay would have paid?](historical-parlay-replay.md) Run nine examples in SQLite. Watch a 1.90 price disappear from the replay when a withdrawal arrives, then check what happens when two prices share a timestamp.
 
+[How did one round produce 84 winning triples?](historical-parlay-replay.md#how-did-one-round-produce-84-winning-triples) Replay overlapping home wins in La Liga and Ligue 1 with Python. Includes notes in Spanish and French.
+
 [Which 118 games fall outside the archive?](historical-parlay-replay.md#how-many-brazilian-games-fall-outside-the-archive) Run a Python check on two bookmakers, or repeat it in Sheets for [Liga MX and LaLiga in Spanish](https://jacobiusmakes.github.io/parlayapi-sheets/es/cuotas-historicas-liga-mx/) and [Série A in Portuguese](https://jacobiusmakes.github.io/parlayapi-sheets/pt-br/odds-historicas-brasileirao/).
 
 [Count the games in a Brasileirão backtest](https://github.com/openfootball/football.json/blob/3b8066e9c5825a84536185b8f11482cee3c7cb97/2025/br.1.json). OpenFootball lists 300 Série A fixtures from May 1 through November 30, 2025. [Compare archive dates in Portuguese](https://jacobiusmakes.github.io/parlayapi-collections/brasileirao/) for that window, then check each fixture for the market and price you need.
@@ -108,6 +110,7 @@ Before slowing the scoreboard down, [check for duplicate requests](https://jacob
 
 - [Beat the Bookie](https://www.kaggle.com/datasets/austro/beat-the-bookie-worldwide-football-dataset) - Kaggle dataset of roughly half a million football matches with closing odds from dozens of bookmakers.
 - [BET Intelligence calibration data](https://betintell.com/are-betting-odds-accurate/) - Download probability-band counts and observed win rates for NFL closing favorites and outcomes in a multi-sport sample.
+- [BetBase Football Outcome Explorer](https://betbase.site/en/tools/football-outcome-explorer) - Filter home wins, draws and away wins across five European leagues from 2020/21 to 2023/24 and download season counts as CSV.
 - [Betfair Hub Data Listing](https://betfair-datascientists.github.io/data/dataListing/) - Historical Betfair Exchange pricing data, indexed on the official automation hub.
 - [British Horseracing Authority Results](https://www.britishhorseracing.com/racing/results/) - Official British racing results searchable by date and course.
 - [FiveThirtyEight Data](https://github.com/fivethirtyeight/data) - Archive of the datasets behind FiveThirtyEight's sports forecasts, including Elo ratings.

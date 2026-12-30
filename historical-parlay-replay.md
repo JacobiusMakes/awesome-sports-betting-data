@@ -148,6 +148,60 @@ tickets or supplies combined parlay prices. These estimates assume one market,
 one region and one credit per check. Include other calls and billable retries
 when you [compare plans](https://parlay-api.com/pricing) or [check your existing plan](https://parlay-api.com/dashboard/billing).
 
+## How did one round produce 84 winning triples?
+
+Toulouse lost 2–1 to Lyon on Friday, April 14, 2023. Every other home side in Ligue 1 won that round. A backtest that selects every possible group of three home teams shows **84 wins from just nine winning teams**. Change the result of one of those nine games to a draw and 28 of the wins disappear together.
+
+The [BetBase season CSV](https://betbase.site/en/tools/football-outcome-explorer) gives the starting counts. In France the home team won 163 of 380 games that season. To see how often those wins overlapped, use the individual match results in the OpenFootball files linked from the CSV.
+
+| Season | All home wins in the selected round | Winning triples that round | Winning triples all season |
+| --- | ---: | ---: | ---: |
+| La Liga 2023/24, round 5 | 8 of 10 | 56 of 120 | 372 of 4,560 |
+| Ligue 1 2022/23, round 31 | 9 of 10 | 84 of 120 | 432 of 4,560 |
+
+**España.** El Mallorca ganó en Vigo y el Girona en Granada. Los otros ocho locales ganaron. La jornada 5 por sí sola aportó el 15,1 % de todos los tríos locales ganadores de la temporada. Si separas los datos al azar por combinada, el mismo partido puede acabar en entrenamiento y en prueba. [Comprueba las tres cuotas de un mercado 1X2 en español](https://parlay-api.com/tools/cuotas-futbol-1x2?utm_source=github_pages&utm_medium=research&utm_campaign=es_jornada_cinco) con una muestra de la Premier League.
+
+**France.** Sans la 31e journée, il reste 348 triplés gagnants sur 4 440, soit 7,84 % au lieu de 9,47 %. Cette journée a été choisie après coup. Pour tester un modèle, fixez la date de coupure avant de regarder les résultats. [Essayer la lecture des cotes en français](https://parlay-api.com/tools/odds-api-fr?utm_source=github_pages&utm_medium=research&utm_campaign=fr_journee_31).
+
+### Reproduce the counts
+
+Save the [Spanish JSON](https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/es.1.json) as `es.json` and the [French JSON](https://raw.githubusercontent.com/openfootball/football.json/e6744429ee395bc86f247348c6184bb08d4eb361/2022-23/fr.1.json) as `fr.json`. Run this in the same folder with Python 3.9 or later.
+
+```python
+import json
+from itertools import combinations
+from pathlib import Path
+
+for league, focus in [("es", 5), ("fr", 31)]:
+    games = json.loads(Path(league + ".json").read_text(encoding="utf-8"))["matches"]
+    rounds = {n: [] for n in range(1, 39)}
+    seen = set()
+    for g in games:
+        pair = (g["team1"], g["team2"])
+        if pair in seen:
+            raise ValueError(pair)
+        seen.add(pair)
+        score = g["score"]
+        home, away = score["ft"] if isinstance(score, dict) else score
+        n = int(g["round"].split()[-1])
+        rounds[n].append(home > away)
+    if any(len(r) != 10 for r in rounds.values()):
+        raise ValueError("Expected 38 rounds of ten games")
+    wins = [sum(all(t) for t in combinations(r, 3)) for r in rounds.values()]
+    print(league, wins[focus - 1], sum(wins))
+```
+
+Expect `es 56 372` and `fr 84 432`. Each round gives 120 unordered triples. The rounds here are official matchdays, which can span several dates. These are overlapping combinations of final scores. They give no evidence that the three prices were available together or that a sportsbook accepted those combinations.
+
+### Collect prices before the first kickoff
+
+For a forward test, lock the selections before the earliest kickoff in each triple. Save the actual receipt time, event, book, market, side and price, keeping the draw outcome. Skip any triple with a missing quote. Keep entire fixtures on one side of the training cutoff and check that every training result was known by that time.
+
+For five three-hour windows per month, one standard 1X2 board request per minute in one region uses **900 credits per league**. One request covers the available board. Check that the fixtures and sources you need are present. Additional calls, markets and retries cost extra.
+
+- [One league on ParlayAPI Free](https://parlay-api.com/signup?utm_source=github_pages&utm_medium=research&utm_campaign=rounds_capture&utm_content=one_league) uses 900 of 1,000 monthly credits.
+- [Both leagues on monthly Starter](https://parlay-api.com/signup?tier=starter&billing_interval=month&utm_source=github_pages&utm_medium=research&utm_campaign=rounds_capture&utm_content=two_leagues) use 1,800 of 20,000.
+
 ## If you only need the closing line
 
 An NBA model comparing a final moneyline across books can use a closing archive. For a decision at 18:00:03, a closing row alone cannot settle the question above.
