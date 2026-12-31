@@ -98,6 +98,8 @@ Joining by game, player and book alone would give eight possible pairs. Only two
 
 Ask each supplier to reproduce this test on two of its own observations. Match the period, side and line too. If the first page has a selection ID, keep it through the comparison. A missing match leaves the change unknown. The query flags duplicates and conflicting IDs as ambiguous.
 
+Try deleting the period from both captures by replacing `'FULL' AS period` with `NULL AS period`. A database can group those two blanks together and report a price move from −105 to −120 even though one quote could be for the first half. The example now returns `ambiguous` and leaves the payout change blank. Use a stable player ID when two players share a name. Keep alternate markets separate and use the same UTC format as the example for both book timestamps.
+
 ### How much would a month of alerts cost?
 
 Count the pages you need to **check** each time, even when no price moves. For example, the directory maintainer's ParlayAPI charges three credits per successful NBA props page, including empty pages. Here’s what six two-hour nights in a month would cost with no other usage, retries or extra scans.

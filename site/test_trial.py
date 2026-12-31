@@ -29,6 +29,25 @@ class TrialTest(unittest.TestCase):
         projection = ", ".join(changed if c == field else c for c in columns)
         return self.variant("SELECT " + projection + " FROM original")
 
+    def test_incomplete_identity_on_both_pages(self):
+        for field, value in (("game_date", "NULL"), ("game_date", "'invalid'"), ("player", "NULL"), ("book", "''"), ("period", "'  '"),
+                             ("line", "NULL"), ("line", "22.25"), ("side", "'back'"),
+                             ("event_id", "NULL"), ("selection_id", "''")):
+            with self.subTest(field=field):
+                columns = [c[0] for c in self.db.execute(SAMPLE + "\nq AS (SELECT * FROM quotes) SELECT * FROM q").description]
+                projection = ", ".join(f"{value} AS {c}" if c == field else c for c in columns)
+                rows = self.variant("SELECT " + projection + " FROM original WHERE line = 22.5 AND side = 'over'")
+                self.assertEqual(len(rows), 1)
+                self.assertEqual(rows[0]["status"], "ambiguous")
+                self.assertIsNone(rows[0]["profit_change_per_100"])
+
+    def test_malformed_later_time(self):
+        for value in ("'missing'", "'2026-02-30T14:00:00Z'", "'2026-12-18 16:00:00'"):
+            with self.subTest(value=value):
+                row = self.change_later("updated_utc", value)[0]
+                self.assertEqual(row["status"], "ambiguous")
+                self.assertIsNone(row["profit_change_per_100"])
+
     def test_naive_join_invents_pairs(self):
         naive = self.db.execute(SAMPLE + """
             naive AS (
@@ -108,7 +127,7 @@ class TrialTest(unittest.TestCase):
     def test_identity_changes_keep_the_two_observations_separate(self):
         for key in ("event_id", "game_date", "home", "away", "book", "player", "market", "period"):
             with self.subTest(key=key):
-                rows = self.change_later(key, "'other'")
+                rows = self.change_later(key, "'2026-12-19'" if key == "game_date" else "'other'")
                 self.assertCountEqual([r["status"] for r in rows], ["earlier_only"] * 2 + ["later_only"] * 4)
 
 

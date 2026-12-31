@@ -3,7 +3,7 @@
 -- A join on game, player and book alone yields 2 x 4 = 8 candidate pairs.
 -- Only two match. Both new 23.5 sides must remain visible as later_only.
 --
--- To use your own data, replace the quotes CTE with one row per side.
+-- To use your own data, replace the quotes CTE with one row per side (over or under).
 -- Use two captures from ONE supplier. Normalize active quotes to integer
 -- American odds (absolute value from 100 to 100000000), whole or half-point lines and UTC YYYY-MM-DDTHH:MM:SSZ.
 -- Require all identity fields. Use a stable player key if names can collide.
@@ -50,12 +50,23 @@ SELECT event_id, game_date, away, home, book, player, market, period, line, side
        CASE WHEN n_first = 1 THEN first_time  END AS earlier_utc,
        CASE WHEN n_last  = 1 THEN last_time   END AS later_utc,
        CASE
+         -- GROUP BY puts two missing values together. That cannot identify a prop.
+         WHEN nullif(trim(event_id), '') IS NULL OR nullif(trim(book), '') IS NULL
+           OR nullif(trim(away), '') IS NULL OR nullif(trim(home), '') IS NULL
+           OR nullif(trim(player), '') IS NULL OR nullif(trim(period), '') IS NULL
+           OR nullif(trim(market), '') IS NULL OR side IS NULL OR side NOT IN ('over', 'under')
+           OR game_date IS NULL OR date(game_date, '+0 days') IS NOT game_date
+           OR typeof(line) NOT IN ('integer','real') OR line < 0
+           OR line * 2 != CAST(line * 2 AS INTEGER)
+           OR trim(first_id) = '' OR trim(last_id) = '' THEN 'ambiguous'
          WHEN n_first > 1 OR n_last > 1 THEN 'ambiguous'
          WHEN n_first = 0 THEN 'later_only'
          WHEN n_last = 0 THEN 'earlier_only'
          -- SQLite IS NOT permits two absent IDs but rejects a one-sided ID.
          WHEN first_id IS NOT last_id THEN 'ambiguous'
          WHEN first_time IS NULL OR last_time IS NULL OR last_time < first_time THEN 'ambiguous'
+         WHEN strftime('%Y-%m-%dT%H:%M:%SZ', first_time, '+0 seconds') IS NOT first_time
+           OR strftime('%Y-%m-%dT%H:%M:%SZ', last_time, '+0 seconds') IS NOT last_time THEN 'ambiguous'
          WHEN typeof(first_price) NOT IN ('integer', 'real')
            OR typeof(last_price) NOT IN ('integer', 'real')
            OR first_price != CAST(first_price AS INTEGER) OR last_price != CAST(last_price AS INTEGER)
