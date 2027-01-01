@@ -207,7 +207,7 @@ Before slowing the scoreboard down, [check for duplicate requests](https://jacob
 - [PulseMCP](https://www.pulsemcp.com/) - Community directory of MCP servers, including sports betting ones.
 - [SkipOdds](https://skipodds.com/) - De-vigged consensus win probabilities over a keyless remote MCP server.
 - [SportsDataHQ MCP servers](https://sportsdatahq.com/#integrations) - MCP connections for querying sports statistics, play-by-play and odds.
-- [TrackQuant MCP](https://trackquant.win/ai/mcp) - Hosted read-only Streamable HTTP MCP server (`https://trackquant.win/api/mcp`) for multi-market horse racing walk-forward OOS benchmarks (keyless), published racecards, zero-margin fair odds, and racecourse barrier bias across AU, JP, and FR.
+- [TrackQuant MCP](https://pacequant.com/api) - Hosted read-only Streamable HTTP MCP server (`https://pacequant.com/api/mcp`) for multi-market horse racing walk-forward OOS benchmarks (keyless), published racecards, zero-margin fair odds, and racecourse barrier bias across AU, JP, and FR.
 - [VoxOdds](https://voxodds.com/) - Prediction market odds and EV checks over MCP.
 
 ## Communities
