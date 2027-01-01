@@ -43,6 +43,7 @@ The APIs come first. Ways to compare two feeds and the maintainer's worked examp
 - [Betfair Exchange](https://betfair-datascientists.github.io/) - Official automation hub for the Betfair Exchange API, with tutorials, models, and data access guides.
 - [Cloudbet API](https://www.cloudbet.com/api/) - Odds feed and betting API from a crypto sportsbook.
 - [dino.markets](https://dino.markets/) - Sports odds API with prices from sportsbooks and prediction markets, over REST or MCP, free to start.
+- [esports-odds](https://esports-odds.com/) - Esports odds API with pre-match and live prices matched across bookmakers and prediction markets, with price history and a free tier.
 - [Genius Sports](https://developer.geniussports.com/) - Enterprise official league data and odds feeds, sales led.
 - [KashRock](https://www.kashrock.com/docs) - Esports match data, odds and player props.
 - [LSports](https://www.lsports.eu/) - Enterprise pre-match and in-play odds feeds for operators.
@@ -196,6 +197,7 @@ Before slowing the scoreboard down, [check for duplicate requests](https://jacob
 
 ## MCP Servers and AI Agent Tools
 
+- [esports-odds MCP](https://esports-odds.com/guides/esports-odds-mcp) - Hosted read-only MCP server for esports odds, price history and live matches.
 - [Front of Goal](https://frontofgoal.com/) - Soccer prediction market odds from Polymarket, exposed through a remote MCP server.
 - [kashrock-mcp](https://github.com/kashrockapi/kashrock-mcp) - MCP server for KashRock esports matches, odds and player props.
 - [MCP Registry](https://registry.modelcontextprotocol.io/) - Official Model Context Protocol registry; search it for sports and odds servers.
