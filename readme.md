@@ -132,6 +132,7 @@ Before slowing the scoreboard down, [check for duplicate requests](https://jacob
 - [Tabularium](https://tabularium.markets/) - Kalshi and Polymarket order books and trades, sportsbook odds and results on shared game IDs for the NFL, NBA, NHL, college football, soccer, tennis and UFC, by REST API, Parquet files or MCP server. UFC odds go back to 2007 and results to 1993; NFL, NBA, NHL, college football and soccer order books start in December 2026. Free plan with UFC results and one full event; paid plans for the rest.
 - [Tennis Abstract](https://www.tennisabstract.com/) - Jeff Sackmann's tennis stats site with open match-level data.
 - [Tennis-Data.co.uk](http://www.tennis-data.co.uk/) - Free CSVs of historical ATP and WTA results with bookmaker odds.
+- [TrackQuant Open Sports Benchmarks](https://github.com/lrw98/trackquant-open-sports-benchmarks) - Public out-of-sample horse racing calibration samples (UK/IE 60-day CSV, HK 10-season track/draw bias, AU/JP/FR walk-forward logs) and NBA/MLB Monte Carlo simulation recaps.
 - [World Cup Score Explorer](https://parlay-api.com/tools/world-cup-scorelines) - ParlayAPI dataset of 360 matches from five men's World Cups, with regulation, extra-time and shoot-out scores derived from OpenFootball.
 
 ## Open Source Tools and Scanners
@@ -211,6 +212,7 @@ Before slowing the scoreboard down, [check for duplicate requests](https://jacob
 - [PulseMCP](https://www.pulsemcp.com/) - Community directory of MCP servers, including sports betting ones.
 - [SkipOdds](https://skipodds.com/) - De-vigged consensus win probabilities over a keyless remote MCP server.
 - [SportsDataHQ MCP servers](https://sportsdatahq.com/#integrations) - MCP connections for querying sports statistics, play-by-play and odds.
+- [TrackQuant MCP](https://pacequant.com/api) - Hosted read-only Streamable HTTP MCP server (`https://pacequant.com/api/mcp`) for multi-market horse racing walk-forward OOS benchmarks (keyless), published racecards, zero-margin fair odds, and racecourse barrier bias across AU, JP, and FR.
 - [VoxOdds](https://voxodds.com/) - Prediction market odds and EV checks over MCP.
 
 ## Communities
